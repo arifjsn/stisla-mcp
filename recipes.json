@@ -1,0 +1,95 @@
+[
+  {
+    "slug": "app-shell",
+    "title": "App shell — sidebar + navbar + page",
+    "description": "Responsive admin shell: sidebar (desktop) with header/footer, foldable navbar, and a Stisla page header with content sections.",
+    "components": [
+      "sidebar",
+      "navbar",
+      "page",
+      "button"
+    ],
+    "notes": [
+      "Uses Tailwind utility classes (flex, min-h-screen, p-6, md:flex, …) like the official docs demos — preview includes Tailwind; in a plain @stisla/css page either add Tailwind or replace those utilities with your own layout CSS.",
+      "Navbar fold on mobile uses the @stisla/vanilla runtime (data-stisla-navbar + navbar__toggle)."
+    ],
+    "html": "<div class=\"flex min-h-screen\">\n  <aside class=\"sidebar hidden md:flex w-64 h-screen shrink-0\">\n  <header class=\"sidebar__header\">\n    <a class=\"sidebar__brand\" href=\"#\"><i data-lucide=\"hexagon\"></i><span>Stisla</span></a>\n  </header>\n  <div class=\"sidebar__content\">\n    <nav class=\"sidebar__menu\">\n      <div class=\"sidebar__group\">\n        <ul class=\"sidebar__list\">\n          <li class=\"sidebar__item\"><a class=\"sidebar__button\" href=\"#\" aria-current=\"page\"><i data-lucide=\"home\"></i>Dashboard</a></li>\n          <li class=\"sidebar__item\"><a class=\"sidebar__button\" href=\"#\"><i data-lucide=\"bar-chart-3\"></i>Analytics</a></li>\n          <li class=\"sidebar__item\"><a class=\"sidebar__button\" href=\"#\"><i data-lucide=\"inbox\"></i>Inbox</a></li>\n        </ul>\n      </div>\n    </nav>\n  </div>\n  <footer class=\"sidebar__footer\">\n    <ul class=\"sidebar__list\">\n      <li class=\"sidebar__item\"><a class=\"sidebar__button\" href=\"#\"><i data-lucide=\"settings\"></i>Settings</a></li>\n      <li class=\"sidebar__item\"><a class=\"sidebar__button\" href=\"#\"><i data-lucide=\"log-out\"></i>Log out</a></li>\n    </ul>\n  </footer>\n</aside>\n  <div class=\"flex min-w-0 flex-1 flex-col\">\n    <nav class=\"navbar navbar--block\" data-stisla-navbar aria-label=\"Main\">\n  <a class=\"navbar__brand\" href=\"#\">Stisla</a>\n  <button class=\"navbar__toggle\" data-stisla-navbar-toggle aria-label=\"Toggle menu\" aria-expanded=\"false\"><i data-lucide=\"menu\"></i></button>\n  <div class=\"navbar__menu\" data-state=\"closed\">\n    <ul class=\"navbar__nav\">\n      <li><a class=\"navbar__button\" href=\"#\" data-state=\"active\">Dashboard</a></li>\n      <li><a class=\"navbar__button\" href=\"#\">Reports</a></li>\n      <li><a class=\"navbar__button\" href=\"#\">Settings</a></li>\n    </ul>\n    <button class=\"button button--primary button--sm\">New report</button>\n  </div>\n</nav>\n    <main class=\"flex-1 p-6\">\n      <div class=\"page w-full\">\n  <header class=\"page__header\">\n    <div class=\"page__headline\">\n      <h1 class=\"page__title\">Customers</h1>\n      <p class=\"page__description\">All accounts in this workspace.</p>\n    </div>\n    <div class=\"page__action\">\n      <button type=\"button\" class=\"button button--outline button--neutral\"><i data-lucide=\"download\"></i>Export</button>\n      <button type=\"button\" class=\"button button--primary\"><i data-lucide=\"plus\"></i>Add customer</button>\n    </div>\n  </header>\n  <section class=\"page__section\">\n    <header class=\"page__section-header\">\n      <h2 class=\"page__section-title\">Active</h2>\n      <div class=\"page__action\">\n        <button type=\"button\" class=\"button button--outline button--neutral button--sm\">Filter</button>\n      </div>\n    </header>\n    <p class=\"text-muted-foreground\">1,284 customers.</p>\n    </main>\n  </div>\n</div>"
+  },
+  {
+    "slug": "table-with-actions",
+    "title": "Table in a card with row actions and pagination",
+    "description": "Card-wrapped table: small primary action in the header, status badges, right-aligned icon-only ghost row actions (copy/delete), and pagination in the footer.",
+    "components": [
+      "card",
+      "table",
+      "badge",
+      "button",
+      "pagination"
+    ],
+    "notes": [
+      "Row actions follow the Stisla pattern: last cell text-end, buttons button button--sm button--ghost button--icon-only, aria-label on every icon button.",
+      "Icons are Lucide via data-lucide attributes (runtime renders them)."
+    ],
+    "html": "<div class=\"card w-full\">\n  <div class=\"card__header card__header--alt\">\n    API keys\n    <button type=\"button\" class=\"button button--sm button--primary ms-auto\"><i data-lucide=\"plus\"></i>Create key</button>\n  </div>\n  <div class=\"table-responsive\">\n    <table class=\"table table--hover table--align-middle w-full\">\n  <thead class=\"table__head--alt\">\n    <tr><th scope=\"col\">API key</th><th scope=\"col\">Scope</th><th scope=\"col\" class=\"text-end\">Actions</th></tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><code>sk_live_•••••8a1c</code></td>\n      <td><span class=\"badge badge--soft badge--primary\">Live</span></td>\n      <td class=\"text-end\">\n        <div class=\"flex flex-wrap items-center justify-end gap-1\">\n          <button type=\"button\" class=\"button button--sm button--ghost button--neutral button--icon-only\" aria-label=\"Copy\"><i data-lucide=\"copy\"></i></button>\n          <button type=\"button\" class=\"button button--sm button--ghost button--neutral button--icon-only\" aria-label=\"Revoke\"><i data-lucide=\"trash-2\"></i></button>\n        </div>\n      </td>\n    </tr>\n    <tr>\n      <td><code>sk_test_•••••3f02</code></td>\n      <td><span class=\"badge badge--soft\">Test</span></td>\n      <td class=\"text-end\">\n        <div class=\"flex flex-wrap items-center justify-end gap-1\">\n          <button type=\"button\" class=\"button button--sm button--ghost button--neutral button--icon-only\" aria-label=\"Copy\"><i data-lucide=\"copy\"></i></button>\n          <button type=\"button\" class=\"button button--sm button--ghost button--neutral button--icon-only\" aria-label=\"Revoke\"><i data-lucide=\"trash-2\"></i></button>\n        </div>\n      </td>\n    </tr>\n  </tbody>\n</table>\n  </div>\n  <div class=\"card__footer flex flex-wrap items-center justify-between gap-2\">\n    <span class=\"text-sm text-muted-foreground\">2 of 2 keys</span>\n    <nav aria-label=\"Page navigation\">\n  <ul class=\"pagination\">\n    <li><a class=\"pagination__button\" href=\"#\">Previous</a></li>\n    <li><a class=\"pagination__button\" href=\"#\">1</a></li>\n    <li><a class=\"pagination__button\" href=\"#\" data-state=\"active\" aria-current=\"page\">2</a></li>\n    <li><a class=\"pagination__button\" href=\"#\">3</a></li>\n    <li><a class=\"pagination__button\" href=\"#\">Next</a></li>\n  </ul>\n</nav>\n  </div>\n</div>"
+  },
+  {
+    "slug": "form-in-dialog",
+    "title": "Form inside a dialog",
+    "description": "Modal form pattern: trigger button, scrollable dialog with header/body/footer, Stisla field controls (input, select, textarea), Cancel ghost + primary Save.",
+    "components": [
+      "dialog",
+      "field",
+      "input",
+      "select",
+      "textarea",
+      "button"
+    ],
+    "notes": [
+      "The dialog opens via data-stisla-dialog-trigger and dismisses via data-stisla-dialog-dismiss (runtime auto-init).",
+      "Keep one field wrapper (.field) per control; labels use matching for/id and errors/help use field__description / field__error."
+    ],
+    "html": "<button type=\"button\" class=\"button button--primary\" data-stisla-dialog-trigger=\"dlg-customer\"><i data-lucide=\"plus\"></i>Add customer</button>\n\n<div class=\"dialog\" id=\"dlg-customer\" data-stisla-dialog aria-labelledby=\"dlg-customer-label\">\n  <div class=\"dialog__backdrop\" data-stisla-dialog-dismiss></div>\n  <div class=\"dialog__panel dialog__panel--scrollable\">\n    <div class=\"dialog__content\">\n      <button class=\"dialog__close\" data-stisla-dialog-dismiss aria-label=\"Close\"><i data-lucide=\"x\"></i></button>\n      <div class=\"dialog__header\">\n        <h2 class=\"dialog__title\" id=\"dlg-customer-label\">Add customer</h2>\n      </div>\n      <form id=\"dlg-customer-form\">\n        <div class=\"dialog__body flex flex-col gap-4\">\n          <div class=\"field\">\n  <label for=\"dlg-customer-name\" class=\"field__label\">Full name</label>\n  <input class=\"input\" id=\"dlg-customer-name\" name=\"name\" placeholder=\"Jane Cooper\" required />\n</div>\n          <div class=\"field\">\n  <label for=\"dlg-customer-email\" class=\"field__label\">Email address</label>\n  <input type=\"email\" class=\"input\" id=\"dlg-customer-email\" placeholder=\"you@example.com\" />\n</div>\n          <div class=\"field\">\n  <label for=\"dlg-customer-role\" class=\"field__label\">Role</label>\n  <select class=\"select\" id=\"dlg-customer-role\" name=\"country\">\n    <option value=\"\" selected>Choose a role</option>\n    <option value=\"id\">Admin</option>\n    <option value=\"my\">Editor</option>\n    <option value=\"sg\">Viewer</option>\n  </select>\n</div>\n          <div class=\"field\">\n  <label for=\"dlg-customer-notes\" class=\"field__label\">Notes</label>\n  <textarea class=\"textarea\" id=\"dlg-customer-notes\" rows=\"3\" placeholder=\"Anything else we should know?\"></textarea>\n</div>\n        </div>\n        <div class=\"dialog__footer\">\n          <button type=\"button\" class=\"button button--ghost button--neutral\" data-stisla-dialog-dismiss>Cancel</button>\n          <button type=\"submit\" class=\"button button--primary\">Save customer</button>\n        </div>\n      </form>\n    </div>\n  </div>\n</div>"
+  },
+  {
+    "slug": "confirm-delete",
+    "title": "Delete confirmation (alertdialog)",
+    "description": "Stisla confirmation dialog for destructive actions: small alertdialog, danger icon-box, centered title/description, Cancel + danger Delete.",
+    "components": [
+      "dialog",
+      "icon-box",
+      "button"
+    ],
+    "notes": [
+      "role=\"alertdialog\" + aria-labelledby/aria-describedby; data-stisla-dialog-dismiss on both backdrop and Cancel.",
+      "This is the Stisla replacement for SweetAlert confirm modals."
+    ],
+    "html": "<button class=\"button button--outline button--danger\" data-stisla-dialog-trigger=\"dlg-confirm\">Delete workspace</button>\n\n<div class=\"dialog dialog--sm\" id=\"dlg-confirm\" data-stisla-dialog role=\"alertdialog\" aria-labelledby=\"dlg-confirm-label\" aria-describedby=\"dlg-confirm-desc\">\n  <div class=\"dialog__backdrop\" data-stisla-dialog-dismiss></div>\n  <div class=\"dialog__panel\">\n    <div class=\"dialog__content\">\n      <button class=\"dialog__close\" data-stisla-dialog-dismiss aria-label=\"Close\"><i data-lucide=\"x\"></i></button>\n      <div class=\"dialog__body text-center pt-6\">\n        <span class=\"icon-box icon-box--danger icon-box--circle mb-3\" style=\"--icon-box-size: 3rem; --icon-box-icon-size: 1.25rem;\"><i data-lucide=\"trash-2\"></i></span>\n        <h3 class=\"dialog__title m-0 mb-1\" id=\"dlg-confirm-label\">Delete this workspace?</h3>\n        <p class=\"text-muted-foreground m-0\" id=\"dlg-confirm-desc\">This removes every project, file, and member. The action can't be undone.</p>\n      </div>\n      <div class=\"dialog__footer justify-center\">\n        <button class=\"button button--ghost button--neutral\" data-stisla-dialog-dismiss>Cancel</button>\n        <button class=\"button button--danger\" data-stisla-dialog-dismiss>Delete</button>\n      </div>\n    </div>\n  </div>\n</div>"
+  },
+  {
+    "slug": "toast-feedback",
+    "title": "Toast feedback",
+    "description": "Trigger Stisla toasts from buttons (title/description, success/error shortcuts, action, promise) plus static intent examples.",
+    "components": [
+      "toast",
+      "button"
+    ],
+    "notes": [
+      "Runtime API: Stisla.toast({ title, description, action }), Stisla.toast.success/error/warning/info, Stisla.toast.promise(promise, {...}).",
+      "Static .toast markup with data-state=\"open\" is for demos/SSR; normally you only call Stisla.toast / new Stisla.Toast."
+    ],
+    "html": "<div class=\"flex flex-wrap items-center gap-2\">\n<button class=\"button button--neutral\" onclick=\"Stisla.toast({ title: 'Heads up', description: 'Your export is ready to download.' })\">Show toast</button>\n  <button class=\"button button--neutral\" onclick=\"Stisla.toast.success('Changes saved')\">Success</button>\n  <button class=\"button button--neutral\" onclick=\"Stisla.toast.error('Upload failed')\">Error</button>\n  <button class=\"button button--neutral\" onclick=\"Stisla.toast({ title: 'New message', description: 'Priya sent you a message.', action: { label: 'Reply' } })\">With action</button>\n  <button class=\"button button--neutral\" onclick=\"Stisla.toast.promise(new Promise(function(res){ setTimeout(res, 1600); }), { loading: 'Saving…', success: 'Saved', error: 'Failed' })\">Promise</button>\n</div>\n\n<div class=\"mt-6 flex flex-col gap-3\">\n<div class=\"toast toast--success\" data-state=\"open\" role=\"status\">\n  <span class=\"toast__icon\"><i data-lucide=\"circle-check\"></i></span>\n  <div class=\"toast__content\"><div class=\"toast__header\">Payment received</div></div>\n  <button class=\"toast__close\" aria-label=\"Dismiss\"><i data-lucide=\"x\"></i></button>\n</div>\n<div class=\"toast toast--warning\" data-state=\"open\" role=\"status\">\n  <span class=\"toast__icon\"><i data-lucide=\"triangle-alert\"></i></span>\n  <div class=\"toast__content\"><div class=\"toast__header\">Storage almost full</div></div>\n  <button class=\"toast__close\" aria-label=\"Dismiss\"><i data-lucide=\"x\"></i></button>\n</div>\n<div class=\"toast toast--danger\" data-state=\"open\" role=\"status\">\n  <span class=\"toast__icon\"><i data-lucide=\"circle-x\"></i></span>\n  <div class=\"toast__content\"><div class=\"toast__header\">Upload failed</div></div>\n  <button class=\"toast__close\" aria-label=\"Dismiss\"><i data-lucide=\"x\"></i></button>\n</div>\n<div class=\"toast toast--info\" data-state=\"open\" role=\"status\">\n  <span class=\"toast__icon\"><i data-lucide=\"info\"></i></span>\n  <div class=\"toast__content\"><div class=\"toast__header\">A new version is available</div></div>\n  <button class=\"toast__close\" aria-label=\"Dismiss\"><i data-lucide=\"x\"></i></button>\n</div>\n</div>"
+  },
+  {
+    "slug": "empty-state",
+    "title": "Empty state with actions",
+    "description": "Empty-state block with media icon, title, description, and primary/outline action buttons.",
+    "components": [
+      "empty-state",
+      "button"
+    ],
+    "notes": [
+      "Place inside a card body or page section when a list/table has no rows."
+    ],
+    "html": "<div class=\"empty-state\">\n  <span class=\"empty-state__media\"><i data-lucide=\"folder-plus\"></i></span>\n  <h3 class=\"empty-state__title\">No projects yet</h3>\n  <p class=\"empty-state__text\">Create your first project to start organizing your work.</p>\n  <div class=\"empty-state__action\">\n    <button type=\"button\" class=\"button button--primary\"><i data-lucide=\"plus\"></i> New project</button>\n    <button type=\"button\" class=\"button button--neutral button--outline\">Import</button>\n  </div>\n</div>"
+  }
+]

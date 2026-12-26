@@ -10,8 +10,10 @@
   "files": [
     "server.mjs",
     "build-data.mjs",
+    "build-recipes.mjs",
     "sync.sh",
     "data.json",
+    "recipes.json",
     "repo",
     "README.md",
     "LICENSE"

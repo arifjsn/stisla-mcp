@@ -9,3 +9,4 @@ else
   git clone --depth 1 https://github.com/arifjsn/stisla repo
 fi
 node build-data.mjs
+node build-recipes.mjs

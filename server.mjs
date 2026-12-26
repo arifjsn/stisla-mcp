@@ -3,6 +3,9 @@
 // design tokens, guides and the Meridian template to AI models over stdio.
 import fs from "node:fs";
 import path from "node:path";
+import os from "node:os";
+import http from "node:http";
+import crypto from "node:crypto";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
@@ -11,6 +14,110 @@ const DIR = path.dirname(new URL(import.meta.url).pathname);
 const REPO = path.join(DIR, "repo");
 const TEMPLATE_DIR = path.join(REPO, "templates/meridian/html");
 const data = JSON.parse(fs.readFileSync(path.join(DIR, "data.json"), "utf8"));
+const recipesFile = path.join(DIR, "recipes.json");
+const recipes = fs.existsSync(recipesFile) ? JSON.parse(fs.readFileSync(recipesFile, "utf8")) : [];
+
+// ---------- live preview ----------
+const PREVIEW_HOST = process.env.STISLA_PREVIEW_HOST || "127.0.0.1";
+const PREVIEW_DIR = process.env.STISLA_PREVIEW_DIR || path.join(os.tmpdir(), "stisla-mcp-previews");
+const PREVIEW_PORT_START = parseInt(process.env.STISLA_PREVIEW_PORT || "3979", 10);
+let previewServer = null;
+let previewPort = null;
+
+const escHtml = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+// Tailwind browser skips utility generation when the @theme block carries CSS comments — strip them.
+const PREVIEW_THEME_CSS = data.themeCss.replace(/\/\*[\s\S]*?\*\//g, "");
+
+function buildPreviewHtml(html, { title = "Stisla preview", theme = "light" } = {}) {
+  const dark = String(theme).toLowerCase() === "dark";
+  return `<!doctype html>
+<html lang="en"${dark ? ' data-theme="dark"' : ""}>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>${escHtml(title)}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stisla/css@3/dist/stisla.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">${PREVIEW_THEME_CSS}</style>
+<script src="https://unpkg.com/lucide@1.21.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stisla/vanilla@3/dist/stisla.js"></script>
+<style>
+  body { margin: 0; background: var(--color-background); color: var(--color-foreground); font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+  .stisla-preview { padding: 1.5rem; min-height: 100vh; box-sizing: border-box; }
+</style>
+</head>
+<body>
+<div class="stisla-preview">
+${html}
+</div>
+<script>
+  window.addEventListener("DOMContentLoaded", function () {
+    if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
+  });
+</script>
+</body>
+</html>`;
+}
+
+function previewRequestHandler(req, res) {
+  try {
+    const u = new URL(req.url, "http://localhost");
+    if (u.pathname === "/") {
+      const files = fs.existsSync(PREVIEW_DIR) ? fs.readdirSync(PREVIEW_DIR).filter((f) => f.endsWith(".html")) : [];
+      const items = files.sort().reverse().slice(0, 100).map((f) => `<li><a href="/p/${encodeURIComponent(f)}">${escHtml(f)}</a></li>`).join("\n");
+      res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
+      res.end(`<!doctype html><meta charset="utf-8"><title>Stisla MCP previews</title><h1>Stisla MCP previews</h1><ul>${items}</ul>`);
+      return;
+    }
+    if (u.pathname.startsWith("/p/")) {
+      const name = decodeURIComponent(u.pathname.slice(3));
+      if (!/^[A-Za-z0-9._-]+\.html$/.test(name)) { res.writeHead(400); res.end("bad name"); return; }
+      const file = path.join(PREVIEW_DIR, name);
+      if (!fs.existsSync(file)) { res.writeHead(404); res.end("not found"); return; }
+      res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
+      res.end(fs.readFileSync(file));
+      return;
+    }
+    res.writeHead(404); res.end("not found");
+  } catch (err) {
+    res.writeHead(500); res.end(`preview error: ${escHtml(err?.message || String(err))}`);
+  }
+}
+
+function ensurePreviewServer() {
+  if (previewServer) return Promise.resolve(previewPort);
+  fs.mkdirSync(PREVIEW_DIR, { recursive: true });
+  return new Promise((resolve, reject) => {
+    const tryPort = (port) => {
+      const srv = http.createServer(previewRequestHandler);
+      srv.once("error", (err) => {
+        if (err?.code === "EADDRINUSE" && port < PREVIEW_PORT_START + 30) tryPort(port + 1);
+        else reject(err);
+      });
+      srv.listen(port, PREVIEW_HOST, () => {
+        previewServer = srv;
+        previewPort = port;
+        resolve(port);
+      });
+    };
+    tryPort(PREVIEW_PORT_START);
+  });
+}
+
+async function renderPreview(html, title, theme) {
+  const port = await ensurePreviewServer();
+  const base = String(title || "preview").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "preview";
+  const hash = crypto.createHash("sha1").update(html + "|" + (theme || "light") + "|" + (title || "")).digest("hex").slice(0, 10);
+  const name = `${base}-${hash}.html`;
+  const file = path.join(PREVIEW_DIR, name);
+  const page = buildPreviewHtml(html, { title, theme });
+  fs.writeFileSync(file, page);
+  const host = PREVIEW_HOST === "0.0.0.0" ? "127.0.0.1" : PREVIEW_HOST;
+  return `Preview ready.\n- URL: http://${host}:${port}/p/${name}\n- File: ${file}\n- Theme: ${String(theme || "light").toLowerCase()}\n- All previews: http://${host}:${port}/\n\nNotes: preview is served by this MCP process on ${PREVIEW_HOST} (stops when the MCP server exits). Loads @stisla/css, @stisla/vanilla, Lucide and Tailwind (browser build) from CDN, so it needs internet. Use a browser/screenshot tool to inspect it.`;
+}
 
 const norm = (s = "") => String(s).toLowerCase().trim().replace(/^\./, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
@@ -246,6 +353,21 @@ function getInstall(flavor) {
   return out.join("\n");
 }
 
+function listRecipes() {
+  if (!recipes.length) return "No recipes bundled.";
+  return recipes.map((r) => `- ${r.slug} — ${r.title}: ${r.description}`).join("\n");
+}
+
+function getRecipe(name) {
+  const key = norm(name);
+  const r = recipes.find((x) => x.slug === key) || recipes.find((x) => norm(x.title).includes(key) || key.includes(x.slug));
+  if (!r) return `Recipe "${name}" not found. Available: ${recipes.map((x) => x.slug).join(", ")}`;
+  const out = [`# ${r.title}`, "", r.description, "", `Components: ${r.components.map((c) => "`" + c + "`").join(", ")}`];
+  if (r.notes?.length) out.push("", "## Notes", ...r.notes.map((n) => "- " + n));
+  out.push("", "## HTML", codeBlock(r.html, "html"), "", `Preview: call stisla_preview with this HTML (optionally theme "dark") to get a local preview URL.`);
+  return out.join("\n");
+}
+
 const TOOLS = [
   {
     name: "stisla_list_components",
@@ -300,6 +422,29 @@ const TOOLS = [
     description: "Read one file from the Meridian template (e.g. pages/login.njk, pages/index.njk, layouts/app.njk, _partials/_sidebar.njk, assets/css/app.css, assets/js/app-shell.js).",
     inputSchema: { type: "object", properties: { path: { type: "string", description: "Relative path inside templates/meridian/html" } }, required: ["path"] },
   },
+  {
+    name: "stisla_list_recipes",
+    description: "List curated Stisla composition recipes (app shell, table with row actions, form in dialog, confirm delete, toast feedback, empty state).",
+    inputSchema: { type: "object", properties: {} },
+  },
+  {
+    name: "stisla_get_recipe",
+    description: "Get a curated composition recipe: full ready-to-use HTML built from official docs demos, components used, and notes (utility/Tailwind + runtime requirements). Use with stisla_preview.",
+    inputSchema: { type: "object", properties: { name: { type: "string", description: "Recipe slug or title keyword, e.g. app-shell, table-with-actions, form-in-dialog, confirm-delete, toast-feedback, empty-state" } }, required: ["name"] },
+  },
+  {
+    name: "stisla_preview",
+    description: "Render an HTML snippet into a live preview page (Stisla CSS + vanilla runtime + Lucide + Tailwind browser from CDN) served by a local HTTP server. Returns preview URL and file path for browser/screenshot verification.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        html: { type: "string", description: "Stisla markup snippet (or full recipe HTML) to preview" },
+        title: { type: "string", description: "Preview page title (optional)" },
+        theme: { type: "string", enum: ["light", "dark"], default: "light" },
+      },
+      required: ["html"],
+    },
+  },
 ];
 
 const server = new Server(
@@ -311,7 +456,9 @@ const server = new Server(
       "Workflow: stisla_search / stisla_list_components → stisla_get_component for exact markup and variants → " +
       "stisla_get_css / stisla_get_tokens for styling and theming → stisla_get_guide for installation/runtime rules. " +
       "Markup uses plain classes (.button .button--primary .badge .badge--soft); interactive components use data-stisla-* attributes " +
-      "with the @stisla/vanilla runtime (auto-init). For admin pages, reuse the Meridian template files instead of inventing layout.",
+      "with the @stisla/vanilla runtime (auto-init). For admin pages, reuse the Meridian template files instead of inventing layout. " +
+      "For composed UI (page shell, tables, dialogs/forms, confirmations, toasts, empty states) prefer stisla_list_recipes / stisla_get_recipe, " +
+      "and optionally verify the result visually with stisla_preview.",
   },
 );
 
@@ -343,6 +490,13 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
       text = templateList(args.query, args.prefix);
     } else if (name === "stisla_get_template_file") {
       text = getTemplateFile(args.path);
+    } else if (name === "stisla_list_recipes") {
+      text = listRecipes();
+    } else if (name === "stisla_get_recipe") {
+      text = getRecipe(args.name);
+    } else if (name === "stisla_preview") {
+      if (!args.html || !String(args.html).trim()) return { content: [{ type: "text", text: "Provide html to preview." }], isError: true };
+      text = await renderPreview(String(args.html), args.title, args.theme || "light");
     } else {
       return { content: [{ type: "text", text: `Unknown tool: ${name}` }], isError: true };
     }
