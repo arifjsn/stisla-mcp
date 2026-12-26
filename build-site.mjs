@@ -65,6 +65,7 @@ function siteNav(prefix, active) {
     ["Tools", prefix + "index.html#tools", "tools"],
     ["Recipes", prefix + "index.html#recipes", "recipes"],
     ["Components", prefix + "components/index.html", "components"],
+    ["Meridian", prefix + "meridian/index.html", "meridian"],
   ];
   return `<header class="site-header">
   <nav class="navbar navbar--block navbar--expand max-w-6xl mx-auto px-4 sm:px-6" aria-label="Main">
@@ -332,6 +333,23 @@ ${siteNav("", "install")}
     <header class="page__section-header"><h2 class="page__section-title"><i data-lucide="layout-grid"></i> Components — live preview</h2></header>
     <p class="text-muted-foreground">${stat.components} components, ${stat.demos} demos — all rendered live with the Stisla CSS + vanilla runtime. Every component, form control and overlay from the docs.</p>
     <div class="mt-3"><a class="button button--primary" href="components/index.html"><i data-lucide="eye"></i>Open component previews</a></div>
+  </section>
+
+  <section class="page__section mt-10" id="meridian">
+    <header class="page__section-header"><h2 class="page__section-title"><i data-lucide="layout-dashboard"></i> Meridian template — live preview</h2></header>
+    <p class="text-muted-foreground max-w-2xl">The full Meridian admin template rendered from its Nunjucks source: 17 pages (dashboard, orders, products, customers, reports, settings, profile, auth, errors) plus every Stisla component example inside the Meridian shell.</p>
+    <div class="grid sm:grid-cols-2 gap-3 mt-3">
+      <div class="card"><div class="card__body">
+        <div class="card__heading"><span class="card__title">Meridian pages</span><span class="badge badge--soft badge--primary">17 pages</span></div>
+        <p class="card__text">Dashboard, orders, order detail/new, products, product new, customers, reports, profile, settings, login, register, forgot, blank, 403/404/500.</p>
+        <div class="mt-3"><a class="button button--primary" href="meridian/index.html"><i data-lucide="external-link"></i>Open Meridian preview</a></div>
+      </div></div>
+      <div class="card"><div class="card__body">
+        <div class="card__heading"><span class="card__title">Stisla examples in Meridian</span><span class="badge badge--soft">${stat.components} pages</span></div>
+        <p class="card__text">All ${stat.demos} component demos — forms, components, overlays — rendered one page per component inside the Meridian app shell.</p>
+        <div class="mt-3"><a class="button button--outline button--neutral" href="meridian/examples.html"><i data-lucide="layout-grid"></i>Browse Meridian examples</a></div>
+      </div></div>
+    </div>
   </section>
 </main>
 <footer class="site-footer">Stisla MCP · <a class="link" href="https://github.com/arifjsn/stisla-mcp">GitHub</a> · Stisla v3 docs at <a class="link" href="https://stisla.dev">stisla.dev</a> · MIT</footer>

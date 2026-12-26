@@ -1,0 +1,7 @@
+.demo-block { border: 1px solid var(--color-border, #e5e7eb); border-radius: 12px; overflow: hidden; margin-top: 0.75rem; background: var(--color-surface, #fff); }
+.demo-frame { display: block; width: 100%; border: 0; min-height: 96px; height: 240px; background: transparent; }
+.component-card { text-decoration: none; color: inherit; }
+.code-pre { margin: 0; padding: 0.75rem 0.875rem; border-radius: 8px; background: color-mix(in oklch, var(--color-foreground, #111) 6%, transparent); font-size: 12px; line-height: 1.5; overflow-x: auto; white-space: pre; }
+.code-details { margin-top: 0.5rem; font-size: 0.8rem; color: var(--color-muted-foreground, #6b7280); }
+.code-details summary { cursor: pointer; user-select: none; }
+.code-details[open] .code-pre { margin-top: 0.5rem; }
