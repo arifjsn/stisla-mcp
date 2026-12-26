@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawer — Stisla MCP</title>
+<meta name="description" content="An edge-anchored panel for side drawers, filters, and quick captures.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("stisla-mcp-theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stisla/css@3/dist/stisla.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+@theme {
+  
+  --color-*: initial;
+
+  
+  --color-primary: oklch(0.573 0.1844 257.69);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-primary-emphasis: oklch(0.521 0.1844 257.69);
+  --color-success: oklch(0.536 0.1853 149.54);
+  --color-success-foreground: oklch(1 0 0);
+  --color-success-emphasis: oklch(0.484 0.1853 149.54);
+  --color-warning: oklch(0.7697 0.1645 70.61);
+  --color-warning-foreground: oklch(0.27 0 0);
+  --color-warning-emphasis: oklch(0.543 0.1645 70.61);
+  --color-danger: oklch(0.594 0.2229 26.82);
+  --color-danger-foreground: oklch(1 0 0);
+  --color-danger-emphasis: oklch(0.529 0.2229 26.82);
+  --color-info: oklch(0.55 0.148143 238.1044);
+  --color-info-foreground: oklch(1 0 0);
+  --color-info-emphasis: oklch(0.501 0.148143 238.1044);
+
+  
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.27 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-surface-2: oklch(0.98 0 0);
+  --color-surface-3: oklch(0.97 0 0);
+  --color-border: oklch(0.95 0 0);
+  --color-border-strong: oklch(0.93 0 0);
+  --color-muted-foreground: oklch(0.52 0 0);
+
+  
+  --color-overlay: oklch(0.155 0 0);
+  --color-overlay-foreground: oklch(0.98 0 0);
+
+  
+  --color-neutral: oklch(0.91 0 0);
+  --color-neutral-foreground: oklch(0.27 0 0); 
+
+  
+  --color-accent: oklch(0.96 0 0);
+  --color-accent-foreground: oklch(0.27 0 0);
+  --color-highlight: color-mix(in oklch, var(--color-primary) 12%, transparent);
+  --color-highlight-foreground: var(--color-primary-emphasis);
+
+  
+  --color-ring: var(--color-primary);
+
+  
+  
+  --radius: 1rem;
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+  --shadow-sm:
+    0 1px 2px 0 color-mix(in oklch, black 5%, transparent),
+    0 1px 3px 0 color-mix(in oklch, black 4%, transparent);
+  --shadow-md:
+    0 2px 6px -1px color-mix(in oklch, black 5%, transparent),
+    0 8px 16px -4px color-mix(in oklch, black 6%, transparent);
+  --shadow-lg:
+    0 4px 12px -2px color-mix(in oklch, black 6%, transparent),
+    0 16px 36px -8px color-mix(in oklch, black 9%, transparent);
+  --shadow-xl:
+    0 8px 24px -4px color-mix(in oklch, black 7%, transparent),
+    0 24px 56px -12px color-mix(in oklch, black 12%, transparent);
+
+  
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+
+  
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-overlay: 1030;
+  --z-index-modal: 1040;
+  --z-index-popover: 1050;
+  --z-index-toast: 1060;
+  --z-index-tooltip: 1070;
+
+  --transition-duration-fast: 120ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 320ms;
+}
+
+:root {
+  @variant dark {
+    --color-background: oklch(0.155 0 0);
+    --color-foreground: oklch(0.97 0 0);
+    --color-surface: oklch(0.18 0 0);
+    --color-surface-2: oklch(0.21 0 0);
+    --color-surface-3: oklch(0.23 0 0);
+    --color-border: oklch(0.25 0 0);
+    --color-border-strong: oklch(0.32 0 0);
+    --color-muted-foreground: oklch(0.72 0 0);
+    --color-neutral: oklch(0.27 0 0);
+    --color-neutral-foreground: oklch(0.97 0 0);
+    --color-accent: oklch(0.26 0 0);
+    --color-accent-foreground: oklch(0.97 0 0);
+    
+    --color-primary-emphasis: oklch(0.625 0.1844 257.69);
+    --color-success-emphasis: oklch(0.594 0.1853 149.54);
+    --color-warning-emphasis: oklch(0.663 0.1645 70.61);
+    --color-danger-emphasis: oklch(0.641 0.2229 26.82);
+    --color-info-emphasis: oklch(0.609 0.148143 238.1044);
+  }
+}
+
+
+:root {
+  --st-border-width: 1px;
+}
+
+
+@layer base {
+  body {
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+</style>
+<script src="https://unpkg.com/lucide@1.21.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stisla/vanilla@3/dist/stisla.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="min-h-screen">
+<header class="site-header">
+  <nav class="navbar navbar--block navbar--expand max-w-6xl mx-auto px-4 sm:px-6" aria-label="Main">
+    <a class="navbar__brand" href="../index.html"><i data-lucide="hexagon"></i><span>Stisla MCP</span></a>
+    <div class="navbar__menu flex items-center gap-1">
+      <ul class="navbar__nav">
+        <li><a class="navbar__button" href="../index.html#install">Install</a></li>
+        <li><a class="navbar__button" href="../index.html#tools">Tools</a></li>
+        <li><a class="navbar__button" href="../index.html#recipes">Recipes</a></li>
+        <li><a class="navbar__button" href="../components/index.html" data-state="active">Components</a></li>
+      </ul>
+      <button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-theme-toggle aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="button button--sm button--outline button--neutral" href="https://github.com/arifjsn/stisla-mcp" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+    </div>
+  </nav>
+</header>
+<main class="page max-w-4xl mx-auto p-4 sm:p-6">
+  <nav class="text-sm text-muted-foreground mb-4"><a class="link" href="index.html">← All components</a></nav>
+  <header class="page__header">
+    <div class="page__headline">
+      <h1 class="page__title">Drawer</h1>
+      <p class="page__description">An edge-anchored panel for side drawers, filters, and quick captures.</p>
+    </div>
+    <div class="page__action"><a class="button button--outline button--neutral button--sm" href="https://stisla.dev/docs/vanilla/drawer" target="_blank" rel="noopener">Official docs <i data-lucide="external-link"></i></a></div>
+  </header>
+  <section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Basic</h2></header>
+  <p class="text-muted-foreground">A trigger opens the panel via <code>data-stisla-drawer-trigger=&quot;&lt;id&gt;&quot;</code>. The panel itself is a <code>.drawer</code> with an optional <code>.drawer__header</code>, a <code>.drawer__body</code>, and an optional <code>.drawer__footer</code>. The dismiss control is <code>.drawer__close</code>, an inline ghost icon button at the trailing edge of the header row. Default placement is the right edge.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/drawer-0-0.html" title="Drawer — Basic 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button type=&quot;button&quot; class=&quot;button button--primary&quot; data-stisla-drawer-trigger=&quot;drawerBasic&quot;&gt;New task&lt;/button&gt;
+
+&lt;div class=&quot;drawer&quot; id=&quot;drawerBasic&quot; data-stisla-drawer aria-labelledby=&quot;drawerBasicLabel&quot;&gt;
+  &lt;div class=&quot;drawer__backdrop&quot; data-stisla-drawer-dismiss&gt;&lt;/div&gt;
+  &lt;div class=&quot;drawer__content&quot;&gt;
+    &lt;div class=&quot;drawer__header&quot;&gt;
+      &lt;h2 class=&quot;drawer__title&quot; id=&quot;drawerBasicLabel&quot;&gt;New task&lt;/h2&gt;
+      &lt;button type=&quot;button&quot; class=&quot;drawer__close&quot; data-stisla-drawer-dismiss aria-label=&quot;Close&quot;&gt;&lt;i data-lucide=&quot;x&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;drawer__body&quot;&gt;
+      &lt;div class=&quot;field mb-4&quot;&gt;
+        &lt;label for=&quot;taskTitle&quot; class=&quot;field__label&quot;&gt;Title&lt;/label&gt;
+        &lt;input type=&quot;text&quot; class=&quot;input&quot; id=&quot;taskTitle&quot; placeholder=&quot;Write the launch announcement&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;field mb-4&quot;&gt;
+        &lt;label for=&quot;taskDesc&quot; class=&quot;field__label&quot;&gt;Description&lt;/label&gt;
+        &lt;textarea class=&quot;textarea&quot; id=&quot;taskDesc&quot; rows=&quot;4&quot; placeholder=&quot;Anything the assignee should know before they start.&quot;&gt;&lt;/textarea&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;grid grid-cols-2 gap-3&quot;&gt;
+        &lt;div class=&quot;field&quot;&gt;
+          &lt;label for=&quot;taskDue&quot; class=&quot;field__label&quot;&gt;Due&lt;/label&gt;
+          &lt;input type=&quot;date&quot; class=&quot;input&quot; id=&quot;taskDue&quot; /&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;field&quot;&gt;
+          &lt;label for=&quot;taskPriority&quot; class=&quot;field__label&quot;&gt;Priority&lt;/label&gt;
+          &lt;select class=&quot;select&quot; id=&quot;taskPriority&quot;&gt;
+            &lt;option&gt;Low&lt;/option&gt;
+            &lt;option selected&gt;Medium&lt;/option&gt;
+            &lt;option&gt;High&lt;/option&gt;
+          &lt;/select&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;drawer__footer&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button button--ghost button--neutral&quot; data-stisla-drawer-dismiss&gt;Cancel&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button button--primary&quot; data-stisla-drawer-dismiss&gt;Create task&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Keyboard</h2></header>
+  <p class="text-muted-foreground">In the default modal mode, focus is trapped inside the drawer while it&#39;s open. On open, focus lands on the first element marked <code>autofocus</code>, falling back to <code>.drawer__close</code>; on close, focus returns to the trigger that opened it. Non-modal drawers (the No backdrop variant) skip the focus trap so the rest of the page stays reachable. Tab : cycle focus forward through focusable controls (wraps to the first in modal mode) Shift + Tab : cycle focus backward (wraps to the last in modal mode) Escape : dismiss the drawer (unless the backdrop is static, see Static backdrop below)</p>
+  
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Placements</h2></header>
+  <p class="text-muted-foreground">Four modifiers anchor the panel to a viewport edge. <code>.drawer--start</code> slides in from the left, <code>.drawer--end</code> from the right, <code>.drawer--top</code> from above, <code>.drawer--bottom</code> from below. Start and end take a fixed width, top and bottom take a fixed height. Bare <code>.drawer</code> behaves as end.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/drawer-2-0.html" title="Drawer — Placements 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot; data-stisla-drawer-trigger=&quot;drawerStart&quot;&gt;Start&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot; data-stisla-drawer-trigger=&quot;drawerEnd&quot;&gt;End&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot; data-stisla-drawer-trigger=&quot;drawerTop&quot;&gt;Top&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot; data-stisla-drawer-trigger=&quot;drawerBottom&quot;&gt;Bottom&lt;/button&gt;
+
+&lt;div class=&quot;drawer drawer--start&quot; id=&quot;drawerStart&quot; data-stisla-drawer&gt;
+  &lt;div class=&quot;drawer__backdrop&quot; data-stisla-drawer-dismiss&gt;&lt;/div&gt;
+  &lt;div class=&quot;drawer__content&quot;&gt;
+    &lt;div class=&quot;drawer__header&quot;&gt;
+      &lt;h2 class=&quot;drawer__title&quot;&gt;Account&lt;/h2&gt;
+      &lt;button type=&quot;button&quot; class=&quot;drawer__close&quot; data-stisla-drawer-dismiss aria-label=&quot;Close&quot;&gt;&lt;i data-lucide=&quot;x&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;drawer__body p-0&quot;&gt;
+      &lt;ul class=&quot;list-group list-group--seamless&quot;&gt;
+        &lt;li class=&quot;media&quot;&gt;
+          &lt;span class=&quot;media__figure&quot;&gt;&lt;span class=&quot;icon-box icon-box--primary&quot;&gt;&lt;i data-lucide=&quot;user&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/span&gt;
+          &lt;div class=&quot;media__content&quot;&gt;&lt;div class=&quot;media__title&quot;&gt;Profile&lt;/div&gt;&lt;div class=&quot;media__description&quot;&gt;Name, avatar, bio&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;media__action&quot;&gt;&lt;i data-lucide=&quot;chevron-right&quot; width=&quot;18&quot; class=&quot;text-muted-foreground&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+        &lt;/li&gt;
+        &lt;li class=&quot;media&quot;&gt;
+          &lt;span class=&quot;media__figure&quot;&gt;&lt;span class=&quot;icon-box icon-box--info&quot;&gt;&lt;i data-lucide=&quot;bell&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/span&gt;
+          &lt;div class=&quot;media__content&quot;&gt;&lt;div class=&quot;media__title&quot;&gt;Notifications&lt;/div&gt;&lt;div class=&quot;media__description&quot;&gt;Email, push, digest&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;media__action&quot;&gt;&lt;i data-lucide=&quot;chevron-right&quot; width=&quot;18&quot; class=&quot;text-muted-foreground&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+        &lt;/li&gt;
+        &lt;li class=&quot;media&quot;&gt;
+          &lt;span class=&quot;media__figure&quot;&gt;&lt;span class=&quot;icon-box icon-box--warning&quot;&gt;&lt;i data-lucide=&quot;credit-card&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/span&gt;
+          &lt;div class=&quot;media__content&quot;&gt;&lt;div class=&quot;media__title&quot;&gt;Billing&lt;/div&gt;&lt;div class=&quot;media__description&quot;&gt;Plan, invoices, payment method&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;media__action&quot;&gt;&lt;i data-lucide=&quot;chevron-right&quot; width=&quot;18&quot; class=&quot;text-muted-foreground&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+        &lt;/li&gt;
+        &lt;li class=&quot;media&quot;&gt;
+          &lt;span class=&quot;media__figure&quot;&gt;&lt;span class=&quot;icon-box&quot;&gt;&lt;i data-lucide=&quot;shield&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/span&gt;
+          &lt;div class=&quot;media__content&quot;&gt;&lt;div class=&quot;media__title&quot;&gt;Security&lt;/div&gt;&lt;div class=&quot;media__description&quot;&gt;Password, 2FA, sessions&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;media__action&quot;&gt;&lt;i data-lucide=&quot;chevron-right&quot; width=&quot;18&quot; class=&quot;text-muted-foreground&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;drawer drawer--end&quot; id=&quot;drawerEnd&quot; data-stisla-drawer&gt;
+  &lt;div class=&quot;drawer__backdrop&quot; data-stisla-drawer-dismiss&gt;&lt;/div&gt;
+  &lt;div class=&quot;drawer__content&quot;&gt;
+    &lt;div class=&quot;drawer__header&quot;&gt;
+      &lt;h2 class=&quot;drawer__title&quot;&gt;Notifications&lt;/h2&gt;
+      &lt;button type=&quot;button&quot; class=&quot;drawer__close&quot; data-stisla-drawer-dismiss aria-label=&quot;Close&quot;&gt;&lt;i data-lucide=&quot;x&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;drawer__body&quot;&gt;
+      &lt;div class=&quot;flex flex-wrap md:flex-nowrap gap-3 mb-4 pb-4 border-b border-[var(--color-border)]&quot;&gt;
+        &lt;span class=&quot;media__figure&quot;&gt;&lt;span class=&quot;icon-box icon-box--success icon-box--circle shrink-0&quot;&gt;&lt;i data-lucide=&quot;check&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;div&gt;
+          &lt;div class=&quot;font-medium&quot;&gt;Deploy finished&lt;/div&gt;
+          &lt;p class=&quot;text-muted-foreground m-0 mb-1 text-sm&quot;&gt;Build #2147 shipped to production in 4m 12s.&lt;/p&gt;
+          &lt;span class=&quot;text-sm text-muted-foreground&quot;&gt;2 minutes ago&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;flex flex-wrap md:flex-nowrap gap-3 mb-4 pb-4 border-b border-[var(--color-border)]&quot;&gt;
+        &lt;span class=&quot;media__figure&quot;&gt;&lt;span class=&quot;icon-box icon-box--info icon-box--circle shrink-0&quot;&gt;&lt;i data-lucide=&quot;message-square&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;div&gt;
+          &lt;div class=&quot;font-medium&quot;&gt;Amelia replied&lt;/div&gt;
+          &lt;p class=&quot;text-muted-foreground m-0 mb-1 text-sm&quot;&gt;Let&#39;s pair on the cart bug tomorrow morning.&lt;/p&gt;
+          &lt;span class=&quot;text-sm text-muted-foreground&quot;&gt;12 minutes ago&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;flex flex-wrap md:flex-nowrap gap-3&quot;&gt;
+        &lt;span class=&quot;media__figure&quot;&gt;&lt;span class=&quot;icon-box icon-box--warning icon-box--circle shrink-0&quot;&gt;&lt;i data-lucide=&quot;triangle-alert&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;div&gt;
+          &lt;div class=&quot;font-medium&quot;&gt;Disk above 80%&lt;/div&gt;
+          &lt;p class=&quot;text-muted-foreground m-0 mb-1 text-sm&quot;&gt;db-primary-2 is at 84% used. Consider expanding the volume.&lt;/p&gt;
+          &lt;span class=&quot;text-sm text-muted-foreground&quot;&gt;35 minutes ago&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;drawer drawer--top&quot; id=&quot;drawerTop&quot; data-stisla-drawer style=&quot;--drawer-height: 16rem&quot;&gt;
+  &lt;div class=&quot;drawer__backdrop&quot; data-stisla-drawer-dismiss&gt;&lt;/div&gt;
+  &lt;div class=&quot;drawer__content&quot;&gt;
+    &lt;div class=&quot;drawer__header&quot;&gt;
+      &lt;h2 class=&quot;drawer__title&quot;&gt;What&#39;s new in June&lt;/h2&gt;
+      &lt;button type=&quot;button&quot; class=&quot;drawer__close&quot; data-stisla-drawer-dismiss aria-label=&quot;Close&quot;&gt;&lt;i data-lucide=&quot;x&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;drawer__body&quot;&gt;
+      &lt;div class=&quot;grid md:grid-cols-3 gap-3&quot;&gt;
+        &lt;div&gt;
+          &lt;span class=&quot;badge badge--primary mb-2&quot;&gt;New&lt;/span&gt;
+          &lt;div class=&quot;font-medium mb-1&quot;&gt;Bulk reassign&lt;/div&gt;
+          &lt;p class=&quot;text-muted-foreground m-0 text-sm&quot;&gt;Move many tasks to a new owner in one go from the board view.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+          &lt;span class=&quot;badge badge--success mb-2&quot;&gt;Improved&lt;/span&gt;
+          &lt;div class=&quot;font-medium mb-1&quot;&gt;Faster search&lt;/div&gt;
+          &lt;p class=&quot;text-muted-foreground m-0 text-sm&quot;&gt;Workspace search now returns results in under 100ms for most queries.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+          &lt;span class=&quot;badge badge--warning mb-2&quot;&gt;Fixed&lt;/span&gt;
+          &lt;div class=&quot;font-medium mb-1&quot;&gt;Recurring task DST&lt;/div&gt;
+          &lt;p class=&quot;text-muted-foreground m-0 text-sm&quot;&gt;Recurring tasks no longer drift by an hour around daylight saving.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;drawer drawer--bottom&quot; id=&quot;drawerBottom&quot; data-stisla-drawer style=&quot;--drawer-height: 14rem&quot;&gt;
+  &lt;div class=&quot;drawer__backdrop&quot; data-stisla-drawer-dismiss&gt;&lt;/div&gt;
+  &lt;div class=&quot;drawer__content&quot;&gt;
+    &lt;div class=&quot;drawer__header&quot;&gt;
+      &lt;div class=&quot;flex flex-wrap mx-auto w-full items-center max-w-[30rem]&quot;&gt;
+        &lt;h2 class=&quot;drawer__title&quot;&gt;Share this report&lt;/h2&gt;
+        &lt;button type=&quot;button&quot; class=&quot;drawer__close&quot; data-stisla-drawer-dismiss aria-label=&quot;Close&quot;&gt;&lt;i data-lucide=&quot;x&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;drawer__body&quot;&gt;
+      &lt;div class=&quot;mx-auto w-full max-w-[30rem]&quot;&gt;
+        &lt;div class=&quot;input-group mb-4&quot;&gt;
+          &lt;input type=&quot;text&quot; class=&quot;input&quot; value=&quot;https://app.example.com/r/q3-revenue&quot; readonly /&gt;
+          &lt;button class=&quot;button button--outline button--neutral&quot; type=&quot;button&quot;&gt;Copy link&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;flex flex-wrap items-center gap-2&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot;&gt;&lt;i data-lucide=&quot;mail&quot;&gt;&lt;/i&gt; Email&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot;&gt;&lt;i data-lucide=&quot;message-circle&quot;&gt;&lt;/i&gt; Slack&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot;&gt;&lt;i data-lucide=&quot;download&quot;&gt;&lt;/i&gt; Download PDF&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot;&gt;&lt;i data-lucide=&quot;printer&quot;&gt;&lt;/i&gt; Print&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Floating</h2></header>
+  <p class="text-muted-foreground">Add <code>.drawer--floating</code> to detach the panel from the viewport. It gains a gap on every side, rounded corners, and a full border so it reads as a raised card instead of a flush sheet. The modifier stacks onto any placement. Tune the breathing room with <code>--drawer-gap</code> and the corners with <code>--drawer-radius</code>.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/drawer-3-0.html" title="Drawer — Floating 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot; data-stisla-drawer-trigger=&quot;drawerFloatStart&quot;&gt;Start&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot; data-stisla-drawer-trigger=&quot;drawerFloatEnd&quot;&gt;End&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot; data-stisla-drawer-trigger=&quot;drawerFloatBottom&quot;&gt;Bottom&lt;/button&gt;
+
+&lt;div class=&quot;drawer drawer--floating drawer--start&quot; id=&quot;drawerFloatStart&quot; data-stisla-drawer&gt;
+  &lt;div class=&quot;drawer__backdrop&quot; data-stisla-drawer-dismiss&gt;&lt;/div&gt;
+  &lt;div class=&quot;drawer__content&quot;&gt;
+    &lt;div class=&quot;drawer__header&quot;&gt;
+      &lt;h2 class=&quot;drawer__title&quot;&gt;Invite people&lt;/h2&gt;
+      &lt;button type=&quot;button&quot; class=&quot;drawer__close&quot; data-stisla-drawer-dismiss aria-label=&quot;Close&quot;&gt;&lt;i data-lucide=&quot;x&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;drawer__body&quot;&gt;
+      &lt;p class=&quot;text-muted-foreground&quot;&gt;Send an invite and they&#39;ll join the workspace right away.&lt;/p&gt;
+      &lt;div class=&quot;field mb-4&quot;&gt;
+        &lt;label for=&quot;inviteEmail&quot; class=&quot;field__label&quot;&gt;Email&lt;/label&gt;
+        &lt;input type=&quot;email&quot; class=&quot;input&quot; id=&quot;inviteEmail&quot; placeholder=&quot;teammate@example.com&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;
+        &lt;label for=&quot;inviteRole&quot; class=&quot;field__label&quot;&gt;Role&lt;/label&gt;
+        &lt;select class=&quot;select&quot; id=&quot;inviteRole&quot;&gt;
+          &lt;option selected&gt;Member&lt;/option&gt;
+          &lt;option&gt;Admin&lt;/option&gt;
+          &lt;option&gt;Viewer&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;drawer__footer&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button button--ghost button--neutral&quot; data-stisla-drawer-dismiss&gt;Cancel&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button button--primary&quot; data-stisla-drawer-dismiss&gt;Send invite&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;drawer drawer--floating&quot; id=&quot;drawerFloatEnd&quot; data-stisla-drawer&gt;
+  &lt;div class=&quot;drawer__backdrop&quot; data-stisla-drawer-dismiss&gt;&lt;/div&gt;
+  &lt;div class=&quot;drawer__content&quot;&gt;
+    &lt;div class=&quot;drawer__header&quot;&gt;
+      &lt;h2 class=&quot;drawer__title&quot;&gt;Help &amp;amp; resources&lt;/h2&gt;
+      &lt;button type=&quot;button&quot; class=&quot;drawer__close&quot; data-stisla-drawer-dismiss aria-label=&quot;Close&quot;&gt;&lt;i data-lucide=&quot;x&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;drawer__body p-0&quot;&gt;
+      &lt;ul class=&quot;list-group list-group--seamless&quot;&gt;
+        &lt;li class=&quot;media&quot;&gt;
+          &lt;span class=&quot;media__figure&quot;&gt;&lt;span class=&quot;icon-box icon-box--primary&quot;&gt;&lt;i data-lucide=&quot;book-open&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/span&gt;
+          &lt;div class=&quot;media__content&quot;&gt;&lt;div class=&quot;media__title&quot;&gt;Documentation&lt;/div&gt;&lt;div class=&quot;media__description&quot;&gt;Guides and API reference&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;media__action&quot;&gt;&lt;i data-lucide=&quot;chevron-right&quot; width=&quot;18&quot; class=&quot;text-muted-foreground&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+        &lt;/li&gt;
+        &lt;li class=&quot;media&quot;&gt;
+          &lt;span class=&quot;media__figure&quot;&gt;&lt;span class=&quot;icon-box icon-box--info&quot;&gt;&lt;i data-lucide=&quot;message-circle&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/span&gt;
+          &lt;div class=&quot;media__content&quot;&gt;&lt;div class=&quot;media__title&quot;&gt;Contact support&lt;/div&gt;&lt;div class=&quot;media__description&quot;&gt;Replies within a day&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;media__action&quot;&gt;&lt;i data-lucide=&quot;chevron-right&quot; width=&quot;18&quot; class=&quot;text-muted-foreground&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+        &lt;/li&gt;
+        &lt;li class=&quot;media&quot;&gt;
+          &lt;span class=&quot;media__figure&quot;&gt;&lt;span class=&quot;icon-box icon-box--warning&quot;&gt;&lt;i data-lucide=&quot;keyboard&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/span&gt;
+          &lt;div class=&quot;media__content&quot;&gt;&lt;div class=&quot;media__title&quot;&gt;Keyboard shortcuts&lt;/div&gt;&lt;div class=&quot;media__description&quot;&gt;Work faster with hotkeys&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;media__action&quot;&gt;&lt;i data-lucide=&quot;chevron-right&quot; width=&quot;18&quot; class=&quot;text-muted-foreground&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;drawer drawer--floating drawer--bottom&quot; id=&quot;drawerFloatBottom&quot; data-stisla-drawer style=&quot;--drawer-height: 14rem&quot;&gt;
+  &lt;div class=&quot;drawer__backdrop&quot; data-stisla-drawer-dismiss&gt;&lt;/div&gt;
+  &lt;div class=&quot;drawer__content&quot;&gt;
+    &lt;div class=&quot;drawer__header&quot;&gt;
+      &lt;h2 class=&quot;drawer__title&quot;&gt;Cookie preferences&lt;/h2&gt;
+      &lt;button type=&quot;button&quot; class=&quot;drawer__close&quot; data-stisla-drawer-dismiss aria-label=&quot;Close&quot;&gt;&lt;i data-lucide=&quot;x&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;drawer__body&quot;&gt;
+      &lt;p class=&quot;text-muted-foreground m-0&quot;&gt;We use cookies to keep you signed in, remember your preferences, and understand how the app is used.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;drawer__footer&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button button--ghost button--neutral&quot; data-stisla-drawer-dismiss&gt;Reject all&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button button--primary&quot; data-stisla-drawer-dismiss&gt;Accept all&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Sized</h2></header>
+  <p class="text-muted-foreground">Override <code>--drawer-width</code> (start/end) or <code>--drawer-height</code> (top/bottom) inline on the root to retune a single instance. The default width is <code>22rem</code>; this one widens to <code>28rem</code> for a roomier form layout.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/drawer-4-0.html" title="Drawer — Sized 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button type=&quot;button&quot; class=&quot;button button--primary&quot; data-stisla-drawer-trigger=&quot;drawerSized&quot;&gt;Edit profile&lt;/button&gt;
+
+&lt;div class=&quot;drawer&quot; id=&quot;drawerSized&quot; data-stisla-drawer style=&quot;--drawer-width: 28rem&quot;&gt;
+  &lt;div class=&quot;drawer__backdrop&quot; data-stisla-drawer-dismiss&gt;&lt;/div&gt;
+  &lt;div class=&quot;drawer__content&quot;&gt;
+    &lt;div class=&quot;drawer__header&quot;&gt;
+      &lt;h2 class=&quot;drawer__title&quot;&gt;Edit profile&lt;/h2&gt;
+      &lt;button type=&quot;button&quot; class=&quot;drawer__close&quot; data-stisla-drawer-dismiss aria-label=&quot;Close&quot;&gt;&lt;i data-lucide=&quot;x&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;drawer__body&quot;&gt;
+      &lt;div class=&quot;grid grid-cols-2 gap-3&quot;&gt;
+        &lt;div class=&quot;field&quot;&gt;
+          &lt;label for=&quot;profileFirst&quot; class=&quot;field__label&quot;&gt;First name&lt;/label&gt;
+          &lt;input type=&quot;text&quot; class=&quot;input&quot; id=&quot;profileFirst&quot; value=&quot;Nauval&quot; /&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;field&quot;&gt;
+          &lt;label for=&quot;profileLast&quot; class=&quot;field__label&quot;&gt;Last name&lt;/label&gt;
+          &lt;input type=&quot;text&quot; class=&quot;input&quot; id=&quot;profileLast&quot; value=&quot;Azhar&quot; /&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;field col-span-2&quot;&gt;
+          &lt;label for=&quot;profileBio&quot; class=&quot;field__label&quot;&gt;Bio&lt;/label&gt;
+          &lt;textarea class=&quot;textarea&quot; id=&quot;profileBio&quot; rows=&quot;3&quot;&gt;Designer and maintainer of Stisla.&lt;/textarea&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;field col-span-2&quot;&gt;
+          &lt;label for=&quot;profileEmail&quot; class=&quot;field__label&quot;&gt;Email&lt;/label&gt;
+          &lt;input type=&quot;email&quot; class=&quot;input&quot; id=&quot;profileEmail&quot; value=&quot;nauvalazhar2@gmail.com&quot; /&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;drawer__footer&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button button--ghost button--neutral&quot; data-stisla-drawer-dismiss&gt;Cancel&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button button--primary&quot; data-stisla-drawer-dismiss&gt;Save changes&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Body scroll allowed</h2></header>
+  <p class="text-muted-foreground">Set <code>data-stisla-drawer-scroll=&quot;true&quot;</code> to let the page behind keep scrolling while the panel is open. Useful for activity feeds or reference panels that support the main task without interrupting it.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/drawer-5-0.html" title="Drawer — Body scroll allowed 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button type=&quot;button&quot; class=&quot;button button--primary&quot; data-stisla-drawer-trigger=&quot;drawerActivity&quot;&gt;Open activity&lt;/button&gt;
+
+&lt;aside class=&quot;drawer&quot; id=&quot;drawerActivity&quot; data-stisla-drawer data-stisla-drawer-scroll=&quot;true&quot; data-stisla-drawer-backdrop=&quot;false&quot; aria-label=&quot;Activity&quot;&gt;
+  &lt;div class=&quot;drawer__backdrop&quot; data-stisla-drawer-dismiss&gt;&lt;/div&gt;
+  &lt;div class=&quot;drawer__content&quot;&gt;
+    &lt;div class=&quot;drawer__header&quot;&gt;
+      &lt;h2 class=&quot;drawer__title&quot;&gt;Activity&lt;/h2&gt;
+      &lt;button type=&quot;button&quot; class=&quot;drawer__close&quot; data-stisla-drawer-dismiss aria-label=&quot;Close&quot;&gt;&lt;i data-lucide=&quot;x&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;drawer__body&quot;&gt;
+      &lt;ol class=&quot;m-0 p-0 list-none&quot;&gt;
+        &lt;li class=&quot;flex flex-wrap items-center gap-3 mb-4&quot;&gt;
+          &lt;div class=&quot;icon-box icon-box--primary icon-box--circle shrink-0&quot; style=&quot;--icon-box-size: 2rem&quot;&gt;&lt;i data-lucide=&quot;git-commit&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+          &lt;div&gt;&lt;div&gt;&lt;span class=&quot;font-medium&quot;&gt;Amelia&lt;/span&gt; pushed 3 commits to &lt;code&gt;main&lt;/code&gt;&lt;/div&gt;&lt;span class=&quot;text-sm text-muted-foreground&quot;&gt;9:42 AM&lt;/span&gt;&lt;/div&gt;
+        &lt;/li&gt;
+        &lt;li class=&quot;flex flex-wrap items-center gap-3 mb-4&quot;&gt;
+          &lt;div class=&quot;icon-box icon-box--success icon-box--circle shrink-0&quot; style=&quot;--icon-box-size: 2rem&quot;&gt;&lt;i data-lucide=&quot;check&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+          &lt;div&gt;&lt;div&gt;&lt;span class=&quot;font-medium&quot;&gt;Jonas&lt;/span&gt; completed Audit checkout copy&lt;/div&gt;&lt;span class=&quot;text-sm text-muted-foreground&quot;&gt;9:31 AM&lt;/span&gt;&lt;/div&gt;
+        &lt;/li&gt;
+        &lt;li class=&quot;flex flex-wrap items-center gap-3 mb-4&quot;&gt;
+          &lt;div class=&quot;icon-box icon-box--warning icon-box--circle shrink-0&quot; style=&quot;--icon-box-size: 2rem&quot;&gt;&lt;i data-lucide=&quot;user-plus&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+          &lt;div&gt;&lt;div&gt;&lt;span class=&quot;font-medium&quot;&gt;Lena&lt;/span&gt; joined the workspace&lt;/div&gt;&lt;span class=&quot;text-sm text-muted-foreground&quot;&gt;Yesterday&lt;/span&gt;&lt;/div&gt;
+        &lt;/li&gt;
+        &lt;li class=&quot;flex flex-wrap items-center gap-3&quot;&gt;
+          &lt;div class=&quot;icon-box icon-box--danger icon-box--circle shrink-0&quot; style=&quot;--icon-box-size: 2rem&quot;&gt;&lt;i data-lucide=&quot;circle-alert&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+          &lt;div&gt;&lt;div&gt;Build #2143 failed on &lt;code&gt;release/v2&lt;/code&gt;&lt;/div&gt;&lt;span class=&quot;text-sm text-muted-foreground&quot;&gt;Yesterday&lt;/span&gt;&lt;/div&gt;
+        &lt;/li&gt;
+      &lt;/ol&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/aside&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Static backdrop</h2></header>
+  <p class="text-muted-foreground">Set <code>data-stisla-drawer-backdrop=&quot;static&quot;</code> and <code>data-stisla-drawer-keyboard=&quot;false&quot;</code> to force a deliberate dismiss. The backdrop click shakes the panel along its slide axis instead of closing. Explicit dismiss controls still close.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/drawer-6-0.html" title="Drawer — Static backdrop 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button type=&quot;button&quot; class=&quot;button button--primary&quot; data-stisla-drawer-trigger=&quot;drawerSetup&quot;&gt;Finish setup&lt;/button&gt;
+
+&lt;div class=&quot;drawer&quot; id=&quot;drawerSetup&quot; data-stisla-drawer data-stisla-drawer-backdrop=&quot;static&quot; data-stisla-drawer-keyboard=&quot;false&quot;&gt;
+  &lt;div class=&quot;drawer__backdrop&quot; data-stisla-drawer-dismiss&gt;&lt;/div&gt;
+  &lt;div class=&quot;drawer__content&quot;&gt;
+    &lt;div class=&quot;drawer__header&quot;&gt;
+      &lt;h2 class=&quot;drawer__title&quot;&gt;Finish your profile&lt;/h2&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;drawer__body&quot;&gt;
+      &lt;p class=&quot;text-muted-foreground&quot;&gt;A few details so teammates know who they&#39;re working with.&lt;/p&gt;
+      &lt;div class=&quot;field mb-4&quot;&gt;
+        &lt;label for=&quot;setupName&quot; class=&quot;field__label&quot;&gt;Full name&lt;/label&gt;
+        &lt;input type=&quot;text&quot; class=&quot;input&quot; id=&quot;setupName&quot; value=&quot;Nauval Azhar&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;field mb-4&quot;&gt;
+        &lt;label for=&quot;setupRole&quot; class=&quot;field__label&quot;&gt;Role&lt;/label&gt;
+        &lt;select class=&quot;select&quot; id=&quot;setupRole&quot;&gt;
+          &lt;option&gt;Engineering&lt;/option&gt;
+          &lt;option selected&gt;Design&lt;/option&gt;
+          &lt;option&gt;Product&lt;/option&gt;
+          &lt;option&gt;Operations&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;
+        &lt;label for=&quot;setupTimezone&quot; class=&quot;field__label&quot;&gt;Timezone&lt;/label&gt;
+        &lt;select class=&quot;select&quot; id=&quot;setupTimezone&quot;&gt;
+          &lt;option&gt;UTC−05:00 New York&lt;/option&gt;
+          &lt;option&gt;UTC+00:00 London&lt;/option&gt;
+          &lt;option selected&gt;UTC+07:00 Jakarta&lt;/option&gt;
+          &lt;option&gt;UTC+09:00 Tokyo&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;drawer__footer&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button button--primary button--block&quot; data-stisla-drawer-dismiss&gt;Save and continue&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">No backdrop</h2></header>
+  <p class="text-muted-foreground">Set <code>data-stisla-drawer-backdrop=&quot;false&quot;</code> to drop the dim entirely so the panel sits alongside the main content. Pair with <code>data-stisla-drawer-scroll=&quot;true&quot;</code> for filter panels and inspector strips the user wants to keep open while they read or click around.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/drawer-7-0.html" title="Drawer — No backdrop 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot; data-stisla-drawer-trigger=&quot;drawerFilters&quot;&gt;&lt;i data-lucide=&quot;filter&quot;&gt;&lt;/i&gt; Filters&lt;/button&gt;
+
+&lt;aside class=&quot;drawer drawer--start&quot; id=&quot;drawerFilters&quot; data-stisla-drawer data-stisla-drawer-backdrop=&quot;false&quot; data-stisla-drawer-scroll=&quot;true&quot; aria-label=&quot;Filters&quot;&gt;
+  &lt;div class=&quot;drawer__backdrop&quot; data-stisla-drawer-dismiss&gt;&lt;/div&gt;
+  &lt;div class=&quot;drawer__content&quot;&gt;
+    &lt;div class=&quot;drawer__header&quot;&gt;
+      &lt;h2 class=&quot;drawer__title&quot;&gt;Filters&lt;/h2&gt;
+      &lt;button type=&quot;button&quot; class=&quot;drawer__close&quot; data-stisla-drawer-dismiss aria-label=&quot;Close&quot;&gt;&lt;i data-lucide=&quot;x&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;drawer__body&quot;&gt;
+      &lt;div class=&quot;mb-6&quot;&gt;
+        &lt;div class=&quot;font-medium mb-2&quot;&gt;Status&lt;/div&gt;
+        &lt;div class=&quot;field&quot;&gt;
+          &lt;div class=&quot;field__item&quot;&gt;
+            &lt;input class=&quot;checkbox&quot; type=&quot;checkbox&quot; id=&quot;fStatusOpen&quot; checked /&gt;
+            &lt;label class=&quot;field__label&quot; for=&quot;fStatusOpen&quot;&gt;Open&lt;/label&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;field__item&quot;&gt;
+            &lt;input class=&quot;checkbox&quot; type=&quot;checkbox&quot; id=&quot;fStatusProgress&quot; checked /&gt;
+            &lt;label class=&quot;field__label&quot; for=&quot;fStatusProgress&quot;&gt;In progress&lt;/label&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;field__item&quot;&gt;
+            &lt;input class=&quot;checkbox&quot; type=&quot;checkbox&quot; id=&quot;fStatusReview&quot; /&gt;
+            &lt;label class=&quot;field__label&quot; for=&quot;fStatusReview&quot;&gt;In review&lt;/label&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;field__item&quot;&gt;
+            &lt;input class=&quot;checkbox&quot; type=&quot;checkbox&quot; id=&quot;fStatusDone&quot; /&gt;
+            &lt;label class=&quot;field__label&quot; for=&quot;fStatusDone&quot;&gt;Done&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;mb-6&quot;&gt;
+        &lt;div class=&quot;font-medium mb-2&quot;&gt;Priority&lt;/div&gt;
+        &lt;div class=&quot;field&quot;&gt;
+          &lt;div class=&quot;field__item&quot;&gt;
+            &lt;input class=&quot;checkbox&quot; type=&quot;checkbox&quot; id=&quot;fPriorityHigh&quot; checked /&gt;
+            &lt;label class=&quot;field__label&quot; for=&quot;fPriorityHigh&quot;&gt;High&lt;/label&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;field__item&quot;&gt;
+            &lt;input class=&quot;checkbox&quot; type=&quot;checkbox&quot; id=&quot;fPriorityMed&quot; /&gt;
+            &lt;label class=&quot;field__label&quot; for=&quot;fPriorityMed&quot;&gt;Medium&lt;/label&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;field__item&quot;&gt;
+            &lt;input class=&quot;checkbox&quot; type=&quot;checkbox&quot; id=&quot;fPriorityLow&quot; /&gt;
+            &lt;label class=&quot;field__label&quot; for=&quot;fPriorityLow&quot;&gt;Low&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;
+        &lt;label for=&quot;fAssignee&quot; class=&quot;field__label font-medium&quot;&gt;Assignee&lt;/label&gt;
+        &lt;select class=&quot;select&quot; id=&quot;fAssignee&quot;&gt;
+          &lt;option selected&gt;Anyone&lt;/option&gt;
+          &lt;option&gt;Me&lt;/option&gt;
+          &lt;option&gt;Amelia&lt;/option&gt;
+          &lt;option&gt;Jonas&lt;/option&gt;
+          &lt;option&gt;Priya&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;drawer__footer&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button button--ghost button--neutral&quot; data-stisla-drawer-dismiss&gt;Reset&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button button--primary&quot; data-stisla-drawer-dismiss&gt;Apply filters&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/aside&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Events</h2></header>
+  <p class="text-muted-foreground">Four events fire on the <code>.drawer</code> root. The <code>opening</code> and <code>closing</code> events are cancelable. <code>stisla:drawer:opening</code> fires before the panel slides in. Call <code>preventDefault()</code> to abort. <code>stisla:drawer:opened</code> fires once the open transition lands and focus is in place. <code>stisla:drawer:closing</code> fires before the panel slides out. Call <code>preventDefault()</code> to keep it open. <code>stisla:drawer:closed</code> fires once the panel is fully hidden and (in modal mode) focus has returned to the trigger.</p>
+  
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Customization</h2></header>
+  <p class="text-muted-foreground">Override these on the <code>.drawer</code> root (or globally) to retune a single instance. Geometry Variable Use <code>--drawer-width</code> Panel width for <code>--start</code> and <code>--end</code> (default). <code>--drawer-height</code> Panel height for <code>--top</code> and <code>--bottom</code>. <code>--drawer-padding-block</code> Top and bottom padding of the header and body. <code>--drawer-padding-inline</code> Left and right padding of the header and body. <code>--drawer-gap</code> Breathing room around the panel under <code>--floating</code>. <code>--drawer-z-index</code> Stack level. One tier below dialog. Surface Variable Use <code>--drawer-bg</code> Panel fill. <code>--drawer-color</code> Panel text color. <code>--drawer-border-width</code> Inner-edge border thickness; set <code>0</code> to drop it. <code>--drawer-border-color</code> Inner-edge border (only the side facing the viewport). <code>--drawer-radius</code> Corner radius under <code>--floating</code>. <code>--drawer-shadow</code> Soft ambient shadow around the panel. Backdrop Variable Use <code>--drawer-backdrop-bg</code> Dim color over the page behind. <code>--drawer-backdrop-blur</code> Backdrop blur radius. Title Variable Use <code>--drawer-title-font-size</code> Pins the title size so any heading tag reads the same. <code>--drawer-title-font-weight</code> Title weight. Close chip Variable Use <code>--drawer-close-size</code> Width and height of the dismiss chip. <code>--drawer-close-color</code> Resting icon color. <code>--drawer-close-color-hover</code> Hover and focus icon color. <code>--drawer-close-bg-hover</code> Hover and focus chip background. Footer Variable Use <code>--drawer-footer-padding-block</code> Top and bottom padding for the footer band. <code>--drawer-footer-bg</code> Footer fill. Tints to the alt surface so the seam reads against the body. <code>--drawer-footer-border-color</code> Top border of the footer band. Motion Variable Use <code>--drawer-transition-duration</code> Slide and backdrop fade duration. Zeroed under <code>prefers-reduced-motion: reduce</code>.</p>
+  
+  
+</section>
+</main>
+<footer class="site-footer">Stisla MCP · <a class="link" href="https://github.com/arifjsn/stisla-mcp">GitHub</a> · MIT</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

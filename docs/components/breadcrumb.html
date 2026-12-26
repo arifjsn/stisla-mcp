@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breadcrumb — Stisla MCP</title>
+<meta name="description" content="A trail of links showing where the user is inside the page hierarchy.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("stisla-mcp-theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stisla/css@3/dist/stisla.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+@theme {
+  
+  --color-*: initial;
+
+  
+  --color-primary: oklch(0.573 0.1844 257.69);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-primary-emphasis: oklch(0.521 0.1844 257.69);
+  --color-success: oklch(0.536 0.1853 149.54);
+  --color-success-foreground: oklch(1 0 0);
+  --color-success-emphasis: oklch(0.484 0.1853 149.54);
+  --color-warning: oklch(0.7697 0.1645 70.61);
+  --color-warning-foreground: oklch(0.27 0 0);
+  --color-warning-emphasis: oklch(0.543 0.1645 70.61);
+  --color-danger: oklch(0.594 0.2229 26.82);
+  --color-danger-foreground: oklch(1 0 0);
+  --color-danger-emphasis: oklch(0.529 0.2229 26.82);
+  --color-info: oklch(0.55 0.148143 238.1044);
+  --color-info-foreground: oklch(1 0 0);
+  --color-info-emphasis: oklch(0.501 0.148143 238.1044);
+
+  
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.27 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-surface-2: oklch(0.98 0 0);
+  --color-surface-3: oklch(0.97 0 0);
+  --color-border: oklch(0.95 0 0);
+  --color-border-strong: oklch(0.93 0 0);
+  --color-muted-foreground: oklch(0.52 0 0);
+
+  
+  --color-overlay: oklch(0.155 0 0);
+  --color-overlay-foreground: oklch(0.98 0 0);
+
+  
+  --color-neutral: oklch(0.91 0 0);
+  --color-neutral-foreground: oklch(0.27 0 0); 
+
+  
+  --color-accent: oklch(0.96 0 0);
+  --color-accent-foreground: oklch(0.27 0 0);
+  --color-highlight: color-mix(in oklch, var(--color-primary) 12%, transparent);
+  --color-highlight-foreground: var(--color-primary-emphasis);
+
+  
+  --color-ring: var(--color-primary);
+
+  
+  
+  --radius: 1rem;
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+  --shadow-sm:
+    0 1px 2px 0 color-mix(in oklch, black 5%, transparent),
+    0 1px 3px 0 color-mix(in oklch, black 4%, transparent);
+  --shadow-md:
+    0 2px 6px -1px color-mix(in oklch, black 5%, transparent),
+    0 8px 16px -4px color-mix(in oklch, black 6%, transparent);
+  --shadow-lg:
+    0 4px 12px -2px color-mix(in oklch, black 6%, transparent),
+    0 16px 36px -8px color-mix(in oklch, black 9%, transparent);
+  --shadow-xl:
+    0 8px 24px -4px color-mix(in oklch, black 7%, transparent),
+    0 24px 56px -12px color-mix(in oklch, black 12%, transparent);
+
+  
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+
+  
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-overlay: 1030;
+  --z-index-modal: 1040;
+  --z-index-popover: 1050;
+  --z-index-toast: 1060;
+  --z-index-tooltip: 1070;
+
+  --transition-duration-fast: 120ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 320ms;
+}
+
+:root {
+  @variant dark {
+    --color-background: oklch(0.155 0 0);
+    --color-foreground: oklch(0.97 0 0);
+    --color-surface: oklch(0.18 0 0);
+    --color-surface-2: oklch(0.21 0 0);
+    --color-surface-3: oklch(0.23 0 0);
+    --color-border: oklch(0.25 0 0);
+    --color-border-strong: oklch(0.32 0 0);
+    --color-muted-foreground: oklch(0.72 0 0);
+    --color-neutral: oklch(0.27 0 0);
+    --color-neutral-foreground: oklch(0.97 0 0);
+    --color-accent: oklch(0.26 0 0);
+    --color-accent-foreground: oklch(0.97 0 0);
+    
+    --color-primary-emphasis: oklch(0.625 0.1844 257.69);
+    --color-success-emphasis: oklch(0.594 0.1853 149.54);
+    --color-warning-emphasis: oklch(0.663 0.1645 70.61);
+    --color-danger-emphasis: oklch(0.641 0.2229 26.82);
+    --color-info-emphasis: oklch(0.609 0.148143 238.1044);
+  }
+}
+
+
+:root {
+  --st-border-width: 1px;
+}
+
+
+@layer base {
+  body {
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+</style>
+<script src="https://unpkg.com/lucide@1.21.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stisla/vanilla@3/dist/stisla.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="min-h-screen">
+<header class="site-header">
+  <nav class="navbar navbar--block navbar--expand max-w-6xl mx-auto px-4 sm:px-6" aria-label="Main">
+    <a class="navbar__brand" href="../index.html"><i data-lucide="hexagon"></i><span>Stisla MCP</span></a>
+    <div class="navbar__menu flex items-center gap-1">
+      <ul class="navbar__nav">
+        <li><a class="navbar__button" href="../index.html#install">Install</a></li>
+        <li><a class="navbar__button" href="../index.html#tools">Tools</a></li>
+        <li><a class="navbar__button" href="../index.html#recipes">Recipes</a></li>
+        <li><a class="navbar__button" href="../components/index.html" data-state="active">Components</a></li>
+      </ul>
+      <button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-theme-toggle aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="button button--sm button--outline button--neutral" href="https://github.com/arifjsn/stisla-mcp" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+    </div>
+  </nav>
+</header>
+<main class="page max-w-4xl mx-auto p-4 sm:p-6">
+  <nav class="text-sm text-muted-foreground mb-4"><a class="link" href="index.html">← All components</a></nav>
+  <header class="page__header">
+    <div class="page__headline">
+      <h1 class="page__title">Breadcrumb</h1>
+      <p class="page__description">A trail of links showing where the user is inside the page hierarchy.</p>
+    </div>
+    <div class="page__action"><a class="button button--outline button--neutral button--sm" href="https://stisla.dev/docs/vanilla/breadcrumb" target="_blank" rel="noopener">Official docs <i data-lucide="external-link"></i></a></div>
+  </header>
+  <section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Basic</h2></header>
+  <p class="text-muted-foreground">Wrap an ordered list in a <code>&lt;nav&gt;</code>. Mark the current page with <code>aria-current=&quot;page&quot;</code> — it takes the full body color while the trail stays muted.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/breadcrumb-0-0.html" title="Breadcrumb — Basic 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;nav aria-label=&quot;breadcrumb&quot;&gt;
+  &lt;ol class=&quot;breadcrumb&quot;&gt;
+    &lt;li class=&quot;breadcrumb__item&quot;&gt;&lt;a href=&quot;#&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;breadcrumb__item&quot; aria-current=&quot;page&quot;&gt;Library&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Multiple levels</h2></header>
+  <p class="text-muted-foreground">Any number of crumbs work; the default chevron sits between each item.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/breadcrumb-1-0.html" title="Breadcrumb — Multiple levels 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;nav aria-label=&quot;breadcrumb&quot;&gt;
+  &lt;ol class=&quot;breadcrumb&quot;&gt;
+    &lt;li class=&quot;breadcrumb__item&quot;&gt;&lt;a href=&quot;#&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;breadcrumb__item&quot;&gt;&lt;a href=&quot;#&quot;&gt;Library&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;breadcrumb__item&quot; aria-current=&quot;page&quot;&gt;Data&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">With icon</h2></header>
+  <p class="text-muted-foreground">Drop an <code>&lt;svg&gt;</code> or <code>&lt;i&gt;</code> inside a crumb. It pins to <code>--breadcrumb-icon-size</code> and tracks the crumb&#39;s color through hover.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/breadcrumb-2-0.html" title="Breadcrumb — With icon 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;nav aria-label=&quot;breadcrumb&quot;&gt;
+  &lt;ol class=&quot;breadcrumb&quot;&gt;
+    &lt;li class=&quot;breadcrumb__item&quot;&gt;&lt;a href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;house&quot;&gt;&lt;/i&gt;&lt;span&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;breadcrumb__item&quot;&gt;&lt;a href=&quot;#&quot;&gt;Library&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;breadcrumb__item&quot; aria-current=&quot;page&quot;&gt;Data&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">String divider</h2></header>
+  <p class="text-muted-foreground">Override <code>--breadcrumb-divider</code> on the wrapper to swap the chevron for any string. Any <code>content</code> value works (string, <code>url()</code>, counter).</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/breadcrumb-3-0.html" title="Breadcrumb — String divider 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;nav style=&quot;--breadcrumb-divider: &#39;/&#39;;&quot; aria-label=&quot;breadcrumb&quot;&gt;
+  &lt;ol class=&quot;breadcrumb&quot;&gt;
+    &lt;li class=&quot;breadcrumb__item&quot;&gt;&lt;a href=&quot;#&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;breadcrumb__item&quot;&gt;&lt;a href=&quot;#&quot;&gt;Library&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;breadcrumb__item&quot; aria-current=&quot;page&quot;&gt;Data&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Embedded SVG divider</h2></header>
+  <p class="text-muted-foreground">Use a URL-encoded SVG to drop in any glyph. Bake the stroke or fill tone in hex. Browsers parse data-URL SVGs in their own context, so <code>currentColor</code> and CSS vars inside the SVG don&#39;t track the trail color. Pick a tone that reads in both themes, or use a Unicode glyph instead.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/breadcrumb-4-0.html" title="Breadcrumb — Embedded SVG divider 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;nav style=&quot;--breadcrumb-divider: url(&#39;data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%228%22 height=%228%22%3E%3Cpath d=%22M0 4h8M5 1l3 3-3 3%22 fill=%22none%22 stroke=%22%23999%22 stroke-width=%221%22/%3E%3C/svg%3E&#39;);&quot; aria-label=&quot;breadcrumb&quot;&gt;
+  &lt;ol class=&quot;breadcrumb&quot;&gt;
+    &lt;li class=&quot;breadcrumb__item&quot;&gt;&lt;a href=&quot;#&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;breadcrumb__item&quot;&gt;&lt;a href=&quot;#&quot;&gt;Library&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;breadcrumb__item&quot; aria-current=&quot;page&quot;&gt;Data&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Customization</h2></header>
+  <p class="text-muted-foreground">These variables retune <code>.breadcrumb</code>. Override on the element, a parent scope, or <code>:root</code>. Set <code>--breadcrumb-bg</code> + padding + radius to wrap the trail in a chip. Variable Use <code>--breadcrumb-padding-block</code> Vertical padding around the trail <code>--breadcrumb-padding-inline</code> Horizontal padding around the trail <code>--breadcrumb-gap</code> Space between crumbs and between divider and text <code>--breadcrumb-font-size</code> Crumb text size <code>--breadcrumb-bg</code> Background fill (with padding + radius for a chip wrap) <code>--breadcrumb-radius</code> Outer corner radius (opt-in for chip wrap) <code>--breadcrumb-color</code> Trail color (also paints the divider via currentColor) <code>--breadcrumb-color-hover</code> Trail link hover color <code>--breadcrumb-color-active</code> Current page color (<code>aria-current=&quot;page&quot;</code>) <code>--breadcrumb-divider</code> Glyph between crumbs; override on the wrapper or any ancestor <code>--breadcrumb-icon-size</code> Leading / trailing icon width and height</p>
+  
+  
+</section>
+</main>
+<footer class="site-footer">Stisla MCP · <a class="link" href="https://github.com/arifjsn/stisla-mcp">GitHub</a> · MIT</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field — Stisla MCP</title>
+<meta name="description" content="A wrapper that groups a label, control, and helper text under one root.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("stisla-mcp-theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stisla/css@3/dist/stisla.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+@theme {
+  
+  --color-*: initial;
+
+  
+  --color-primary: oklch(0.573 0.1844 257.69);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-primary-emphasis: oklch(0.521 0.1844 257.69);
+  --color-success: oklch(0.536 0.1853 149.54);
+  --color-success-foreground: oklch(1 0 0);
+  --color-success-emphasis: oklch(0.484 0.1853 149.54);
+  --color-warning: oklch(0.7697 0.1645 70.61);
+  --color-warning-foreground: oklch(0.27 0 0);
+  --color-warning-emphasis: oklch(0.543 0.1645 70.61);
+  --color-danger: oklch(0.594 0.2229 26.82);
+  --color-danger-foreground: oklch(1 0 0);
+  --color-danger-emphasis: oklch(0.529 0.2229 26.82);
+  --color-info: oklch(0.55 0.148143 238.1044);
+  --color-info-foreground: oklch(1 0 0);
+  --color-info-emphasis: oklch(0.501 0.148143 238.1044);
+
+  
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.27 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-surface-2: oklch(0.98 0 0);
+  --color-surface-3: oklch(0.97 0 0);
+  --color-border: oklch(0.95 0 0);
+  --color-border-strong: oklch(0.93 0 0);
+  --color-muted-foreground: oklch(0.52 0 0);
+
+  
+  --color-overlay: oklch(0.155 0 0);
+  --color-overlay-foreground: oklch(0.98 0 0);
+
+  
+  --color-neutral: oklch(0.91 0 0);
+  --color-neutral-foreground: oklch(0.27 0 0); 
+
+  
+  --color-accent: oklch(0.96 0 0);
+  --color-accent-foreground: oklch(0.27 0 0);
+  --color-highlight: color-mix(in oklch, var(--color-primary) 12%, transparent);
+  --color-highlight-foreground: var(--color-primary-emphasis);
+
+  
+  --color-ring: var(--color-primary);
+
+  
+  
+  --radius: 1rem;
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+  --shadow-sm:
+    0 1px 2px 0 color-mix(in oklch, black 5%, transparent),
+    0 1px 3px 0 color-mix(in oklch, black 4%, transparent);
+  --shadow-md:
+    0 2px 6px -1px color-mix(in oklch, black 5%, transparent),
+    0 8px 16px -4px color-mix(in oklch, black 6%, transparent);
+  --shadow-lg:
+    0 4px 12px -2px color-mix(in oklch, black 6%, transparent),
+    0 16px 36px -8px color-mix(in oklch, black 9%, transparent);
+  --shadow-xl:
+    0 8px 24px -4px color-mix(in oklch, black 7%, transparent),
+    0 24px 56px -12px color-mix(in oklch, black 12%, transparent);
+
+  
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+
+  
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-overlay: 1030;
+  --z-index-modal: 1040;
+  --z-index-popover: 1050;
+  --z-index-toast: 1060;
+  --z-index-tooltip: 1070;
+
+  --transition-duration-fast: 120ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 320ms;
+}
+
+:root {
+  @variant dark {
+    --color-background: oklch(0.155 0 0);
+    --color-foreground: oklch(0.97 0 0);
+    --color-surface: oklch(0.18 0 0);
+    --color-surface-2: oklch(0.21 0 0);
+    --color-surface-3: oklch(0.23 0 0);
+    --color-border: oklch(0.25 0 0);
+    --color-border-strong: oklch(0.32 0 0);
+    --color-muted-foreground: oklch(0.72 0 0);
+    --color-neutral: oklch(0.27 0 0);
+    --color-neutral-foreground: oklch(0.97 0 0);
+    --color-accent: oklch(0.26 0 0);
+    --color-accent-foreground: oklch(0.97 0 0);
+    
+    --color-primary-emphasis: oklch(0.625 0.1844 257.69);
+    --color-success-emphasis: oklch(0.594 0.1853 149.54);
+    --color-warning-emphasis: oklch(0.663 0.1645 70.61);
+    --color-danger-emphasis: oklch(0.641 0.2229 26.82);
+    --color-info-emphasis: oklch(0.609 0.148143 238.1044);
+  }
+}
+
+
+:root {
+  --st-border-width: 1px;
+}
+
+
+@layer base {
+  body {
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+</style>
+<script src="https://unpkg.com/lucide@1.21.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stisla/vanilla@3/dist/stisla.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="min-h-screen">
+<header class="site-header">
+  <nav class="navbar navbar--block navbar--expand max-w-6xl mx-auto px-4 sm:px-6" aria-label="Main">
+    <a class="navbar__brand" href="../index.html"><i data-lucide="hexagon"></i><span>Stisla MCP</span></a>
+    <div class="navbar__menu flex items-center gap-1">
+      <ul class="navbar__nav">
+        <li><a class="navbar__button" href="../index.html#install">Install</a></li>
+        <li><a class="navbar__button" href="../index.html#tools">Tools</a></li>
+        <li><a class="navbar__button" href="../index.html#recipes">Recipes</a></li>
+        <li><a class="navbar__button" href="../components/index.html" data-state="active">Components</a></li>
+      </ul>
+      <button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-theme-toggle aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="button button--sm button--outline button--neutral" href="https://github.com/arifjsn/stisla-mcp" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+    </div>
+  </nav>
+</header>
+<main class="page max-w-4xl mx-auto p-4 sm:p-6">
+  <nav class="text-sm text-muted-foreground mb-4"><a class="link" href="index.html">← All components</a></nav>
+  <header class="page__header">
+    <div class="page__headline">
+      <h1 class="page__title">Field</h1>
+      <p class="page__description">A wrapper that groups a label, control, and helper text under one root.</p>
+    </div>
+    <div class="page__action"><a class="button button--outline button--neutral button--sm" href="https://stisla.dev/docs/vanilla/field" target="_blank" rel="noopener">Official docs <i data-lucide="external-link"></i></a></div>
+  </header>
+  <section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Basic</h2></header>
+  <p class="text-muted-foreground">Wrap a label + control pair in <code>.field</code>. The root is a vertical flex column with a small gap, so the label, control, and any helper text stack with a consistent rhythm. The field doesn&#39;t manage state; consumers wire <code>for</code>/<code>id</code> and <code>aria-describedby</code> to the control inside.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/field-0-0.html" title="Field — Basic 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
+  &lt;label for=&quot;fieldBasicEmail&quot; class=&quot;field__label&quot;&gt;Email&lt;/label&gt;
+  &lt;input type=&quot;email&quot; class=&quot;input&quot; id=&quot;fieldBasicEmail&quot; placeholder=&quot;you@example.com&quot; /&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Description</h2></header>
+  <p class="text-muted-foreground">Add <code>.field__description</code> below the control for a short hint. Pair with <code>aria-describedby</code> on the control so screen readers announce it.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/field-1-0.html" title="Field — Description 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
+  &lt;label for=&quot;fieldDescPwd&quot; class=&quot;field__label&quot;&gt;Password&lt;/label&gt;
+  &lt;input type=&quot;password&quot; class=&quot;input&quot; id=&quot;fieldDescPwd&quot; aria-describedby=&quot;fieldDescPwdHelp&quot; /&gt;
+  &lt;p id=&quot;fieldDescPwdHelp&quot; class=&quot;field__description&quot;&gt;At least 12 characters. Mix letters, numbers, and a symbol.&lt;/p&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Error</h2></header>
+  <p class="text-muted-foreground">Add <code>.field__error</code> to surface a validation error. Pair with <code>aria-invalid=&quot;true&quot;</code> on the control and tie the error to it via <code>aria-describedby</code>; the field paints the message in danger tone and the control inherits its own invalid border treatment.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/field-2-0.html" title="Field — Error 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
+  &lt;label for=&quot;fieldErrEmail&quot; class=&quot;field__label&quot;&gt;Email&lt;/label&gt;
+  &lt;input type=&quot;email&quot; class=&quot;input&quot; id=&quot;fieldErrEmail&quot; value=&quot;not-an-email&quot; aria-invalid=&quot;true&quot; aria-describedby=&quot;fieldErrEmailMsg&quot; /&gt;
+  &lt;p id=&quot;fieldErrEmailMsg&quot; class=&quot;field__error&quot;&gt;Please enter a valid email address.&lt;/p&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Works with every control</h2></header>
+  <p class="text-muted-foreground">The wrapper is type-agnostic. Drop in a select, textarea, slider, or any other form control and the stack stays the same.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/field-3-0.html" title="Field — Works with every control 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col gap-4 max-w-96&quot;&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label for=&quot;fieldSelPlan&quot; class=&quot;field__label&quot;&gt;Plan&lt;/label&gt;
+    &lt;select class=&quot;select&quot; id=&quot;fieldSelPlan&quot;&gt;
+      &lt;option selected&gt;Pick a plan&lt;/option&gt;
+      &lt;option value=&quot;free&quot;&gt;Free&lt;/option&gt;
+      &lt;option value=&quot;pro&quot;&gt;Pro&lt;/option&gt;
+      &lt;option value=&quot;team&quot;&gt;Team&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label for=&quot;fieldTxtBio&quot; class=&quot;field__label&quot;&gt;Bio&lt;/label&gt;
+    &lt;textarea class=&quot;textarea&quot; id=&quot;fieldTxtBio&quot; rows=&quot;3&quot; aria-describedby=&quot;fieldTxtBioHelp&quot;&gt;&lt;/textarea&gt;
+    &lt;p id=&quot;fieldTxtBioHelp&quot; class=&quot;field__description&quot;&gt;A sentence or two. Visible on your public profile.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label for=&quot;fieldRange&quot; class=&quot;field__label&quot;&gt;Brightness&lt;/label&gt;
+    &lt;div class=&quot;slider&quot; id=&quot;fieldRange&quot; data-stisla-slider data-value=&quot;40&quot;&gt;
+      &lt;div class=&quot;slider__track&quot;&gt;&lt;div class=&quot;slider__range&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;slider__thumb&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Inline label and value</h2></header>
+  <p class="text-muted-foreground">The first child of <code>.field</code> doesn&#39;t have to be a bare label. Drop in a row that pairs the label with a side-by-side readout (a slider value, a character counter, a unit) and the stack still flows.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/field-4-0.html" title="Field — Inline label and value 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
+  &lt;div class=&quot;flex flex-wrap justify-between items-baseline&quot;&gt;
+    &lt;label for=&quot;fieldOpacity&quot; class=&quot;field__label&quot;&gt;Opacity&lt;/label&gt;
+    &lt;output for=&quot;fieldOpacity&quot; class=&quot;text-muted-foreground&quot;&gt;30&lt;/output&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;slider&quot; id=&quot;fieldOpacity&quot; data-stisla-slider data-value=&quot;30&quot;&gt;
+    &lt;div class=&quot;slider__track&quot;&gt;&lt;div class=&quot;slider__range&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;slider__thumb&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+  (function () {
+    var el = document.getElementById(&#39;fieldOpacity&#39;);
+    var out = el.closest(&#39;.field&#39;).querySelector(&#39;output&#39;);
+    el.addEventListener(&#39;stisla:slider:input&#39;, function (e) { out.value = e.detail.value; });
+  })();
+&lt;/script&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Item</h2></header>
+  <p class="text-muted-foreground">For input + label pairs that sit on one line (checkbox, radio, settings row), use <code>.field__item</code>: a flex row with a small gap and centered alignment. Inside an item, <code>.field__label</code> picks up the row typography (regular weight, clickable). The checkbox styling itself lands in a later batch; the row layout holds now.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/field-5-0.html" title="Field — Item 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field w-auto max-w-96&quot;&gt;
+  &lt;div class=&quot;field__item&quot;&gt;
+    &lt;input class=&quot;checkbox&quot; type=&quot;checkbox&quot; id=&quot;fieldItem1&quot; /&gt;
+    &lt;label class=&quot;field__label&quot; for=&quot;fieldItem1&quot;&gt;Email me about updates&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field__item&quot;&gt;
+    &lt;input class=&quot;checkbox&quot; type=&quot;checkbox&quot; id=&quot;fieldItem2&quot; checked /&gt;
+    &lt;label class=&quot;field__label&quot; for=&quot;fieldItem2&quot;&gt;Email me about security alerts&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Item, inline</h2></header>
+  <p class="text-muted-foreground">Add <code>.field--inline</code> on the field root to lay items on one row with wrap. The modifier flips the root to a flex row and bumps the gap so neighbors don&#39;t crowd.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/field-6-0.html" title="Field — Item, inline 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field field--inline w-auto&quot;&gt;
+  &lt;div class=&quot;field__item&quot;&gt;
+    &lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;fieldItemInline&quot; id=&quot;fieldItemInline1&quot; checked /&gt;
+    &lt;label class=&quot;field__label&quot; for=&quot;fieldItemInline1&quot;&gt;Daily&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field__item&quot;&gt;
+    &lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;fieldItemInline&quot; id=&quot;fieldItemInline2&quot; /&gt;
+    &lt;label class=&quot;field__label&quot; for=&quot;fieldItemInline2&quot;&gt;Weekly&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field__item&quot;&gt;
+    &lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;fieldItemInline&quot; id=&quot;fieldItemInline3&quot; /&gt;
+    &lt;label class=&quot;field__label&quot; for=&quot;fieldItemInline3&quot;&gt;Never&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Item, reverse</h2></header>
+  <p class="text-muted-foreground">Add <code>.field__item--reverse</code> to flip the label to the start and the input to the end. The input pins to the right edge, the common pattern for settings rows.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/field-7-0.html" title="Field — Item, reverse 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field w-auto max-w-96&quot;&gt;
+  &lt;div class=&quot;field__item field__item--reverse&quot;&gt;
+    &lt;input class=&quot;checkbox&quot; type=&quot;checkbox&quot; id=&quot;fieldItemReverse1&quot; checked /&gt;
+    &lt;label class=&quot;field__label&quot; for=&quot;fieldItemReverse1&quot;&gt;Show secondary nav&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field__item field__item--reverse&quot;&gt;
+    &lt;input class=&quot;checkbox&quot; type=&quot;checkbox&quot; id=&quot;fieldItemReverse2&quot; /&gt;
+    &lt;label class=&quot;field__label&quot; for=&quot;fieldItemReverse2&quot;&gt;Compact density&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Item, disabled</h2></header>
+  <p class="text-muted-foreground">When the input inside an item is disabled, the row dims its label and shows a <code>not-allowed</code> cursor on hover. The <code>:has()</code> selector covers <code>.checkbox</code>, <code>.radio</code>, and <code>.switch</code>.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/field-8-0.html" title="Field — Item, disabled 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field w-auto max-w-96&quot;&gt;
+  &lt;div class=&quot;field__item&quot;&gt;
+    &lt;input class=&quot;checkbox&quot; type=&quot;checkbox&quot; id=&quot;fieldItemDisabled1&quot; disabled /&gt;
+    &lt;label class=&quot;field__label&quot; for=&quot;fieldItemDisabled1&quot;&gt;Disabled checkbox&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field__item&quot;&gt;
+    &lt;input class=&quot;radio&quot; type=&quot;radio&quot; id=&quot;fieldItemDisabled2&quot; disabled /&gt;
+    &lt;label class=&quot;field__label&quot; for=&quot;fieldItemDisabled2&quot;&gt;Disabled radio&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field__item&quot;&gt;
+    &lt;input class=&quot;switch&quot; type=&quot;checkbox&quot; role=&quot;switch&quot; id=&quot;fieldItemDisabled3&quot; disabled /&gt;
+    &lt;label class=&quot;field__label&quot; for=&quot;fieldItemDisabled3&quot;&gt;Disabled switch&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Customization</h2></header>
+  <p class="text-muted-foreground">These variables retune <code>.field</code> and its parts without touching component CSS. Override on the field, a parent scope, or <code>:root</code>. Variable Use <code>--field-gap</code> Vertical gap between label, control, and helper text <code>--field-label-font-size</code> Label text size <code>--field-label-font-weight</code> Label weight when stacked above a control <code>--field-label-color</code> Label color <code>--field-helper-font-size</code> Description and error text size <code>--field-helper-color</code> Description color <code>--field-error-color</code> Error message color <code>--field-item-gap</code> Horizontal gap between input and label inside an item <code>--field-item-padding-block</code> Vertical breathing room around an item row <code>--field-item-label-font-weight</code> Label weight when nested inside an item <code>--field-item-disabled-opacity</code> Label dim when the input inside an item is disabled</p>
+  
+  
+</section>
+</main>
+<footer class="site-footer">Stisla MCP · <a class="link" href="https://github.com/arifjsn/stisla-mcp">GitHub</a> · MIT</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

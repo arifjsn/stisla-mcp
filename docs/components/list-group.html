@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List group — Stisla MCP</title>
+<meta name="description" content="A container that stacks rows on one shared rounded surface.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("stisla-mcp-theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stisla/css@3/dist/stisla.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+@theme {
+  
+  --color-*: initial;
+
+  
+  --color-primary: oklch(0.573 0.1844 257.69);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-primary-emphasis: oklch(0.521 0.1844 257.69);
+  --color-success: oklch(0.536 0.1853 149.54);
+  --color-success-foreground: oklch(1 0 0);
+  --color-success-emphasis: oklch(0.484 0.1853 149.54);
+  --color-warning: oklch(0.7697 0.1645 70.61);
+  --color-warning-foreground: oklch(0.27 0 0);
+  --color-warning-emphasis: oklch(0.543 0.1645 70.61);
+  --color-danger: oklch(0.594 0.2229 26.82);
+  --color-danger-foreground: oklch(1 0 0);
+  --color-danger-emphasis: oklch(0.529 0.2229 26.82);
+  --color-info: oklch(0.55 0.148143 238.1044);
+  --color-info-foreground: oklch(1 0 0);
+  --color-info-emphasis: oklch(0.501 0.148143 238.1044);
+
+  
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.27 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-surface-2: oklch(0.98 0 0);
+  --color-surface-3: oklch(0.97 0 0);
+  --color-border: oklch(0.95 0 0);
+  --color-border-strong: oklch(0.93 0 0);
+  --color-muted-foreground: oklch(0.52 0 0);
+
+  
+  --color-overlay: oklch(0.155 0 0);
+  --color-overlay-foreground: oklch(0.98 0 0);
+
+  
+  --color-neutral: oklch(0.91 0 0);
+  --color-neutral-foreground: oklch(0.27 0 0); 
+
+  
+  --color-accent: oklch(0.96 0 0);
+  --color-accent-foreground: oklch(0.27 0 0);
+  --color-highlight: color-mix(in oklch, var(--color-primary) 12%, transparent);
+  --color-highlight-foreground: var(--color-primary-emphasis);
+
+  
+  --color-ring: var(--color-primary);
+
+  
+  
+  --radius: 1rem;
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+  --shadow-sm:
+    0 1px 2px 0 color-mix(in oklch, black 5%, transparent),
+    0 1px 3px 0 color-mix(in oklch, black 4%, transparent);
+  --shadow-md:
+    0 2px 6px -1px color-mix(in oklch, black 5%, transparent),
+    0 8px 16px -4px color-mix(in oklch, black 6%, transparent);
+  --shadow-lg:
+    0 4px 12px -2px color-mix(in oklch, black 6%, transparent),
+    0 16px 36px -8px color-mix(in oklch, black 9%, transparent);
+  --shadow-xl:
+    0 8px 24px -4px color-mix(in oklch, black 7%, transparent),
+    0 24px 56px -12px color-mix(in oklch, black 12%, transparent);
+
+  
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+
+  
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-overlay: 1030;
+  --z-index-modal: 1040;
+  --z-index-popover: 1050;
+  --z-index-toast: 1060;
+  --z-index-tooltip: 1070;
+
+  --transition-duration-fast: 120ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 320ms;
+}
+
+:root {
+  @variant dark {
+    --color-background: oklch(0.155 0 0);
+    --color-foreground: oklch(0.97 0 0);
+    --color-surface: oklch(0.18 0 0);
+    --color-surface-2: oklch(0.21 0 0);
+    --color-surface-3: oklch(0.23 0 0);
+    --color-border: oklch(0.25 0 0);
+    --color-border-strong: oklch(0.32 0 0);
+    --color-muted-foreground: oklch(0.72 0 0);
+    --color-neutral: oklch(0.27 0 0);
+    --color-neutral-foreground: oklch(0.97 0 0);
+    --color-accent: oklch(0.26 0 0);
+    --color-accent-foreground: oklch(0.97 0 0);
+    
+    --color-primary-emphasis: oklch(0.625 0.1844 257.69);
+    --color-success-emphasis: oklch(0.594 0.1853 149.54);
+    --color-warning-emphasis: oklch(0.663 0.1645 70.61);
+    --color-danger-emphasis: oklch(0.641 0.2229 26.82);
+    --color-info-emphasis: oklch(0.609 0.148143 238.1044);
+  }
+}
+
+
+:root {
+  --st-border-width: 1px;
+}
+
+
+@layer base {
+  body {
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+</style>
+<script src="https://unpkg.com/lucide@1.21.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stisla/vanilla@3/dist/stisla.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="min-h-screen">
+<header class="site-header">
+  <nav class="navbar navbar--block navbar--expand max-w-6xl mx-auto px-4 sm:px-6" aria-label="Main">
+    <a class="navbar__brand" href="../index.html"><i data-lucide="hexagon"></i><span>Stisla MCP</span></a>
+    <div class="navbar__menu flex items-center gap-1">
+      <ul class="navbar__nav">
+        <li><a class="navbar__button" href="../index.html#install">Install</a></li>
+        <li><a class="navbar__button" href="../index.html#tools">Tools</a></li>
+        <li><a class="navbar__button" href="../index.html#recipes">Recipes</a></li>
+        <li><a class="navbar__button" href="../components/index.html" data-state="active">Components</a></li>
+      </ul>
+      <button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-theme-toggle aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="button button--sm button--outline button--neutral" href="https://github.com/arifjsn/stisla-mcp" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+    </div>
+  </nav>
+</header>
+<main class="page max-w-4xl mx-auto p-4 sm:p-6">
+  <nav class="text-sm text-muted-foreground mb-4"><a class="link" href="index.html">← All components</a></nav>
+  <header class="page__header">
+    <div class="page__headline">
+      <h1 class="page__title">List group</h1>
+      <p class="page__description">A container that stacks rows on one shared rounded surface.</p>
+    </div>
+    <div class="page__action"><a class="button button--outline button--neutral button--sm" href="https://stisla.dev/docs/vanilla/list-group" target="_blank" rel="noopener">Official docs <i data-lucide="external-link"></i></a></div>
+  </header>
+  <section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Basic</h2></header>
+  <p class="text-muted-foreground">Add <code>.list-group</code> to the wrapper and drop <code>.list-group__item</code> rows inside. The item is a plain flex row for simple content, so compose it freely and push a trailing value to the end with a utility such as <code>.ms-auto</code>. The container owns the frame and draws a divider between rows, so each row sits flush while the end rows round to the container corners. A leading icon lines up on its own. Any list element works (<code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, or a <code>&lt;div&gt;</code>).</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/list-group-0-0.html" title="List group — Basic 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;ul class=&quot;list-group max-w-sm w-full&quot;&gt;
+  &lt;li class=&quot;list-group__item&quot;&gt;
+    &lt;i data-lucide=&quot;phone&quot;&gt;&lt;/i&gt;
+    &lt;span&gt;Phone&lt;/span&gt;
+    &lt;span class=&quot;ms-auto text-muted-foreground&quot;&gt;+62 812 3456 789&lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;list-group__item&quot;&gt;
+    &lt;i data-lucide=&quot;mail&quot;&gt;&lt;/i&gt;
+    &lt;span&gt;Email&lt;/span&gt;
+    &lt;span class=&quot;ms-auto text-muted-foreground&quot;&gt;steven@meridian.com&lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;list-group__item&quot;&gt;
+    &lt;i data-lucide=&quot;map-pin&quot;&gt;&lt;/i&gt;
+    &lt;span&gt;Location&lt;/span&gt;
+    &lt;span class=&quot;ms-auto text-muted-foreground&quot;&gt;San Diego, US&lt;/span&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Seamless</h2></header>
+  <p class="text-muted-foreground">Add <code>.list-group--seamless</code> to drop the outer frame and radius while keeping the dividers. Reach for it when the list sits inside something that already owns a frame, such as a card body, a drawer, or a popover, so the rows blend into the parent surface.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/list-group-1-0.html" title="List group — Seamless 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;ul class=&quot;list-group list-group--seamless max-w-sm w-full&quot;&gt;
+  &lt;li class=&quot;list-group__item&quot;&gt;&lt;span&gt;Subtotal&lt;/span&gt;&lt;span class=&quot;ms-auto text-muted-foreground&quot;&gt;$248.00&lt;/span&gt;&lt;/li&gt;
+  &lt;li class=&quot;list-group__item&quot;&gt;&lt;span&gt;Shipping&lt;/span&gt;&lt;span class=&quot;ms-auto text-muted-foreground&quot;&gt;$12.00&lt;/span&gt;&lt;/li&gt;
+  &lt;li class=&quot;list-group__item&quot;&gt;&lt;span&gt;Estimated tax&lt;/span&gt;&lt;span class=&quot;ms-auto text-muted-foreground&quot;&gt;$20.80&lt;/span&gt;&lt;/li&gt;
+  &lt;li class=&quot;list-group__item&quot;&gt;&lt;span class=&quot;font-semibold&quot;&gt;Total&lt;/span&gt;&lt;span class=&quot;ms-auto font-semibold&quot;&gt;$280.80&lt;/span&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Media rows</h2></header>
+  <p class="text-muted-foreground">When a row needs more than a line of text, use a <code>.media</code> object instead of a plain item. It carries a leading glyph, a title and helper line, and a trailing action, and the container flattens and divides it the same way. Dropped as a direct child of a <code>.card</code>, the list group sheds its own outer chrome and the card owns the frame.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/list-group-2-0.html" title="List group — Media rows 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;card max-w-xl w-full&quot;&gt;
+  &lt;div class=&quot;card__header&quot;&gt;Integrations&lt;/div&gt;
+  &lt;ul class=&quot;list-group&quot;&gt;
+    &lt;li class=&quot;media&quot;&gt;
+      &lt;span class=&quot;media__figure&quot;&gt;&lt;span class=&quot;icon-box&quot;&gt;&lt;i data-lucide=&quot;github&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/span&gt;
+      &lt;span class=&quot;media__content&quot;&gt;
+        &lt;span class=&quot;media__title&quot;&gt;GitHub&lt;/span&gt;
+        &lt;span class=&quot;media__description&quot;&gt;Sync issues and pull requests into your board.&lt;/span&gt;
+      &lt;/span&gt;
+      &lt;span class=&quot;media__action&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral button--sm&quot;&gt;Disconnect&lt;/button&gt;&lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li class=&quot;media&quot;&gt;
+      &lt;span class=&quot;media__figure&quot;&gt;&lt;span class=&quot;icon-box&quot;&gt;&lt;i data-lucide=&quot;slack&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/span&gt;
+      &lt;span class=&quot;media__content&quot;&gt;
+        &lt;span class=&quot;media__title&quot;&gt;Slack&lt;/span&gt;
+        &lt;span class=&quot;media__description&quot;&gt;Post deploy and incident alerts to a channel.&lt;/span&gt;
+      &lt;/span&gt;
+      &lt;span class=&quot;media__action&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral button--sm&quot;&gt;Disconnect&lt;/button&gt;&lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li class=&quot;media&quot;&gt;
+      &lt;span class=&quot;media__figure&quot;&gt;&lt;span class=&quot;icon-box&quot;&gt;&lt;i data-lucide=&quot;hard-drive&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/span&gt;
+      &lt;span class=&quot;media__content&quot;&gt;
+        &lt;span class=&quot;media__title&quot;&gt;Google Drive&lt;/span&gt;
+        &lt;span class=&quot;media__description&quot;&gt;Attach files from Drive to any record.&lt;/span&gt;
+      &lt;/span&gt;
+      &lt;span class=&quot;media__action&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;button button--primary button--sm&quot;&gt;Connect&lt;/button&gt;&lt;/span&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Single choice</h2></header>
+  <p class="text-muted-foreground">Give each row <code>.media--selectable</code> and wrap it in a <code>&lt;label&gt;</code> around a native <code>.radio</code>, and the whole list becomes a choice group. The selected row fills and rings in the accent color; where two selected rows sit next to each other, their borders collapse into a single shared divider.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/list-group-3-0.html" title="List group — Single choice 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;list-group max-w-md w-full&quot; role=&quot;radiogroup&quot; aria-label=&quot;Plan&quot;&gt;
+  &lt;label class=&quot;media media--selectable&quot;&gt;
+    &lt;span class=&quot;media__figure&quot;&gt;&lt;span class=&quot;icon-box&quot;&gt;&lt;i data-lucide=&quot;sprout&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;media__content&quot;&gt;
+      &lt;span class=&quot;media__title&quot;&gt;Starter&lt;/span&gt;
+      &lt;span class=&quot;media__description&quot;&gt;For a solo project getting off the ground.&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class=&quot;media__action&quot;&gt;
+      &lt;span class=&quot;font-semibold&quot;&gt;$0&lt;/span&gt;
+      &lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;plan&quot; aria-label=&quot;Starter&quot;&gt;
+    &lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;media media--selectable&quot;&gt;
+    &lt;span class=&quot;media__figure&quot;&gt;&lt;span class=&quot;icon-box icon-box--primary&quot;&gt;&lt;i data-lucide=&quot;rocket&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;media__content&quot;&gt;
+      &lt;span class=&quot;media__title&quot;&gt;Pro&lt;/span&gt;
+      &lt;span class=&quot;media__description&quot;&gt;For a growing team shipping every week.&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class=&quot;media__action&quot;&gt;
+      &lt;span class=&quot;font-semibold&quot;&gt;$29&lt;/span&gt;
+      &lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;plan&quot; checked aria-label=&quot;Pro&quot;&gt;
+    &lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;media media--selectable&quot;&gt;
+    &lt;span class=&quot;media__figure&quot;&gt;&lt;span class=&quot;icon-box&quot;&gt;&lt;i data-lucide=&quot;building-2&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;media__content&quot;&gt;
+      &lt;span class=&quot;media__title&quot;&gt;Business&lt;/span&gt;
+      &lt;span class=&quot;media__description&quot;&gt;SSO, audit logs, and priority support.&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class=&quot;media__action&quot;&gt;
+      &lt;span class=&quot;font-semibold&quot;&gt;$99&lt;/span&gt;
+      &lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;plan&quot; aria-label=&quot;Business&quot;&gt;
+    &lt;/span&gt;
+  &lt;/label&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Multiple choice</h2></header>
+  <p class="text-muted-foreground">Swap the radio for a <code>.checkbox</code> and the same selectable rows take many selections at once. A row whose control is <code>disabled</code> dims and stops responding while the rest stay live.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/list-group-4-0.html" title="List group — Multiple choice 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;list-group max-w-md w-full&quot; role=&quot;group&quot; aria-label=&quot;Deploy regions&quot;&gt;
+  &lt;label class=&quot;media media--selectable&quot;&gt;
+    &lt;span class=&quot;media__figure&quot;&gt;&lt;span class=&quot;icon-box icon-box--success&quot;&gt;&lt;i data-lucide=&quot;globe&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;media__content&quot;&gt;
+      &lt;span class=&quot;media__title&quot;&gt;US East&lt;/span&gt;
+      &lt;span class=&quot;media__meta&quot;&gt;Virginia · 12 ms&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class=&quot;media__action&quot;&gt;&lt;input class=&quot;checkbox&quot; type=&quot;checkbox&quot; checked aria-label=&quot;US East&quot;&gt;&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;media media--selectable&quot;&gt;
+    &lt;span class=&quot;media__figure&quot;&gt;&lt;span class=&quot;icon-box icon-box--success&quot;&gt;&lt;i data-lucide=&quot;globe&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;media__content&quot;&gt;
+      &lt;span class=&quot;media__title&quot;&gt;EU West&lt;/span&gt;
+      &lt;span class=&quot;media__meta&quot;&gt;Ireland · 38 ms&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class=&quot;media__action&quot;&gt;&lt;input class=&quot;checkbox&quot; type=&quot;checkbox&quot; checked aria-label=&quot;EU West&quot;&gt;&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;media media--selectable&quot;&gt;
+    &lt;span class=&quot;media__figure&quot;&gt;&lt;span class=&quot;icon-box&quot;&gt;&lt;i data-lucide=&quot;globe&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;media__content&quot;&gt;
+      &lt;span class=&quot;media__title&quot;&gt;Asia Pacific&lt;/span&gt;
+      &lt;span class=&quot;media__meta&quot;&gt;Coming soon&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class=&quot;media__action&quot;&gt;&lt;input class=&quot;checkbox&quot; type=&quot;checkbox&quot; disabled aria-label=&quot;Asia Pacific&quot;&gt;&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Horizontal</h2></header>
+  <p class="text-muted-foreground">Use <code>.list-group--horizontal</code> to lay rows side by side; the divider moves from the row top to the row start. Pair it with <code>.media--vertical</code> rows for a divided metric strip. Add a breakpoint suffix (<code>-sm</code> through <code>-2xl</code>) to switch to the row layout only above that width.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/list-group-5-0.html" title="List group — Horizontal 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;ul class=&quot;list-group list-group--horizontal w-full&quot;&gt;
+  &lt;li class=&quot;media media--vertical flex-1&quot;&gt;
+    &lt;span class=&quot;media__meta&quot;&gt;Revenue&lt;/span&gt;
+    &lt;span class=&quot;media__title text-2xl&quot;&gt;$48.2k&lt;/span&gt;
+    &lt;span class=&quot;media__description text-success&quot;&gt;+12.4%&lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;media media--vertical flex-1&quot;&gt;
+    &lt;span class=&quot;media__meta&quot;&gt;Orders&lt;/span&gt;
+    &lt;span class=&quot;media__title text-2xl&quot;&gt;1,284&lt;/span&gt;
+    &lt;span class=&quot;media__description text-success&quot;&gt;+3.1%&lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;media media--vertical flex-1&quot;&gt;
+    &lt;span class=&quot;media__meta&quot;&gt;Refunds&lt;/span&gt;
+    &lt;span class=&quot;media__title text-2xl&quot;&gt;27&lt;/span&gt;
+    &lt;span class=&quot;media__description text-danger&quot;&gt;+0.8%&lt;/span&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Customization</h2></header>
+  <p class="text-muted-foreground">These variables retune <code>.list-group</code>. Override on the root or any wrapper. To keep the frame but drop the rules between rows, set <code>--list-group-divider-color</code> to <code>transparent</code>. Row internals belong to the media component, so reach for the <code>--media-*</code> variables to restyle the rows themselves. Variable Use <code>--list-group-bg</code> Frame background <code>--list-group-border-color</code> Outer frame border color <code>--list-group-border-width</code> Outer frame border thickness <code>--list-group-radius</code> Outer corner radius; the end rows round to match <code>--list-group-divider-color</code> Rule between adjacent rows <code>--list-group-item-gap</code> Gap between parts of a plain item row <code>--list-group-item-icon-size</code> Size of a leading icon in a plain item row <code>--list-group-item-padding-block</code> Row vertical padding <code>--list-group-item-padding-inline</code> Row horizontal padding <code>--list-group-item-bg-active</code> Fill of the current or selected row <code>--list-group-item-disabled-opacity</code> Dimming applied to a disabled row</p>
+  
+  
+</section>
+</main>
+<footer class="site-footer">Stisla MCP · <a class="link" href="https://github.com/arifjsn/stisla-mcp">GitHub</a> · MIT</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

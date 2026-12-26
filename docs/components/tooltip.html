@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tooltip — Stisla MCP</title>
+<meta name="description" content="A small inverse-surface chip that labels the control it points at.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("stisla-mcp-theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stisla/css@3/dist/stisla.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+@theme {
+  
+  --color-*: initial;
+
+  
+  --color-primary: oklch(0.573 0.1844 257.69);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-primary-emphasis: oklch(0.521 0.1844 257.69);
+  --color-success: oklch(0.536 0.1853 149.54);
+  --color-success-foreground: oklch(1 0 0);
+  --color-success-emphasis: oklch(0.484 0.1853 149.54);
+  --color-warning: oklch(0.7697 0.1645 70.61);
+  --color-warning-foreground: oklch(0.27 0 0);
+  --color-warning-emphasis: oklch(0.543 0.1645 70.61);
+  --color-danger: oklch(0.594 0.2229 26.82);
+  --color-danger-foreground: oklch(1 0 0);
+  --color-danger-emphasis: oklch(0.529 0.2229 26.82);
+  --color-info: oklch(0.55 0.148143 238.1044);
+  --color-info-foreground: oklch(1 0 0);
+  --color-info-emphasis: oklch(0.501 0.148143 238.1044);
+
+  
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.27 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-surface-2: oklch(0.98 0 0);
+  --color-surface-3: oklch(0.97 0 0);
+  --color-border: oklch(0.95 0 0);
+  --color-border-strong: oklch(0.93 0 0);
+  --color-muted-foreground: oklch(0.52 0 0);
+
+  
+  --color-overlay: oklch(0.155 0 0);
+  --color-overlay-foreground: oklch(0.98 0 0);
+
+  
+  --color-neutral: oklch(0.91 0 0);
+  --color-neutral-foreground: oklch(0.27 0 0); 
+
+  
+  --color-accent: oklch(0.96 0 0);
+  --color-accent-foreground: oklch(0.27 0 0);
+  --color-highlight: color-mix(in oklch, var(--color-primary) 12%, transparent);
+  --color-highlight-foreground: var(--color-primary-emphasis);
+
+  
+  --color-ring: var(--color-primary);
+
+  
+  
+  --radius: 1rem;
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+  --shadow-sm:
+    0 1px 2px 0 color-mix(in oklch, black 5%, transparent),
+    0 1px 3px 0 color-mix(in oklch, black 4%, transparent);
+  --shadow-md:
+    0 2px 6px -1px color-mix(in oklch, black 5%, transparent),
+    0 8px 16px -4px color-mix(in oklch, black 6%, transparent);
+  --shadow-lg:
+    0 4px 12px -2px color-mix(in oklch, black 6%, transparent),
+    0 16px 36px -8px color-mix(in oklch, black 9%, transparent);
+  --shadow-xl:
+    0 8px 24px -4px color-mix(in oklch, black 7%, transparent),
+    0 24px 56px -12px color-mix(in oklch, black 12%, transparent);
+
+  
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+
+  
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-overlay: 1030;
+  --z-index-modal: 1040;
+  --z-index-popover: 1050;
+  --z-index-toast: 1060;
+  --z-index-tooltip: 1070;
+
+  --transition-duration-fast: 120ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 320ms;
+}
+
+:root {
+  @variant dark {
+    --color-background: oklch(0.155 0 0);
+    --color-foreground: oklch(0.97 0 0);
+    --color-surface: oklch(0.18 0 0);
+    --color-surface-2: oklch(0.21 0 0);
+    --color-surface-3: oklch(0.23 0 0);
+    --color-border: oklch(0.25 0 0);
+    --color-border-strong: oklch(0.32 0 0);
+    --color-muted-foreground: oklch(0.72 0 0);
+    --color-neutral: oklch(0.27 0 0);
+    --color-neutral-foreground: oklch(0.97 0 0);
+    --color-accent: oklch(0.26 0 0);
+    --color-accent-foreground: oklch(0.97 0 0);
+    
+    --color-primary-emphasis: oklch(0.625 0.1844 257.69);
+    --color-success-emphasis: oklch(0.594 0.1853 149.54);
+    --color-warning-emphasis: oklch(0.663 0.1645 70.61);
+    --color-danger-emphasis: oklch(0.641 0.2229 26.82);
+    --color-info-emphasis: oklch(0.609 0.148143 238.1044);
+  }
+}
+
+
+:root {
+  --st-border-width: 1px;
+}
+
+
+@layer base {
+  body {
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+</style>
+<script src="https://unpkg.com/lucide@1.21.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stisla/vanilla@3/dist/stisla.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="min-h-screen">
+<header class="site-header">
+  <nav class="navbar navbar--block navbar--expand max-w-6xl mx-auto px-4 sm:px-6" aria-label="Main">
+    <a class="navbar__brand" href="../index.html"><i data-lucide="hexagon"></i><span>Stisla MCP</span></a>
+    <div class="navbar__menu flex items-center gap-1">
+      <ul class="navbar__nav">
+        <li><a class="navbar__button" href="../index.html#install">Install</a></li>
+        <li><a class="navbar__button" href="../index.html#tools">Tools</a></li>
+        <li><a class="navbar__button" href="../index.html#recipes">Recipes</a></li>
+        <li><a class="navbar__button" href="../components/index.html" data-state="active">Components</a></li>
+      </ul>
+      <button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-theme-toggle aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="button button--sm button--outline button--neutral" href="https://github.com/arifjsn/stisla-mcp" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+    </div>
+  </nav>
+</header>
+<main class="page max-w-4xl mx-auto p-4 sm:p-6">
+  <nav class="text-sm text-muted-foreground mb-4"><a class="link" href="index.html">← All components</a></nav>
+  <header class="page__header">
+    <div class="page__headline">
+      <h1 class="page__title">Tooltip</h1>
+      <p class="page__description">A small inverse-surface chip that labels the control it points at.</p>
+    </div>
+    <div class="page__action"><a class="button button--outline button--neutral button--sm" href="https://stisla.dev/docs/vanilla/tooltip" target="_blank" rel="noopener">Official docs <i data-lucide="external-link"></i></a></div>
+  </header>
+  <section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Basic</h2></header>
+  <p class="text-muted-foreground">Add <code>data-stisla-tooltip</code> + <code>data-stisla-tooltip-title</code> to any control and the <code>@stisla/vanilla</code> layer builds the chip, shows it on hover or focus, and positions it with Floating UI (flipping to the opposite side when there&#39;s no room). The chip shows after a short hover and tracks the trigger. The demos below are live: hover or tab to a button.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/tooltip-0-0.html" title="Tooltip — Basic 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex justify-center py-10&quot;&gt;
+  &lt;button class=&quot;button button--neutral&quot; data-stisla-tooltip data-stisla-tooltip-title=&quot;Saved to your library&quot; data-stisla-tooltip-delay=&quot;150&quot;&gt;Hover me&lt;/button&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Keyboard</h2></header>
+  <p class="text-muted-foreground">Tooltip activation is tied to focus when <code>focus</code> is in the trigger list (the default). Blurring the trigger closes it. Tab : focus the trigger and open the tooltip Escape : close the open tooltip without taking focus off the trigger</p>
+  
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Placements</h2></header>
+  <p class="text-muted-foreground"><code>data-stisla-tooltip-placement</code> picks the resting side. Floating UI flips it if the chip would overflow the frame; the <code>-start</code> and <code>-end</code> variants align the tooltip to the corresponding edge of the trigger.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/tooltip-2-0.html" title="Tooltip — Placements 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-wrap items-center justify-center gap-3 py-12&quot;&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-tooltip data-stisla-tooltip-placement=&quot;top&quot; data-stisla-tooltip-title=&quot;Anchored above&quot; data-stisla-tooltip-delay=&quot;150&quot;&gt;Top&lt;/button&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-tooltip data-stisla-tooltip-placement=&quot;right&quot; data-stisla-tooltip-title=&quot;Anchored right&quot; data-stisla-tooltip-delay=&quot;150&quot;&gt;Right&lt;/button&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-tooltip data-stisla-tooltip-placement=&quot;bottom&quot; data-stisla-tooltip-title=&quot;Anchored below&quot; data-stisla-tooltip-delay=&quot;150&quot;&gt;Bottom&lt;/button&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-tooltip data-stisla-tooltip-placement=&quot;left&quot; data-stisla-tooltip-title=&quot;Anchored left&quot; data-stisla-tooltip-delay=&quot;150&quot;&gt;Left&lt;/button&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-tooltip data-stisla-tooltip-placement=&quot;top-start&quot; data-stisla-tooltip-title=&quot;Top, aligned to the trigger&#39;s start edge&quot; data-stisla-tooltip-delay=&quot;150&quot;&gt;Top start&lt;/button&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-tooltip data-stisla-tooltip-placement=&quot;top-end&quot; data-stisla-tooltip-title=&quot;Top, aligned to the trigger&#39;s end edge&quot; data-stisla-tooltip-delay=&quot;150&quot;&gt;Top end&lt;/button&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-tooltip data-stisla-tooltip-placement=&quot;bottom-start&quot; data-stisla-tooltip-title=&quot;Bottom, aligned to the trigger&#39;s start edge&quot; data-stisla-tooltip-delay=&quot;150&quot;&gt;Bottom start&lt;/button&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-tooltip data-stisla-tooltip-placement=&quot;bottom-end&quot; data-stisla-tooltip-title=&quot;Bottom, aligned to the trigger&#39;s end edge&quot; data-stisla-tooltip-delay=&quot;150&quot;&gt;Bottom end&lt;/button&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Triggers</h2></header>
+  <p class="text-muted-foreground">The default is <code>hover focus</code>, which opens on either. Pass <code>data-stisla-tooltip-trigger</code> to opt for one. <code>manual</code> wires nothing and leaves <code>show()</code> / <code>hide()</code> to a consumer script.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/tooltip-3-0.html" title="Tooltip — Triggers 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-wrap items-center justify-center gap-3 py-10&quot;&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-tooltip data-stisla-tooltip-trigger=&quot;hover&quot; data-stisla-tooltip-title=&quot;Hover only. Keyboard focus skips this.&quot;&gt;Hover only&lt;/button&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-tooltip data-stisla-tooltip-trigger=&quot;focus&quot; data-stisla-tooltip-title=&quot;Focus only. Try Tab to reach this.&quot;&gt;Focus only&lt;/button&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-tooltip data-stisla-tooltip-title=&quot;Default. Opens on hover or focus.&quot;&gt;Hover and focus&lt;/button&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Delay</h2></header>
+  <p class="text-muted-foreground">The 600ms default <code>delay</code> prevents flash on incidental pointer crossings. Drop to <code>0</code> for instant feedback or raise it for chips that should only show on deliberate hover.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/tooltip-4-0.html" title="Tooltip — Delay 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-wrap items-center justify-center gap-3 py-10&quot;&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-tooltip data-stisla-tooltip-delay=&quot;0&quot; data-stisla-tooltip-title=&quot;Instant. No open delay.&quot;&gt;Instant&lt;/button&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-tooltip data-stisla-tooltip-delay=&quot;600&quot; data-stisla-tooltip-title=&quot;Default. 600ms before opening.&quot;&gt;Default&lt;/button&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-tooltip data-stisla-tooltip-delay=&quot;1200&quot; data-stisla-tooltip-title=&quot;Lazy. 1.2s before opening.&quot;&gt;Lazy&lt;/button&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">On a link</h2></header>
+  <p class="text-muted-foreground">Tooltips work on any element. Inline anchors are the common case for jargon, acronyms, or external pointers.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/tooltip-5-0.html" title="Tooltip — On a link 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;prose py-10&quot;&gt;
+  &lt;p class=&quot;m-0&quot;&gt;
+    The release pipeline runs on
+    &lt;a class=&quot;link&quot; href=&quot;#&quot; data-stisla-tooltip data-stisla-tooltip-title=&quot;GitHub Actions&quot;&gt;CI&lt;/a&gt;
+    and announces the cut in
+    &lt;a class=&quot;link&quot; href=&quot;#&quot; data-stisla-tooltip data-stisla-tooltip-title=&quot;#releases on Slack&quot;&gt;the release channel&lt;/a&gt;.
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Icon-only triggers</h2></header>
+  <p class="text-muted-foreground">Icon buttons rely on tooltips for their label. Always pair the tooltip with an <code>aria-label</code> on the trigger so screen readers without hover get the same name.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/tooltip-6-0.html" title="Tooltip — Icon-only triggers 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-wrap items-center justify-center gap-3 py-10&quot;&gt;
+  &lt;button class=&quot;button button--outline button--neutral button--icon-only&quot; data-stisla-tooltip data-stisla-tooltip-title=&quot;Edit&quot; aria-label=&quot;Edit&quot;&gt;&lt;i data-lucide=&quot;pencil&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;button class=&quot;button button--outline button--neutral button--icon-only&quot; data-stisla-tooltip data-stisla-tooltip-title=&quot;Duplicate&quot; aria-label=&quot;Duplicate&quot;&gt;&lt;i data-lucide=&quot;copy&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;button class=&quot;button button--outline button--neutral button--icon-only&quot; data-stisla-tooltip data-stisla-tooltip-title=&quot;Archive&quot; aria-label=&quot;Archive&quot;&gt;&lt;i data-lucide=&quot;archive&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;button class=&quot;button button--outline button--danger button--icon-only&quot; data-stisla-tooltip data-stisla-tooltip-title=&quot;Delete&quot; aria-label=&quot;Delete&quot;&gt;&lt;i data-lucide=&quot;trash-2&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">HTML content</h2></header>
+  <p class="text-muted-foreground">Pass <code>data-stisla-tooltip-html=&quot;true&quot;</code> to render the title as HTML. Keep it short. Anything beyond a chip or two belongs in a popover.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/tooltip-7-0.html" title="Tooltip — HTML content 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex justify-center py-10&quot;&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-tooltip data-stisla-tooltip-html=&quot;true&quot; data-stisla-tooltip-title=&quot;Press &lt;kbd&gt;Cmd&lt;/kbd&gt;+&lt;kbd&gt;K&lt;/kbd&gt; to search&quot;&gt;Search&lt;/button&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Long content</h2></header>
+  <p class="text-muted-foreground">Content past <code>--tooltip-max-width</code> wraps. Two lines is the practical ceiling. Anything longer belongs in a popover.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/tooltip-8-0.html" title="Tooltip — Long content 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex justify-center py-10&quot;&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-tooltip data-stisla-tooltip-title=&quot;Only workspace owners can change billing details and downgrade the plan&quot;&gt;Hover for the rule&lt;/button&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Disabled trigger</h2></header>
+  <p class="text-muted-foreground">Disabled buttons don&#39;t fire pointer events, so the tooltip attributes go on a focusable wrapper that takes the hover and focus instead.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/tooltip-9-0.html" title="Tooltip — Disabled trigger 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex justify-center py-10&quot;&gt;
+  &lt;span tabindex=&quot;0&quot; data-stisla-tooltip data-stisla-tooltip-title=&quot;Upgrade to enable exports&quot; class=&quot;inline-block&quot;&gt;
+    &lt;button class=&quot;button button--primary&quot; disabled style=&quot;pointer-events: none;&quot;&gt;Export CSV&lt;/button&gt;
+  &lt;/span&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Events</h2></header>
+  <p class="text-muted-foreground">Four events fire on the trigger element. The <code>opening</code> and <code>closing</code> events are cancelable. <code>stisla:tooltip:opening</code> fires before the tooltip appears. Call <code>preventDefault()</code> to keep it hidden. <code>stisla:tooltip:opened</code> fires once the tooltip is positioned and visible. <code>stisla:tooltip:closing</code> fires before the tooltip dismisses. Call <code>preventDefault()</code> to keep it open. <code>stisla:tooltip:closed</code> fires once the tooltip is removed from the DOM.</p>
+  
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Customization</h2></header>
+  <p class="text-muted-foreground">These variables retune the chip. Override on the root or any wrapper. Variable Use <code>--tooltip-z-index</code> Overlay stacking order <code>--tooltip-max-width</code> Width cap before the text wraps <code>--tooltip-padding-block</code> / <code>-padding-inline</code> Chip interior padding <code>--tooltip-font-size</code> / <code>-line-height</code> Label type <code>--tooltip-color</code> / <code>-bg</code> Chip text and fill (inverse surface by default) <code>--tooltip-radius</code> / <code>-shadow</code> Chip corner radius and elevation <code>--tooltip-arrow-size</code> Caret square size <code>--tooltip-transition-duration</code> Fade and slide timing; zeroed under reduced-motion</p>
+  
+  
+</section>
+</main>
+<footer class="site-footer">Stisla MCP · <a class="link" href="https://github.com/arifjsn/stisla-mcp">GitHub</a> · MIT</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

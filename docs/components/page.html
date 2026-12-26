@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page — Stisla MCP</title>
+<meta name="description" content="A layout primitive that owns the vertical rhythm inside the main column.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("stisla-mcp-theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stisla/css@3/dist/stisla.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+@theme {
+  
+  --color-*: initial;
+
+  
+  --color-primary: oklch(0.573 0.1844 257.69);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-primary-emphasis: oklch(0.521 0.1844 257.69);
+  --color-success: oklch(0.536 0.1853 149.54);
+  --color-success-foreground: oklch(1 0 0);
+  --color-success-emphasis: oklch(0.484 0.1853 149.54);
+  --color-warning: oklch(0.7697 0.1645 70.61);
+  --color-warning-foreground: oklch(0.27 0 0);
+  --color-warning-emphasis: oklch(0.543 0.1645 70.61);
+  --color-danger: oklch(0.594 0.2229 26.82);
+  --color-danger-foreground: oklch(1 0 0);
+  --color-danger-emphasis: oklch(0.529 0.2229 26.82);
+  --color-info: oklch(0.55 0.148143 238.1044);
+  --color-info-foreground: oklch(1 0 0);
+  --color-info-emphasis: oklch(0.501 0.148143 238.1044);
+
+  
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.27 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-surface-2: oklch(0.98 0 0);
+  --color-surface-3: oklch(0.97 0 0);
+  --color-border: oklch(0.95 0 0);
+  --color-border-strong: oklch(0.93 0 0);
+  --color-muted-foreground: oklch(0.52 0 0);
+
+  
+  --color-overlay: oklch(0.155 0 0);
+  --color-overlay-foreground: oklch(0.98 0 0);
+
+  
+  --color-neutral: oklch(0.91 0 0);
+  --color-neutral-foreground: oklch(0.27 0 0); 
+
+  
+  --color-accent: oklch(0.96 0 0);
+  --color-accent-foreground: oklch(0.27 0 0);
+  --color-highlight: color-mix(in oklch, var(--color-primary) 12%, transparent);
+  --color-highlight-foreground: var(--color-primary-emphasis);
+
+  
+  --color-ring: var(--color-primary);
+
+  
+  
+  --radius: 1rem;
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+  --shadow-sm:
+    0 1px 2px 0 color-mix(in oklch, black 5%, transparent),
+    0 1px 3px 0 color-mix(in oklch, black 4%, transparent);
+  --shadow-md:
+    0 2px 6px -1px color-mix(in oklch, black 5%, transparent),
+    0 8px 16px -4px color-mix(in oklch, black 6%, transparent);
+  --shadow-lg:
+    0 4px 12px -2px color-mix(in oklch, black 6%, transparent),
+    0 16px 36px -8px color-mix(in oklch, black 9%, transparent);
+  --shadow-xl:
+    0 8px 24px -4px color-mix(in oklch, black 7%, transparent),
+    0 24px 56px -12px color-mix(in oklch, black 12%, transparent);
+
+  
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+
+  
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-overlay: 1030;
+  --z-index-modal: 1040;
+  --z-index-popover: 1050;
+  --z-index-toast: 1060;
+  --z-index-tooltip: 1070;
+
+  --transition-duration-fast: 120ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 320ms;
+}
+
+:root {
+  @variant dark {
+    --color-background: oklch(0.155 0 0);
+    --color-foreground: oklch(0.97 0 0);
+    --color-surface: oklch(0.18 0 0);
+    --color-surface-2: oklch(0.21 0 0);
+    --color-surface-3: oklch(0.23 0 0);
+    --color-border: oklch(0.25 0 0);
+    --color-border-strong: oklch(0.32 0 0);
+    --color-muted-foreground: oklch(0.72 0 0);
+    --color-neutral: oklch(0.27 0 0);
+    --color-neutral-foreground: oklch(0.97 0 0);
+    --color-accent: oklch(0.26 0 0);
+    --color-accent-foreground: oklch(0.97 0 0);
+    
+    --color-primary-emphasis: oklch(0.625 0.1844 257.69);
+    --color-success-emphasis: oklch(0.594 0.1853 149.54);
+    --color-warning-emphasis: oklch(0.663 0.1645 70.61);
+    --color-danger-emphasis: oklch(0.641 0.2229 26.82);
+    --color-info-emphasis: oklch(0.609 0.148143 238.1044);
+  }
+}
+
+
+:root {
+  --st-border-width: 1px;
+}
+
+
+@layer base {
+  body {
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+</style>
+<script src="https://unpkg.com/lucide@1.21.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stisla/vanilla@3/dist/stisla.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="min-h-screen">
+<header class="site-header">
+  <nav class="navbar navbar--block navbar--expand max-w-6xl mx-auto px-4 sm:px-6" aria-label="Main">
+    <a class="navbar__brand" href="../index.html"><i data-lucide="hexagon"></i><span>Stisla MCP</span></a>
+    <div class="navbar__menu flex items-center gap-1">
+      <ul class="navbar__nav">
+        <li><a class="navbar__button" href="../index.html#install">Install</a></li>
+        <li><a class="navbar__button" href="../index.html#tools">Tools</a></li>
+        <li><a class="navbar__button" href="../index.html#recipes">Recipes</a></li>
+        <li><a class="navbar__button" href="../components/index.html" data-state="active">Components</a></li>
+      </ul>
+      <button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-theme-toggle aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="button button--sm button--outline button--neutral" href="https://github.com/arifjsn/stisla-mcp" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+    </div>
+  </nav>
+</header>
+<main class="page max-w-4xl mx-auto p-4 sm:p-6">
+  <nav class="text-sm text-muted-foreground mb-4"><a class="link" href="index.html">← All components</a></nav>
+  <header class="page__header">
+    <div class="page__headline">
+      <h1 class="page__title">Page</h1>
+      <p class="page__description">A layout primitive that owns the vertical rhythm inside the main column.</p>
+    </div>
+    <div class="page__action"><a class="button button--outline button--neutral button--sm" href="https://stisla.dev/docs/vanilla/page" target="_blank" rel="noopener">Official docs <i data-lucide="external-link"></i></a></div>
+  </header>
+  <section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Basic</h2></header>
+  <p class="text-muted-foreground">The <code>.page</code> flow is a flex column whose gap spaces a <code>.page__header</code> and a series of <code>.page__section</code> siblings, so children carry no outer margin (the reboot already zeroes headings and paragraphs). The header pairs a <code>.page__headline</code> (title + description) with a trailing <code>.page__action</code>; sections repeat the shape at a tighter scale. Title and section-title carry opinionated cadences so you drop the recurring heading utility. A header with a title, a muted description, and an action, followed by a section with its own header.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/page-0-0.html" title="Page — Basic 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;page w-full&quot;&gt;
+  &lt;header class=&quot;page__header&quot;&gt;
+    &lt;div class=&quot;page__headline&quot;&gt;
+      &lt;h1 class=&quot;page__title&quot;&gt;Reports&lt;/h1&gt;
+      &lt;p class=&quot;page__description&quot;&gt;Everything your team shipped this week.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;page__action&quot;&gt;
+      &lt;button class=&quot;button button--neutral button--outline&quot;&gt;Export&lt;/button&gt;
+      &lt;button class=&quot;button button--primary&quot;&gt;New report&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+  &lt;section class=&quot;page__section&quot;&gt;
+    &lt;div class=&quot;page__section-header&quot;&gt;
+      &lt;h2 class=&quot;page__section-title&quot;&gt;Overview&lt;/h2&gt;
+      &lt;div class=&quot;page__action&quot;&gt;
+        &lt;button class=&quot;button button--neutral button--ghost button--sm&quot;&gt;Filter&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;card__body&quot;&gt;Section content sits here.&lt;/div&gt;&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">The page wrapper</h2></header>
+  <p class="text-muted-foreground">Drop a <code>.page</code> inside the main column. <code>.page__header</code> carries the title and primary actions and sits above <code>.page__body</code>, the flow that holds the sections. The header&#39;s bottom margin supplies the rhythm between them.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/page-1-0.html" title="Page — The page wrapper 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;page w-full&quot;&gt;
+  &lt;header class=&quot;page__header&quot;&gt;
+    &lt;div class=&quot;page__headline&quot;&gt;
+      &lt;h1 class=&quot;page__title&quot;&gt;Orders&lt;/h1&gt;
+      &lt;p class=&quot;page__description&quot;&gt;42 orders this month.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;page__action&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot;&gt;&lt;i data-lucide=&quot;download&quot;&gt;&lt;/i&gt;Export&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button button--primary&quot;&gt;&lt;i data-lucide=&quot;plus&quot;&gt;&lt;/i&gt;New order&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+  &lt;div class=&quot;page__body&quot;&gt;
+    &lt;section class=&quot;page__section&quot;&gt;
+      &lt;div class=&quot;card&quot;&gt;
+        &lt;div class=&quot;card__header card__header--alt&quot;&gt;
+          &lt;span&gt;Recent&lt;/span&gt;
+          &lt;a href=&quot;#&quot; class=&quot;link ml-auto&quot;&gt;View all&lt;/a&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;table-responsive&quot;&gt;
+          &lt;table class=&quot;table table--hover table--align-middle mb-0&quot;&gt;
+            &lt;thead&gt;
+              &lt;tr&gt;
+                &lt;th scope=&quot;col&quot;&gt;Order&lt;/th&gt;
+                &lt;th scope=&quot;col&quot;&gt;Customer&lt;/th&gt;
+                &lt;th scope=&quot;col&quot;&gt;Date&lt;/th&gt;
+                &lt;th scope=&quot;col&quot; class=&quot;text-right&quot;&gt;Total&lt;/th&gt;
+                &lt;th scope=&quot;col&quot;&gt;Status&lt;/th&gt;
+              &lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+              &lt;tr&gt;
+                &lt;th scope=&quot;row&quot;&gt;&lt;code&gt;#10428&lt;/code&gt;&lt;/th&gt;
+                &lt;td&gt;Acme Corp&lt;/td&gt;
+                &lt;td&gt;Jun 18&lt;/td&gt;
+                &lt;td class=&quot;text-right&quot;&gt;$1,490.00&lt;/td&gt;
+                &lt;td&gt;&lt;span class=&quot;badge badge--soft badge--success&quot;&gt;&lt;i data-lucide=&quot;check&quot;&gt;&lt;/i&gt; Paid&lt;/span&gt;&lt;/td&gt;
+              &lt;/tr&gt;
+              &lt;tr&gt;
+                &lt;th scope=&quot;row&quot;&gt;&lt;code&gt;#10427&lt;/code&gt;&lt;/th&gt;
+                &lt;td&gt;Riverway Ltd&lt;/td&gt;
+                &lt;td&gt;Jun 17&lt;/td&gt;
+                &lt;td class=&quot;text-right&quot;&gt;$580.00&lt;/td&gt;
+                &lt;td&gt;&lt;span class=&quot;badge badge--soft badge--info&quot;&gt;&lt;i data-lucide=&quot;truck&quot;&gt;&lt;/i&gt; Shipped&lt;/span&gt;&lt;/td&gt;
+              &lt;/tr&gt;
+              &lt;tr&gt;
+                &lt;th scope=&quot;row&quot;&gt;&lt;code&gt;#10426&lt;/code&gt;&lt;/th&gt;
+                &lt;td&gt;Northwind&lt;/td&gt;
+                &lt;td&gt;Jun 17&lt;/td&gt;
+                &lt;td class=&quot;text-right&quot;&gt;$8,200.00&lt;/td&gt;
+                &lt;td&gt;&lt;span class=&quot;badge badge--soft badge--warning&quot;&gt;&lt;i data-lucide=&quot;clock&quot;&gt;&lt;/i&gt; Pending&lt;/span&gt;&lt;/td&gt;
+              &lt;/tr&gt;
+              &lt;tr&gt;
+                &lt;th scope=&quot;row&quot;&gt;&lt;code&gt;#10425&lt;/code&gt;&lt;/th&gt;
+                &lt;td&gt;Globex&lt;/td&gt;
+                &lt;td&gt;Jun 16&lt;/td&gt;
+                &lt;td class=&quot;text-right&quot;&gt;$240.00&lt;/td&gt;
+                &lt;td&gt;&lt;span class=&quot;badge badge--soft badge--danger&quot;&gt;&lt;i data-lucide=&quot;alert-triangle&quot;&gt;&lt;/i&gt; Refunded&lt;/span&gt;&lt;/td&gt;
+              &lt;/tr&gt;
+            &lt;/tbody&gt;
+          &lt;/table&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Page header</h2></header>
+  <p class="text-muted-foreground"><code>.page__header</code> is a flex row with a <code>.page__headline</code> group on the leading edge and a <code>.page__action</code> slot on the trailing edge. The heading group stacks a <code>.page__title</code> with an optional <code>.page__description</code>; the action slot takes any button row. Without actions Drop the action slot. The title block sits alone.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/page-2-0.html" title="Page — Page header 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;page w-full&quot;&gt;
+  &lt;header class=&quot;page__header&quot;&gt;
+    &lt;div class=&quot;page__headline&quot;&gt;
+      &lt;h1 class=&quot;page__title&quot;&gt;Customers&lt;/h1&gt;
+      &lt;p class=&quot;page__description&quot;&gt;All accounts in this workspace.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;page__action&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot;&gt;&lt;i data-lucide=&quot;download&quot;&gt;&lt;/i&gt;Export&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button button--primary&quot;&gt;&lt;i data-lucide=&quot;plus&quot;&gt;&lt;/i&gt;Add customer&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+<div class="demo-block">
+  <iframe class="demo-frame" src="../demos/page-2-1.html" title="Page — Page header 2" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;page w-full&quot;&gt;
+  &lt;header class=&quot;page__header&quot;&gt;
+    &lt;div class=&quot;page__headline&quot;&gt;
+      &lt;h1 class=&quot;page__title&quot;&gt;Settings&lt;/h1&gt;
+      &lt;p class=&quot;page__description&quot;&gt;Manage your account, billing, and integrations.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Sections</h2></header>
+  <p class="text-muted-foreground"><code>.page__section</code> is a flex-column for each block inside the page. The <code>.page</code> parent supplies the gap between sections; each section supplies its own inner gap via <code>--page-section-inner-gap</code>. Pair <code>.page__section-title</code> with <code>.page__section-description</code> for muted helper copy beneath it, the section-scale counterpart to <code>.page__description</code>.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/page-3-0.html" title="Page — Sections 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;page w-full&quot;&gt;
+  &lt;section class=&quot;page__section&quot;&gt;
+    &lt;h2 class=&quot;page__section-title&quot;&gt;Overview&lt;/h2&gt;
+    &lt;p class=&quot;page__section-description&quot;&gt;Headline stats and the period selector live here.&lt;/p&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Content width</h2></header>
+  <p class="text-muted-foreground"><code>.page</code> is unopinionated about width. Wrap it (or set its own width on a parent) to clamp the content column. Full width (<code>.container-fluid</code> or no container) for dashboards, tables, anything dense. Breakpoint-clamped (<code>.container</code>) for marketing pages, or anything that should match the standard column widths. Custom max-width (40 to 60rem) for settings forms, articles, anything text-heavy where long lines hurt readability. Nesting a container Putting <code>.container</code> on the <code>.page</code> element itself, as above, keeps the sections as direct children, so the row gap still spaces them. When the container has to be a separate wrapper, it becomes the only child of <code>.page</code> and the sections inside it fall outside the gap. Move the flow into <code>.page__body</code>. It owns the same section rhythm, so a container can sit between the frame and the content without flattening the spacing.</p>
+  
+  <details class="code-details mt-2" open><summary>Container</summary><pre class="code-pre"><code>&lt;!-- Full width --&gt;
+&lt;main&gt;
+  &lt;div class=&quot;page container-fluid&quot;&gt;...&lt;/div&gt;
+&lt;/main&gt;
+
+&lt;!-- Breakpoint-clamped --&gt;
+&lt;main&gt;
+  &lt;div class=&quot;page container&quot;&gt;...&lt;/div&gt;
+&lt;/main&gt;
+
+&lt;!-- Custom narrow column for reading --&gt;
+&lt;main&gt;
+  &lt;div class=&quot;page mx-auto max-w-3xl&quot;&gt;...&lt;/div&gt;
+&lt;/main&gt;</code></pre></details>
+<details class="code-details mt-2" open><summary>Nesting Container</summary><pre class="code-pre"><code>&lt;div class=&quot;page w-full&quot;&gt;
+  &lt;div class=&quot;container&quot;&gt;
+    &lt;div class=&quot;page__body&quot;&gt;
+      &lt;header class=&quot;page__header&quot;&gt;...&lt;/header&gt;
+      &lt;section class=&quot;page__section&quot;&gt;...</code></pre></details>
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Putting it together</h2></header>
+  <p class="text-muted-foreground">Page header, sections, and a section with its own header, all inside one <code>.page</code> that supplies the rhythm.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/page-5-0.html" title="Page — Putting it together 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;page w-full&quot;&gt;
+  &lt;header class=&quot;page__header&quot;&gt;
+    &lt;div class=&quot;page__headline&quot;&gt;
+      &lt;h1 class=&quot;page__title&quot;&gt;Customers&lt;/h1&gt;
+      &lt;p class=&quot;page__description&quot;&gt;All accounts in this workspace.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;page__action&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot;&gt;&lt;i data-lucide=&quot;download&quot;&gt;&lt;/i&gt;Export&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button button--primary&quot;&gt;&lt;i data-lucide=&quot;plus&quot;&gt;&lt;/i&gt;Add customer&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+  &lt;section class=&quot;page__section&quot;&gt;
+    &lt;header class=&quot;page__section-header&quot;&gt;
+      &lt;h2 class=&quot;page__section-title&quot;&gt;Active&lt;/h2&gt;
+      &lt;div class=&quot;page__action&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral button--sm&quot;&gt;Filter&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+    &lt;p class=&quot;text-muted-foreground&quot;&gt;1,284 customers.&lt;/p&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Customization</h2></header>
+  <p class="text-muted-foreground">These variables retune the flow and the heading cadences. Override on the root or any wrapper. Variable Use <code>--page-section-gap</code> Gap between the header and each section (cascades to <code>.page__body</code>) <code>--page-header-gap</code> Gap between the headline and the actions <code>--page-heading-gap</code> Gap between a title and its description <code>--page-action-gap</code> Gap between action buttons <code>--page-section-inner-gap</code> Gap between a section header and its content <code>--page-section-header-gap</code> Gap inside a section header <code>--page-title-font-size</code> / <code>-title-font-weight</code> Page title type <code>--page-description-font-size</code> / <code>-description-color</code> Page description type <code>--page-section-title-font-size</code> / <code>-section-title-font-weight</code> Section title type <code>--page-section-description-font-size</code> / <code>-section-description-color</code> Section description type</p>
+  
+  
+</section>
+</main>
+<footer class="site-footer">Stisla MCP · <a class="link" href="https://github.com/arifjsn/stisla-mcp">GitHub</a> · MIT</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

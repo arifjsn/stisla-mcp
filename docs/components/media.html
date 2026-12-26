@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media — Stisla MCP</title>
+<meta name="description" content="A row that pairs media with text and an action.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("stisla-mcp-theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stisla/css@3/dist/stisla.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+@theme {
+  
+  --color-*: initial;
+
+  
+  --color-primary: oklch(0.573 0.1844 257.69);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-primary-emphasis: oklch(0.521 0.1844 257.69);
+  --color-success: oklch(0.536 0.1853 149.54);
+  --color-success-foreground: oklch(1 0 0);
+  --color-success-emphasis: oklch(0.484 0.1853 149.54);
+  --color-warning: oklch(0.7697 0.1645 70.61);
+  --color-warning-foreground: oklch(0.27 0 0);
+  --color-warning-emphasis: oklch(0.543 0.1645 70.61);
+  --color-danger: oklch(0.594 0.2229 26.82);
+  --color-danger-foreground: oklch(1 0 0);
+  --color-danger-emphasis: oklch(0.529 0.2229 26.82);
+  --color-info: oklch(0.55 0.148143 238.1044);
+  --color-info-foreground: oklch(1 0 0);
+  --color-info-emphasis: oklch(0.501 0.148143 238.1044);
+
+  
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.27 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-surface-2: oklch(0.98 0 0);
+  --color-surface-3: oklch(0.97 0 0);
+  --color-border: oklch(0.95 0 0);
+  --color-border-strong: oklch(0.93 0 0);
+  --color-muted-foreground: oklch(0.52 0 0);
+
+  
+  --color-overlay: oklch(0.155 0 0);
+  --color-overlay-foreground: oklch(0.98 0 0);
+
+  
+  --color-neutral: oklch(0.91 0 0);
+  --color-neutral-foreground: oklch(0.27 0 0); 
+
+  
+  --color-accent: oklch(0.96 0 0);
+  --color-accent-foreground: oklch(0.27 0 0);
+  --color-highlight: color-mix(in oklch, var(--color-primary) 12%, transparent);
+  --color-highlight-foreground: var(--color-primary-emphasis);
+
+  
+  --color-ring: var(--color-primary);
+
+  
+  
+  --radius: 1rem;
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+  --shadow-sm:
+    0 1px 2px 0 color-mix(in oklch, black 5%, transparent),
+    0 1px 3px 0 color-mix(in oklch, black 4%, transparent);
+  --shadow-md:
+    0 2px 6px -1px color-mix(in oklch, black 5%, transparent),
+    0 8px 16px -4px color-mix(in oklch, black 6%, transparent);
+  --shadow-lg:
+    0 4px 12px -2px color-mix(in oklch, black 6%, transparent),
+    0 16px 36px -8px color-mix(in oklch, black 9%, transparent);
+  --shadow-xl:
+    0 8px 24px -4px color-mix(in oklch, black 7%, transparent),
+    0 24px 56px -12px color-mix(in oklch, black 12%, transparent);
+
+  
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+
+  
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-overlay: 1030;
+  --z-index-modal: 1040;
+  --z-index-popover: 1050;
+  --z-index-toast: 1060;
+  --z-index-tooltip: 1070;
+
+  --transition-duration-fast: 120ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 320ms;
+}
+
+:root {
+  @variant dark {
+    --color-background: oklch(0.155 0 0);
+    --color-foreground: oklch(0.97 0 0);
+    --color-surface: oklch(0.18 0 0);
+    --color-surface-2: oklch(0.21 0 0);
+    --color-surface-3: oklch(0.23 0 0);
+    --color-border: oklch(0.25 0 0);
+    --color-border-strong: oklch(0.32 0 0);
+    --color-muted-foreground: oklch(0.72 0 0);
+    --color-neutral: oklch(0.27 0 0);
+    --color-neutral-foreground: oklch(0.97 0 0);
+    --color-accent: oklch(0.26 0 0);
+    --color-accent-foreground: oklch(0.97 0 0);
+    
+    --color-primary-emphasis: oklch(0.625 0.1844 257.69);
+    --color-success-emphasis: oklch(0.594 0.1853 149.54);
+    --color-warning-emphasis: oklch(0.663 0.1645 70.61);
+    --color-danger-emphasis: oklch(0.641 0.2229 26.82);
+    --color-info-emphasis: oklch(0.609 0.148143 238.1044);
+  }
+}
+
+
+:root {
+  --st-border-width: 1px;
+}
+
+
+@layer base {
+  body {
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+</style>
+<script src="https://unpkg.com/lucide@1.21.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stisla/vanilla@3/dist/stisla.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="min-h-screen">
+<header class="site-header">
+  <nav class="navbar navbar--block navbar--expand max-w-6xl mx-auto px-4 sm:px-6" aria-label="Main">
+    <a class="navbar__brand" href="../index.html"><i data-lucide="hexagon"></i><span>Stisla MCP</span></a>
+    <div class="navbar__menu flex items-center gap-1">
+      <ul class="navbar__nav">
+        <li><a class="navbar__button" href="../index.html#install">Install</a></li>
+        <li><a class="navbar__button" href="../index.html#tools">Tools</a></li>
+        <li><a class="navbar__button" href="../index.html#recipes">Recipes</a></li>
+        <li><a class="navbar__button" href="../components/index.html" data-state="active">Components</a></li>
+      </ul>
+      <button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-theme-toggle aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="button button--sm button--outline button--neutral" href="https://github.com/arifjsn/stisla-mcp" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+    </div>
+  </nav>
+</header>
+<main class="page max-w-4xl mx-auto p-4 sm:p-6">
+  <nav class="text-sm text-muted-foreground mb-4"><a class="link" href="index.html">← All components</a></nav>
+  <header class="page__header">
+    <div class="page__headline">
+      <h1 class="page__title">Media</h1>
+      <p class="page__description">A row that pairs media with text and an action.</p>
+    </div>
+    <div class="page__action"><a class="button button--outline button--neutral button--sm" href="https://stisla.dev/docs/vanilla/media" target="_blank" rel="noopener">Official docs <i data-lucide="external-link"></i></a></div>
+  </header>
+  <section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Basic</h2></header>
+  <p class="text-muted-foreground">Drop <code>.media__figure</code>, <code>.media__content</code>, and <code>.media__action</code> as direct children. The row sits on the surface fill with a hairline border and a comfortable padding floor.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/media-0-0.html" title="Media — Basic 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;media max-w-md&quot;&gt;
+  &lt;div class=&quot;media__figure&quot;&gt;&lt;span class=&quot;icon-box icon-box--primary&quot;&gt;&lt;i data-lucide=&quot;package&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;media__content&quot;&gt;
+    &lt;div class=&quot;media__title&quot;&gt;Order #ATL-2918&lt;/div&gt;
+    &lt;div class=&quot;media__description&quot;&gt;Out for delivery, arrives today by 6 PM.&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;media__action&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;button button--primary button--sm&quot;&gt;Track&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Title, description, meta</h2></header>
+  <p class="text-muted-foreground">Stack a <code>.media__meta</code> below the description for a secondary line at a smaller font in muted-foreground. An avatar in the figure reads as an actor.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/media-1-0.html" title="Media — Title, description, meta 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;media max-w-lg&quot;&gt;
+  &lt;div class=&quot;media__figure&quot;&gt;
+    &lt;span class=&quot;avatar avatar--circle&quot; data-stisla-avatar&gt;
+      &lt;img class=&quot;avatar__image&quot; src=&quot;https://i.pravatar.cc/96?img=12&quot; alt=&quot;&quot;&gt;
+      &lt;span class=&quot;avatar__fallback&quot;&gt;JC&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;media__content&quot;&gt;
+    &lt;div class=&quot;media__title&quot;&gt;Joseph Cooper&lt;/div&gt;
+    &lt;div class=&quot;media__description&quot;&gt;Pushed 3 commits to atlas/main.&lt;/div&gt;
+    &lt;div class=&quot;media__meta&quot;&gt;2 minutes ago&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;media__action&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;button button--ghost button--neutral button--sm button--icon-only&quot; aria-label=&quot;Like&quot;&gt;&lt;i data-lucide=&quot;heart&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Vertical</h2></header>
+  <p class="text-muted-foreground">Add <code>.media--vertical</code> to stack the parts top to bottom. The action&#39;s auto inline-end pin drops and parts align to the row&#39;s start. Useful for stat tiles.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/media-2-0.html" title="Media — Vertical 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;media media--vertical flex-1 min-w-48&quot;&gt;
+  &lt;div class=&quot;media__meta&quot;&gt;Monthly revenue&lt;/div&gt;
+  &lt;div class=&quot;media__title text-2xl&quot;&gt;$48,210&lt;/div&gt;
+  &lt;div class=&quot;media__description text-success&quot;&gt;+12.4% from last month&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;media media--vertical flex-1 min-w-48&quot;&gt;
+  &lt;div class=&quot;media__meta&quot;&gt;Churn rate&lt;/div&gt;
+  &lt;div class=&quot;media__title text-2xl&quot;&gt;1.8%&lt;/div&gt;
+  &lt;div class=&quot;media__description text-danger&quot;&gt;+0.4% from last month&lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Seamless rows in a card</h2></header>
+  <p class="text-muted-foreground">Stack <code>.media--seamless</code> rows inside a <code>.card</code>. The seamless items shed their own border and background and pick up the card padding, so the row edges line up with the card header. Each row stays its own row; the card stays one frame; a <code>.separator</code> between rows adds the dividing line.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/media-3-0.html" title="Media — Seamless rows in a card 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;card max-w-md w-full&quot;&gt;
+  &lt;div class=&quot;card__header&quot;&gt;Team members&lt;/div&gt;
+  &lt;div class=&quot;media media--seamless&quot;&gt;
+    &lt;div class=&quot;media__figure&quot;&gt;
+      &lt;span class=&quot;avatar avatar--circle&quot; data-stisla-avatar&gt;&lt;img class=&quot;avatar__image&quot; src=&quot;https://i.pravatar.cc/96?img=47&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;avatar__fallback&quot;&gt;MT&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__content&quot;&gt;
+      &lt;div class=&quot;media__title&quot;&gt;Maya Tanaka&lt;/div&gt;
+      &lt;div class=&quot;media__meta&quot;&gt;maya@kredibel.com&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__action&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral button--sm&quot;&gt;Following&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;hr class=&quot;separator&quot; /&gt;
+  &lt;div class=&quot;media media--seamless&quot;&gt;
+    &lt;div class=&quot;media__figure&quot;&gt;
+      &lt;span class=&quot;avatar avatar--circle&quot; data-stisla-avatar&gt;&lt;img class=&quot;avatar__image&quot; src=&quot;https://i.pravatar.cc/96?img=32&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;avatar__fallback&quot;&gt;PR&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__content&quot;&gt;
+      &lt;div class=&quot;media__title&quot;&gt;Priya Reddy&lt;/div&gt;
+      &lt;div class=&quot;media__meta&quot;&gt;priya@kredibel.com&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__action&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button button--primary button--sm&quot;&gt;Follow&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;hr class=&quot;separator&quot; /&gt;
+  &lt;div class=&quot;media media--seamless&quot;&gt;
+    &lt;div class=&quot;media__figure&quot;&gt;
+      &lt;span class=&quot;avatar avatar--circle&quot; data-stisla-avatar&gt;&lt;img class=&quot;avatar__image&quot; src=&quot;https://i.pravatar.cc/96?img=15&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;avatar__fallback&quot;&gt;DR&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__content&quot;&gt;
+      &lt;div class=&quot;media__title&quot;&gt;Diego Romero&lt;/div&gt;
+      &lt;div class=&quot;media__meta&quot;&gt;diego@kredibel.com&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__action&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button button--primary button--sm&quot;&gt;Follow&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;hr class=&quot;separator&quot; /&gt;
+  &lt;div class=&quot;media media--seamless&quot;&gt;
+    &lt;div class=&quot;media__figure&quot;&gt;
+      &lt;span class=&quot;avatar avatar--circle&quot; data-stisla-avatar&gt;&lt;img class=&quot;avatar__image&quot; src=&quot;https://i.pravatar.cc/96?img=44&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;avatar__fallback&quot;&gt;LW&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__content&quot;&gt;
+      &lt;div class=&quot;media__title&quot;&gt;Lin Wei&lt;/div&gt;
+      &lt;div class=&quot;media__meta&quot;&gt;lin@kredibel.com&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__action&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button button--primary button--sm&quot;&gt;Follow&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Notification settings</h2></header>
+  <p class="text-muted-foreground">Same flush stack, with an <code>.icon-box</code> in the figure and a <code>.switch</code> in the action slot. Each row reads as a setting whose state lives in the switch.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/media-4-0.html" title="Media — Notification settings 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;card max-w-lg&quot;&gt;
+  &lt;div class=&quot;card__header&quot;&gt;Notification preferences&lt;/div&gt;
+  &lt;div class=&quot;media media--seamless&quot;&gt;
+    &lt;div class=&quot;media__figure&quot;&gt;
+      &lt;span class=&quot;icon-box icon-box--primary&quot;&gt;&lt;i data-lucide=&quot;bell&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__content&quot;&gt;
+      &lt;div class=&quot;media__title&quot;&gt;Push notifications&lt;/div&gt;
+      &lt;div class=&quot;media__description&quot;&gt;Real-time alerts on this device for mentions and direct replies.&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__action&quot;&gt;
+      &lt;input class=&quot;switch switch--lg&quot; type=&quot;checkbox&quot; role=&quot;switch&quot; aria-label=&quot;Push notifications&quot; checked&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;media media--seamless&quot;&gt;
+    &lt;div class=&quot;media__figure&quot;&gt;
+      &lt;span class=&quot;icon-box icon-box--info&quot;&gt;&lt;i data-lucide=&quot;mail&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__content&quot;&gt;
+      &lt;div class=&quot;media__title&quot;&gt;Email digest&lt;/div&gt;
+      &lt;div class=&quot;media__description&quot;&gt;A single recap email each Monday with last week&#39;s activity.&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__action&quot;&gt;
+      &lt;input class=&quot;switch switch--lg&quot; type=&quot;checkbox&quot; role=&quot;switch&quot; aria-label=&quot;Email digest&quot; checked&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;media media--seamless&quot;&gt;
+    &lt;div class=&quot;media__figure&quot;&gt;
+      &lt;span class=&quot;icon-box icon-box--warning&quot;&gt;&lt;i data-lucide=&quot;message-square&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__content&quot;&gt;
+      &lt;div class=&quot;media__title&quot;&gt;SMS alerts&lt;/div&gt;
+      &lt;div class=&quot;media__description&quot;&gt;Critical-only messages, used for billing and account recovery.&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__action&quot;&gt;
+      &lt;input class=&quot;switch switch--lg&quot; type=&quot;checkbox&quot; role=&quot;switch&quot; aria-label=&quot;SMS alerts&quot;&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Payment methods</h2></header>
+  <p class="text-muted-foreground">Brand glyph in the figure, last-four in the title, expiry in the meta. The action slot can hold a badge instead of a button, or no action at all.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/media-5-0.html" title="Media — Payment methods 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;card max-w-lg w-full&quot;&gt;
+  &lt;div class=&quot;card__header&quot;&gt;Payment methods&lt;/div&gt;
+  &lt;div class=&quot;media media--seamless&quot;&gt;
+    &lt;div class=&quot;media__figure&quot;&gt;
+      &lt;span class=&quot;icon-box&quot;&gt;&lt;i data-lucide=&quot;credit-card&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__content&quot;&gt;
+      &lt;div class=&quot;media__title&quot;&gt;Visa ending in 4242&lt;/div&gt;
+      &lt;div class=&quot;media__meta&quot;&gt;Expires 12 / 2027&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__action&quot;&gt;
+      &lt;span class=&quot;badge badge--success&quot;&gt;Default&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;media media--seamless&quot;&gt;
+    &lt;div class=&quot;media__figure&quot;&gt;
+      &lt;span class=&quot;icon-box&quot;&gt;&lt;i data-lucide=&quot;credit-card&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__content&quot;&gt;
+      &lt;div class=&quot;media__title&quot;&gt;Mastercard ending in 1908&lt;/div&gt;
+      &lt;div class=&quot;media__meta&quot;&gt;Expires 04 / 2026&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;media media--seamless&quot;&gt;
+    &lt;div class=&quot;media__figure&quot;&gt;
+      &lt;span class=&quot;icon-box&quot;&gt;&lt;i data-lucide=&quot;building-2&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__content&quot;&gt;
+      &lt;div class=&quot;media__title&quot;&gt;Bank transfer · Mandiri&lt;/div&gt;
+      &lt;div class=&quot;media__meta&quot;&gt;Account ending in 0073&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">File list</h2></header>
+  <p class="text-muted-foreground">Two actions in the action slot work the same as one. The flex gap inside <code>.media__action</code> spaces them; both pin to the inline end as a single group.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/media-6-0.html" title="Media — File list 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;card max-w-lg&quot;&gt;
+  &lt;div class=&quot;card__header&quot;&gt;Recent files&lt;/div&gt;
+  &lt;div class=&quot;media media--seamless&quot;&gt;
+    &lt;div class=&quot;media__figure&quot;&gt;
+      &lt;span class=&quot;icon-box icon-box--primary&quot;&gt;&lt;i data-lucide=&quot;file-text&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__content&quot;&gt;
+      &lt;div class=&quot;media__title&quot;&gt;design-brief.pdf&lt;/div&gt;
+      &lt;div class=&quot;media__meta&quot;&gt;2.4 MB · Edited yesterday by Maya&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__action&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button button--ghost button--neutral button--sm button--icon-only&quot; aria-label=&quot;Download&quot;&gt;&lt;i data-lucide=&quot;download&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button button--ghost button--neutral button--sm button--icon-only&quot; aria-label=&quot;Delete&quot;&gt;&lt;i data-lucide=&quot;trash-2&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;hr class=&quot;separator&quot;&gt;
+  &lt;div class=&quot;media media--seamless&quot;&gt;
+    &lt;div class=&quot;media__figure&quot;&gt;
+      &lt;span class=&quot;icon-box icon-box--success&quot;&gt;&lt;i data-lucide=&quot;file-spreadsheet&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__content&quot;&gt;
+      &lt;div class=&quot;media__title&quot;&gt;q2-revenue.xlsx&lt;/div&gt;
+      &lt;div class=&quot;media__meta&quot;&gt;812 KB · Edited 3 days ago by Diego&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__action&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button button--ghost button--neutral button--sm button--icon-only&quot; aria-label=&quot;Download&quot;&gt;&lt;i data-lucide=&quot;download&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button button--ghost button--neutral button--sm button--icon-only&quot; aria-label=&quot;Delete&quot;&gt;&lt;i data-lucide=&quot;trash-2&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;hr class=&quot;separator&quot;&gt;
+  &lt;div class=&quot;media media--seamless&quot;&gt;
+    &lt;div class=&quot;media__figure&quot;&gt;
+      &lt;span class=&quot;icon-box icon-box--info&quot;&gt;&lt;i data-lucide=&quot;image&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__content&quot;&gt;
+      &lt;div class=&quot;media__title&quot;&gt;launch-hero.png&lt;/div&gt;
+      &lt;div class=&quot;media__meta&quot;&gt;5.1 MB · Edited last week by Priya&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__action&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button button--ghost button--neutral button--sm button--icon-only&quot; aria-label=&quot;Download&quot;&gt;&lt;i data-lucide=&quot;download&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button button--ghost button--neutral button--sm button--icon-only&quot; aria-label=&quot;Delete&quot;&gt;&lt;i data-lucide=&quot;trash-2&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Standalone rows</h2></header>
+  <p class="text-muted-foreground">Standalone items, with their own border and surface fill, sit well as a freestanding list outside a card. Image in the figure, price as the meta line, the action pinned to the inline end.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/media-7-0.html" title="Media — Standalone rows 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col gap-3 max-w-lg&quot;&gt;
+  &lt;div class=&quot;media&quot;&gt;
+    &lt;div class=&quot;media__figure&quot;&gt;
+      &lt;img src=&quot;https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&amp;fit=crop&amp;w=200&amp;h=200&quot; alt=&quot;&quot; width=&quot;56&quot; height=&quot;56&quot; class=&quot;rounded-md object-cover&quot; /&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__content&quot;&gt;
+      &lt;div class=&quot;media__title&quot;&gt;Keychron K2 Pro&lt;/div&gt;
+      &lt;div class=&quot;media__description&quot;&gt;75% wireless mechanical with brown switches.&lt;/div&gt;
+      &lt;div class=&quot;media__meta&quot;&gt;$179.00&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__action&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button button--primary button--icon-only&quot;&gt;&lt;i data-lucide=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;media&quot;&gt;
+    &lt;div class=&quot;media__figure&quot;&gt;
+      &lt;img src=&quot;https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&amp;fit=crop&amp;w=200&amp;h=200&quot; alt=&quot;&quot; width=&quot;56&quot; height=&quot;56&quot; class=&quot;rounded-md object-cover&quot; /&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__content&quot;&gt;
+      &lt;div class=&quot;media__title&quot;&gt;Sony WH-1000XM5&lt;/div&gt;
+      &lt;div class=&quot;media__description&quot;&gt;Wireless noise-cancelling over-ear headphones.&lt;/div&gt;
+      &lt;div class=&quot;media__meta&quot;&gt;$399.00&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__action&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button button--primary button--icon-only&quot;&gt;&lt;i data-lucide=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;media&quot;&gt;
+    &lt;div class=&quot;media__figure&quot;&gt;
+      &lt;img src=&quot;https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&amp;fit=crop&amp;w=200&amp;h=200&quot; alt=&quot;&quot; width=&quot;56&quot; height=&quot;56&quot; class=&quot;rounded-md object-cover&quot; /&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__content&quot;&gt;
+      &lt;div class=&quot;media__title&quot;&gt;Anglepoise 90 Mini Mini&lt;/div&gt;
+      &lt;div class=&quot;media__description&quot;&gt;Articulated desk lamp in warm olive.&lt;/div&gt;
+      &lt;div class=&quot;media__meta&quot;&gt;$245.00&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__action&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button button--primary button--icon-only&quot;&gt;&lt;i data-lucide=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Card-style radio</h2></header>
+  <p class="text-muted-foreground">Add <code>.media--selectable</code> and wrap the row in a <code>&lt;label&gt;</code> around a native <code>.radio</code> so the whole row becomes one option. The modifier turns on the hover, focus, and selected paint; the state itself rides the native <code>:checked</code>, so keyboard, grouping, and screen-reader semantics come for free. The border carries the selected signal and the fill washes to the highlight tint.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/media-8-0.html" title="Media — Card-style radio 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div role=&quot;radiogroup&quot; aria-label=&quot;Delivery speed&quot; class=&quot;flex flex-col gap-3 max-w-lg&quot;&gt;
+  &lt;label class=&quot;media media--selectable&quot;&gt;
+    &lt;span class=&quot;media__figure&quot;&gt;&lt;span class=&quot;icon-box icon-box--primary&quot;&gt;&lt;i data-lucide=&quot;zap&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;media__content&quot;&gt;
+      &lt;span class=&quot;media__title&quot;&gt;Express delivery&lt;/span&gt;
+      &lt;span class=&quot;media__description&quot;&gt;Arrives next business day. Order before 2 PM to ship today.&lt;/span&gt;
+      &lt;span class=&quot;media__meta&quot;&gt;$24.00&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class=&quot;media__action&quot;&gt;&lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;delivery&quot; checked&gt;&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;media media--selectable&quot;&gt;
+    &lt;span class=&quot;media__figure&quot;&gt;&lt;span class=&quot;icon-box&quot;&gt;&lt;i data-lucide=&quot;truck&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;media__content&quot;&gt;
+      &lt;span class=&quot;media__title&quot;&gt;Standard delivery&lt;/span&gt;
+      &lt;span class=&quot;media__description&quot;&gt;Three to five business days with tracking.&lt;/span&gt;
+      &lt;span class=&quot;media__meta&quot;&gt;$6.00&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class=&quot;media__action&quot;&gt;&lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;delivery&quot;&gt;&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;media media--selectable&quot;&gt;
+    &lt;span class=&quot;media__figure&quot;&gt;&lt;span class=&quot;icon-box&quot;&gt;&lt;i data-lucide=&quot;store&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;media__content&quot;&gt;
+      &lt;span class=&quot;media__title&quot;&gt;Pick up in store&lt;/span&gt;
+      &lt;span class=&quot;media__description&quot;&gt;Ready within two hours at the Kemang branch.&lt;/span&gt;
+      &lt;span class=&quot;media__meta&quot;&gt;Free&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class=&quot;media__action&quot;&gt;&lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;delivery&quot;&gt;&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Card-style checkbox</h2></header>
+  <p class="text-muted-foreground">Same shape with a <code>.checkbox</code> selects many. A row whose control is <code>disabled</code> dims and drops its hover wash while the rest of the group stays live.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/media-9-0.html" title="Media — Card-style checkbox 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;fieldset class=&quot;flex flex-col gap-3 max-w-lg border-0 p-0 m-0&quot;&gt;
+  &lt;label class=&quot;media media--selectable&quot;&gt;
+    &lt;span class=&quot;media__figure&quot;&gt;&lt;span class=&quot;icon-box icon-box--info&quot;&gt;&lt;i data-lucide=&quot;shield-check&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;media__content&quot;&gt;
+      &lt;span class=&quot;media__title&quot;&gt;Daily backups&lt;/span&gt;
+      &lt;span class=&quot;media__description&quot;&gt;Snapshot every database at 02:00 and keep 30 days.&lt;/span&gt;
+      &lt;span class=&quot;media__meta&quot;&gt;+$9 / month&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class=&quot;media__action&quot;&gt;&lt;input class=&quot;checkbox&quot; type=&quot;checkbox&quot; checked&gt;&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;media media--selectable&quot;&gt;
+    &lt;span class=&quot;media__figure&quot;&gt;&lt;span class=&quot;icon-box icon-box--success&quot;&gt;&lt;i data-lucide=&quot;gauge&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;media__content&quot;&gt;
+      &lt;span class=&quot;media__title&quot;&gt;Priority compute&lt;/span&gt;
+      &lt;span class=&quot;media__description&quot;&gt;Reserved CPU so deploys never wait in the shared queue.&lt;/span&gt;
+      &lt;span class=&quot;media__meta&quot;&gt;+$29 / month&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class=&quot;media__action&quot;&gt;&lt;input class=&quot;checkbox&quot; type=&quot;checkbox&quot;&gt;&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;media media--selectable&quot;&gt;
+    &lt;span class=&quot;media__figure&quot;&gt;&lt;span class=&quot;icon-box&quot;&gt;&lt;i data-lucide=&quot;globe&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;media__content&quot;&gt;
+      &lt;span class=&quot;media__title&quot;&gt;Edge CDN&lt;/span&gt;
+      &lt;span class=&quot;media__description&quot;&gt;Included on the Enterprise plan. Upgrade to enable.&lt;/span&gt;
+      &lt;span class=&quot;media__meta&quot;&gt;Enterprise only&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class=&quot;media__action&quot;&gt;&lt;input class=&quot;checkbox&quot; type=&quot;checkbox&quot; disabled&gt;&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/fieldset&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Listbox option</h2></header>
+  <p class="text-muted-foreground">When a framework owns the state, keep <code>.media--selectable</code> and drive selection from <code>aria-selected</code> (or <code>aria-checked</code> / <code>aria-pressed</code>) on the row instead of a native control. The same selected paint applies. Here a check glyph marks the chosen row in an assignee list.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/media-10-0.html" title="Media — Listbox option 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;ul role=&quot;listbox&quot; aria-label=&quot;Assignee&quot; class=&quot;flex flex-col gap-2 max-w-md list-none p-0 m-0&quot;&gt;
+  &lt;li role=&quot;option&quot; tabindex=&quot;0&quot; aria-selected=&quot;true&quot; class=&quot;media media--selectable&quot;&gt;
+    &lt;div class=&quot;media__figure&quot;&gt;
+      &lt;span class=&quot;avatar avatar--circle&quot; data-stisla-avatar&gt;&lt;img class=&quot;avatar__image&quot; src=&quot;https://i.pravatar.cc/96?img=32&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;avatar__fallback&quot;&gt;PR&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__content&quot;&gt;
+      &lt;div class=&quot;media__title&quot;&gt;Priya Reddy&lt;/div&gt;
+      &lt;div class=&quot;media__meta&quot;&gt;Reviewer · 4 open&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__action&quot;&gt;&lt;i data-lucide=&quot;check&quot; class=&quot;text-primary&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li role=&quot;option&quot; tabindex=&quot;-1&quot; aria-selected=&quot;false&quot; class=&quot;media media--selectable&quot;&gt;
+    &lt;div class=&quot;media__figure&quot;&gt;
+      &lt;span class=&quot;avatar avatar--circle&quot; data-stisla-avatar&gt;&lt;img class=&quot;avatar__image&quot; src=&quot;https://i.pravatar.cc/96?img=47&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;avatar__fallback&quot;&gt;MT&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__content&quot;&gt;
+      &lt;div class=&quot;media__title&quot;&gt;Maya Tanaka&lt;/div&gt;
+      &lt;div class=&quot;media__meta&quot;&gt;Reviewer · 1 open&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li role=&quot;option&quot; tabindex=&quot;-1&quot; aria-selected=&quot;false&quot; class=&quot;media media--selectable&quot;&gt;
+    &lt;div class=&quot;media__figure&quot;&gt;
+      &lt;span class=&quot;avatar avatar--circle&quot; data-stisla-avatar&gt;&lt;img class=&quot;avatar__image&quot; src=&quot;https://i.pravatar.cc/96?img=15&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;avatar__fallback&quot;&gt;DR&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;media__content&quot;&gt;
+      &lt;div class=&quot;media__title&quot;&gt;Diego Romero&lt;/div&gt;
+      &lt;div class=&quot;media__meta&quot;&gt;Reviewer · 7 open&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Customization</h2></header>
+  <p class="text-muted-foreground">These variables retune <code>.media</code> without touching component CSS. Override on the row, a parent scope, or <code>:root</code>. Inside a <code>.card</code>, the flush variant additionally reads the card&#39;s <code>--card-padding-inline</code> so the row&#39;s inline edges align with the card header and footer. Variable Use <code>--media-radius</code> Corner radius; cleared to <code>0</code> by <code>--seamless</code> <code>--media-padding-block</code> Top and bottom padding <code>--media-padding-inline</code> Left and right padding; a flush row inside a card aligns to the card&#39;s inline padding <code>--media-gap</code> Spacing between figure, content, and action <code>--media-bg</code> Background; cleared to <code>transparent</code> by <code>--seamless</code> <code>--media-color</code> Text color <code>--media-border-width</code> Border thickness; cleared to <code>0</code> by <code>--seamless</code> <code>--media-border-color</code> Border color <code>--media-bg-hover</code> Background on hover or keyboard highlight of an interactive or selectable row <code>--media-bg-selected</code> Fill of a selected row (checked, pressed, or aria-selected) <code>--media-border-color-selected</code> Outline color of a selected row; drawn as an inset ring so it shows even where a container has flattened the border <code>--media-disabled-opacity</code> Dimming applied to a disabled selectable row</p>
+  
+  
+</section>
+</main>
+<footer class="site-footer">Stisla MCP · <a class="link" href="https://github.com/arifjsn/stisla-mcp">GitHub</a> · MIT</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

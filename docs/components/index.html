@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Components — Stisla MCP</title>
+<meta name="description" content="Live preview of every Stisla v3 component and form.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("stisla-mcp-theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stisla/css@3/dist/stisla.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+@theme {
+  
+  --color-*: initial;
+
+  
+  --color-primary: oklch(0.573 0.1844 257.69);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-primary-emphasis: oklch(0.521 0.1844 257.69);
+  --color-success: oklch(0.536 0.1853 149.54);
+  --color-success-foreground: oklch(1 0 0);
+  --color-success-emphasis: oklch(0.484 0.1853 149.54);
+  --color-warning: oklch(0.7697 0.1645 70.61);
+  --color-warning-foreground: oklch(0.27 0 0);
+  --color-warning-emphasis: oklch(0.543 0.1645 70.61);
+  --color-danger: oklch(0.594 0.2229 26.82);
+  --color-danger-foreground: oklch(1 0 0);
+  --color-danger-emphasis: oklch(0.529 0.2229 26.82);
+  --color-info: oklch(0.55 0.148143 238.1044);
+  --color-info-foreground: oklch(1 0 0);
+  --color-info-emphasis: oklch(0.501 0.148143 238.1044);
+
+  
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.27 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-surface-2: oklch(0.98 0 0);
+  --color-surface-3: oklch(0.97 0 0);
+  --color-border: oklch(0.95 0 0);
+  --color-border-strong: oklch(0.93 0 0);
+  --color-muted-foreground: oklch(0.52 0 0);
+
+  
+  --color-overlay: oklch(0.155 0 0);
+  --color-overlay-foreground: oklch(0.98 0 0);
+
+  
+  --color-neutral: oklch(0.91 0 0);
+  --color-neutral-foreground: oklch(0.27 0 0); 
+
+  
+  --color-accent: oklch(0.96 0 0);
+  --color-accent-foreground: oklch(0.27 0 0);
+  --color-highlight: color-mix(in oklch, var(--color-primary) 12%, transparent);
+  --color-highlight-foreground: var(--color-primary-emphasis);
+
+  
+  --color-ring: var(--color-primary);
+
+  
+  
+  --radius: 1rem;
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+  --shadow-sm:
+    0 1px 2px 0 color-mix(in oklch, black 5%, transparent),
+    0 1px 3px 0 color-mix(in oklch, black 4%, transparent);
+  --shadow-md:
+    0 2px 6px -1px color-mix(in oklch, black 5%, transparent),
+    0 8px 16px -4px color-mix(in oklch, black 6%, transparent);
+  --shadow-lg:
+    0 4px 12px -2px color-mix(in oklch, black 6%, transparent),
+    0 16px 36px -8px color-mix(in oklch, black 9%, transparent);
+  --shadow-xl:
+    0 8px 24px -4px color-mix(in oklch, black 7%, transparent),
+    0 24px 56px -12px color-mix(in oklch, black 12%, transparent);
+
+  
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+
+  
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-overlay: 1030;
+  --z-index-modal: 1040;
+  --z-index-popover: 1050;
+  --z-index-toast: 1060;
+  --z-index-tooltip: 1070;
+
+  --transition-duration-fast: 120ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 320ms;
+}
+
+:root {
+  @variant dark {
+    --color-background: oklch(0.155 0 0);
+    --color-foreground: oklch(0.97 0 0);
+    --color-surface: oklch(0.18 0 0);
+    --color-surface-2: oklch(0.21 0 0);
+    --color-surface-3: oklch(0.23 0 0);
+    --color-border: oklch(0.25 0 0);
+    --color-border-strong: oklch(0.32 0 0);
+    --color-muted-foreground: oklch(0.72 0 0);
+    --color-neutral: oklch(0.27 0 0);
+    --color-neutral-foreground: oklch(0.97 0 0);
+    --color-accent: oklch(0.26 0 0);
+    --color-accent-foreground: oklch(0.97 0 0);
+    
+    --color-primary-emphasis: oklch(0.625 0.1844 257.69);
+    --color-success-emphasis: oklch(0.594 0.1853 149.54);
+    --color-warning-emphasis: oklch(0.663 0.1645 70.61);
+    --color-danger-emphasis: oklch(0.641 0.2229 26.82);
+    --color-info-emphasis: oklch(0.609 0.148143 238.1044);
+  }
+}
+
+
+:root {
+  --st-border-width: 1px;
+}
+
+
+@layer base {
+  body {
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+</style>
+<script src="https://unpkg.com/lucide@1.21.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stisla/vanilla@3/dist/stisla.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="min-h-screen">
+<header class="site-header">
+  <nav class="navbar navbar--block navbar--expand max-w-6xl mx-auto px-4 sm:px-6" aria-label="Main">
+    <a class="navbar__brand" href="../index.html"><i data-lucide="hexagon"></i><span>Stisla MCP</span></a>
+    <div class="navbar__menu flex items-center gap-1">
+      <ul class="navbar__nav">
+        <li><a class="navbar__button" href="../index.html#install">Install</a></li>
+        <li><a class="navbar__button" href="../index.html#tools">Tools</a></li>
+        <li><a class="navbar__button" href="../index.html#recipes">Recipes</a></li>
+        <li><a class="navbar__button" href="../components/index.html" data-state="active">Components</a></li>
+      </ul>
+      <button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-theme-toggle aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="button button--sm button--outline button--neutral" href="https://github.com/arifjsn/stisla-mcp" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+    </div>
+  </nav>
+</header>
+<main class="page max-w-6xl mx-auto p-4 sm:p-6">
+  <header class="page__header">
+    <div class="page__headline">
+      <h1 class="page__title">Stisla components — live preview</h1>
+      <p class="page__description">51 components · 373 demos rendered live with the Stisla CSS + vanilla runtime.</p>
+    </div>
+    <div class="page__action">
+      <div class="input-group max-w-xs"><span class="input-group__text"><i data-lucide="search"></i></span><input class="input" id="component-filter" placeholder="Filter components…” aria-label="Filter components"></div>
+    </div>
+  </header>
+  <section class="page__section mt-8" data-group>
+  <header class="page__section-header"><h2 class="page__section-title">Forms <span class="badge badge--soft">11</span></h2></header>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-3">
+    <a class="card card--link component-card" href="autocomplete.html" data-name="autocomplete autocomplete">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Autocomplete</span><span class="badge badge--soft">7 demo</span></div>
+        <p class="card__text">An input that suggests options as the user types.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="checkbox.html" data-name="checkbox checkbox">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Checkbox</span><span class="badge badge--soft">8 demo</span></div>
+        <p class="card__text">A native checkbox input styled as a small square box.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="combobox.html" data-name="combobox combobox">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Combobox</span><span class="badge badge--soft">9 demo</span></div>
+        <p class="card__text">A searchable select that filters its options as you type.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="field.html" data-name="field field">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Field</span><span class="badge badge--soft">9 demo</span></div>
+        <p class="card__text">A wrapper that groups a label, control, and helper text under one root.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="input.html" data-name="input input">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Input</span><span class="badge badge--soft">10 demo</span></div>
+        <p class="card__text">A text-like form field for any input.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="input-group.html" data-name="input group input-group">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Input group</span><span class="badge badge--soft">12 demo</span></div>
+        <p class="card__text">An input paired with leading or trailing addons on one continuous surface.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="radio.html" data-name="radio radio">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Radio</span><span class="badge badge--soft">7 demo</span></div>
+        <p class="card__text">A native radio input styled as a small round dot.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="select.html" data-name="select select">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Select</span><span class="badge badge--soft">14 demo</span></div>
+        <p class="card__text">A select styled to match the input — native by default, or a styled popup on demand.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="slider.html" data-name="slider slider">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Slider</span><span class="badge badge--soft">7 demo</span></div>
+        <p class="card__text">A filled-track input for picking a value from a continuous span.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="switch.html" data-name="switch switch">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Switch</span><span class="badge badge--soft">7 demo</span></div>
+        <p class="card__text">A track-and-thumb toggle for on / off settings.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="textarea.html" data-name="textarea textarea">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Textarea</span><span class="badge badge--soft">6 demo</span></div>
+        <p class="card__text">A multi-line text field that grows with its content.</p>
+      </div>
+    </a>
+  </div>
+</section>
+<section class="page__section mt-8" data-group>
+  <header class="page__section-header"><h2 class="page__section-title">Components <span class="badge badge--soft">34</span></h2></header>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-3">
+    <a class="card card--link component-card" href="accordion.html" data-name="accordion accordion">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Accordion</span><span class="badge badge--soft">5 demo</span></div>
+        <p class="card__text">A stack of collapsible panels where the open item rises as a soft chip.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="alert.html" data-name="alert alert">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Alert</span><span class="badge badge--soft">8 demo</span></div>
+        <p class="card__text">A contextual feedback strip.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="avatar.html" data-name="avatar avatar">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Avatar</span><span class="badge badge--soft">7 demo</span></div>
+        <p class="card__text">A portrait slot with a graceful fallback for missing or broken images.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="avatar-group.html" data-name="avatar group avatar-group">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Avatar group</span><span class="badge badge--soft">6 demo</span></div>
+        <p class="card__text">A row of overlapping avatars that reads as a single cluster.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="badge.html" data-name="badge badge">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Badge</span><span class="badge badge--soft">6 demo</span></div>
+        <p class="card__text">A compact label for status, counts, and categories.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="breadcrumb.html" data-name="breadcrumb breadcrumb">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Breadcrumb</span><span class="badge badge--soft">5 demo</span></div>
+        <p class="card__text">A trail of links showing where the user is inside the page hierarchy.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="button.html" data-name="button button">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Button</span><span class="badge badge--soft">14 demo</span></div>
+        <p class="card__text">A clickable control that triggers an action.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="button-group.html" data-name="button group button-group">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Button group</span><span class="badge badge--soft">8 demo</span></div>
+        <p class="card__text">A row of action buttons that share chrome so they read as a single control.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="card.html" data-name="card card">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Card</span><span class="badge badge--soft">7 demo</span></div>
+        <p class="card__text">A content container with body, optional header and footer, and image regions.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="carousel.html" data-name="carousel carousel">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Carousel</span><span class="badge badge--soft">8 demo</span></div>
+        <p class="card__text">A swipeable slideshow with edge controls and indicator dots.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="collapsible.html" data-name="collapsible collapsible">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Collapsible</span><span class="badge badge--soft">4 demo</span></div>
+        <p class="card__text">A region that opens and closes from a trigger.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="empty-state.html" data-name="empty state empty-state">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Empty state</span><span class="badge badge--soft">5 demo</span></div>
+        <p class="card__text">A centred block shown in place of content that is absent.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="icon-box.html" data-name="icon box icon-box">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Icon box</span><span class="badge badge--soft">5 demo</span></div>
+        <p class="card__text">A square, tinted container for a single icon.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="illustration.html" data-name="illustration illustration">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Illustration</span><span class="badge badge--soft">4 demo</span></div>
+        <p class="card__text">Soft volumetric spot art shaded from a single accent hue.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="indicator.html" data-name="indicator indicator">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Indicator</span><span class="badge badge--soft">6 demo</span></div>
+        <p class="card__text">A small status dot for presence, liveness, and unread signals.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="media.html" data-name="media media">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Media</span><span class="badge badge--soft">11 demo</span></div>
+        <p class="card__text">A row that pairs media with text and an action.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="kbd.html" data-name="kbd kbd">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Kbd</span><span class="badge badge--soft">5 demo</span></div>
+        <p class="card__text">A chip that labels a keyboard key or shortcut.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="link.html" data-name="link link">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Link</span><span class="badge badge--soft">3 demo</span></div>
+        <p class="card__text">An inline anchor with the primary color, underline, and hover tint.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="list-group.html" data-name="list group list-group">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">List group</span><span class="badge badge--soft">6 demo</span></div>
+        <p class="card__text">A container that stacks rows on one shared rounded surface.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="meter.html" data-name="meter meter">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Meter</span><span class="badge badge--soft">5 demo</span></div>
+        <p class="card__text">A bar that visualizes a value within a known range.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="navbar.html" data-name="navbar navbar">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Navbar</span><span class="badge badge--soft">2 demo</span></div>
+        <p class="card__text">A top bar of brand, navigation, and trailing actions that folds on small screens.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="page.html" data-name="page page">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Page</span><span class="badge badge--soft">6 demo</span></div>
+        <p class="card__text">A layout primitive that owns the vertical rhythm inside the main column.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="pagination.html" data-name="pagination pagination">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Pagination</span><span class="badge badge--soft">5 demo</span></div>
+        <p class="card__text">A row of page chips for moving through a long list or paginated view.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="placeholders.html" data-name="placeholders placeholders">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Placeholders</span><span class="badge badge--soft">6 demo</span></div>
+        <p class="card__text">Skeleton stand-ins for content that hasn&#39;t loaded yet.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="progress.html" data-name="progress progress">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Progress</span><span class="badge badge--soft">5 demo</span></div>
+        <p class="card__text">A horizontal bar that fills as work completes.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="scroll-area.html" data-name="scroll area scroll-area">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Scroll area</span><span class="badge badge--soft">5 demo</span></div>
+        <p class="card__text">A clipped, rounded scroll container with themed overlay scrollbars.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="separator.html" data-name="separator separator">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Separator</span><span class="badge badge--soft">3 demo</span></div>
+        <p class="card__text">A hairline that splits content into groups, horizontally or vertically.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="sidebar.html" data-name="sidebar sidebar">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Sidebar</span><span class="badge badge--soft">13 demo</span></div>
+        <p class="card__text">Vertical navigation panel for app layouts. No fixed positioning, width, or background by default; the layout decides where it sits.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="spinner.html" data-name="spinner spinner">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Spinner</span><span class="badge badge--soft">9 demo</span></div>
+        <p class="card__text">A lightweight indicator for in-flight work.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="table.html" data-name="table table">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Table</span><span class="badge badge--soft">20 demo</span></div>
+        <p class="card__text">A flat data grid for rows of structured records.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="tabs.html" data-name="tabs tabs">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Tabs</span><span class="badge badge--soft">8 demo</span></div>
+        <p class="card__text">A content-panel switcher: the active trigger paints with the highlight over a muted rail.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="timeline.html" data-name="timeline timeline">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Timeline</span><span class="badge badge--soft">6 demo</span></div>
+        <p class="card__text">A sequence of events laid along a rail.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="toggle.html" data-name="toggle toggle">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Toggle</span><span class="badge badge--soft">6 demo</span></div>
+        <p class="card__text">A two-state press button: outline-neutral at rest, highlight-filled when active.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="toggle-group.html" data-name="toggle group toggle-group">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Toggle group</span><span class="badge badge--soft">7 demo</span></div>
+        <p class="card__text">A pill container hosting a row of toggles pressed inside its padded interior.</p>
+      </div>
+    </a>
+  </div>
+</section>
+<section class="page__section mt-8" data-group>
+  <header class="page__section-header"><h2 class="page__section-title">Overlays <span class="badge badge--soft">6</span></h2></header>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-3">
+    <a class="card card--link component-card" href="dialog.html" data-name="dialog dialog">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Dialog</span><span class="badge badge--soft">10 demo</span></div>
+        <p class="card__text">A centered modal over a frosted backdrop that dims the page.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="drawer.html" data-name="drawer drawer">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Drawer</span><span class="badge badge--soft">7 demo</span></div>
+        <p class="card__text">An edge-anchored panel for side drawers, filters, and quick captures.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="menu.html" data-name="menu menu">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Menu</span><span class="badge badge--soft">10 demo</span></div>
+        <p class="card__text">A floating list of actions anchored to a trigger.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="popover.html" data-name="popover popover">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Popover</span><span class="badge badge--soft">7 demo</span></div>
+        <p class="card__text">A surface-tier panel anchored to a trigger, holding rich content.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="toast.html" data-name="toast toast">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Toast</span><span class="badge badge--soft">5 demo</span></div>
+        <p class="card__text">A status message that surfaces briefly at a corner of the screen.</p>
+      </div>
+    </a>
+    <a class="card card--link component-card" href="tooltip.html" data-name="tooltip tooltip">
+      <div class="card__body">
+        <div class="card__heading"><span class="card__title">Tooltip</span><span class="badge badge--soft">9 demo</span></div>
+        <p class="card__text">A small inverse-surface chip that labels the control it points at.</p>
+      </div>
+    </a>
+  </div>
+</section>
+  <p class="text-muted-foreground mt-8 text-sm">Prefer the docs-style pages? See <a class="link" href="https://stisla.dev/docs/vanilla/installation" target="_blank" rel="noopener">stisla.dev</a>.</p>
+</main>
+<footer class="site-footer">Stisla MCP · <a class="link" href="https://github.com/arifjsn/stisla-mcp">GitHub</a> · MIT</footer>
+<script>
+  var f = document.getElementById("component-filter");
+  f && f.addEventListener("input", function () {
+    var q = f.value.trim().toLowerCase();
+    document.querySelectorAll("[data-group]").forEach(function (g) {
+      var shown = 0;
+      g.querySelectorAll(".component-card").forEach(function (c) { var ok = !q || c.dataset.name.includes(q); c.style.display = ok ? "" : "none"; if (ok) shown++; });
+      g.style.display = shown ? "" : "none";
+    });
+  });
+</script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

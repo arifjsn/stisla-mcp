@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel — Stisla MCP</title>
+<meta name="description" content="A swipeable slideshow with edge controls and indicator dots.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("stisla-mcp-theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stisla/css@3/dist/stisla.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+@theme {
+  
+  --color-*: initial;
+
+  
+  --color-primary: oklch(0.573 0.1844 257.69);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-primary-emphasis: oklch(0.521 0.1844 257.69);
+  --color-success: oklch(0.536 0.1853 149.54);
+  --color-success-foreground: oklch(1 0 0);
+  --color-success-emphasis: oklch(0.484 0.1853 149.54);
+  --color-warning: oklch(0.7697 0.1645 70.61);
+  --color-warning-foreground: oklch(0.27 0 0);
+  --color-warning-emphasis: oklch(0.543 0.1645 70.61);
+  --color-danger: oklch(0.594 0.2229 26.82);
+  --color-danger-foreground: oklch(1 0 0);
+  --color-danger-emphasis: oklch(0.529 0.2229 26.82);
+  --color-info: oklch(0.55 0.148143 238.1044);
+  --color-info-foreground: oklch(1 0 0);
+  --color-info-emphasis: oklch(0.501 0.148143 238.1044);
+
+  
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.27 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-surface-2: oklch(0.98 0 0);
+  --color-surface-3: oklch(0.97 0 0);
+  --color-border: oklch(0.95 0 0);
+  --color-border-strong: oklch(0.93 0 0);
+  --color-muted-foreground: oklch(0.52 0 0);
+
+  
+  --color-overlay: oklch(0.155 0 0);
+  --color-overlay-foreground: oklch(0.98 0 0);
+
+  
+  --color-neutral: oklch(0.91 0 0);
+  --color-neutral-foreground: oklch(0.27 0 0); 
+
+  
+  --color-accent: oklch(0.96 0 0);
+  --color-accent-foreground: oklch(0.27 0 0);
+  --color-highlight: color-mix(in oklch, var(--color-primary) 12%, transparent);
+  --color-highlight-foreground: var(--color-primary-emphasis);
+
+  
+  --color-ring: var(--color-primary);
+
+  
+  
+  --radius: 1rem;
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+  --shadow-sm:
+    0 1px 2px 0 color-mix(in oklch, black 5%, transparent),
+    0 1px 3px 0 color-mix(in oklch, black 4%, transparent);
+  --shadow-md:
+    0 2px 6px -1px color-mix(in oklch, black 5%, transparent),
+    0 8px 16px -4px color-mix(in oklch, black 6%, transparent);
+  --shadow-lg:
+    0 4px 12px -2px color-mix(in oklch, black 6%, transparent),
+    0 16px 36px -8px color-mix(in oklch, black 9%, transparent);
+  --shadow-xl:
+    0 8px 24px -4px color-mix(in oklch, black 7%, transparent),
+    0 24px 56px -12px color-mix(in oklch, black 12%, transparent);
+
+  
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+
+  
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-overlay: 1030;
+  --z-index-modal: 1040;
+  --z-index-popover: 1050;
+  --z-index-toast: 1060;
+  --z-index-tooltip: 1070;
+
+  --transition-duration-fast: 120ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 320ms;
+}
+
+:root {
+  @variant dark {
+    --color-background: oklch(0.155 0 0);
+    --color-foreground: oklch(0.97 0 0);
+    --color-surface: oklch(0.18 0 0);
+    --color-surface-2: oklch(0.21 0 0);
+    --color-surface-3: oklch(0.23 0 0);
+    --color-border: oklch(0.25 0 0);
+    --color-border-strong: oklch(0.32 0 0);
+    --color-muted-foreground: oklch(0.72 0 0);
+    --color-neutral: oklch(0.27 0 0);
+    --color-neutral-foreground: oklch(0.97 0 0);
+    --color-accent: oklch(0.26 0 0);
+    --color-accent-foreground: oklch(0.97 0 0);
+    
+    --color-primary-emphasis: oklch(0.625 0.1844 257.69);
+    --color-success-emphasis: oklch(0.594 0.1853 149.54);
+    --color-warning-emphasis: oklch(0.663 0.1645 70.61);
+    --color-danger-emphasis: oklch(0.641 0.2229 26.82);
+    --color-info-emphasis: oklch(0.609 0.148143 238.1044);
+  }
+}
+
+
+:root {
+  --st-border-width: 1px;
+}
+
+
+@layer base {
+  body {
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+</style>
+<script src="https://unpkg.com/lucide@1.21.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stisla/vanilla@3/dist/stisla.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="min-h-screen">
+<header class="site-header">
+  <nav class="navbar navbar--block navbar--expand max-w-6xl mx-auto px-4 sm:px-6" aria-label="Main">
+    <a class="navbar__brand" href="../index.html"><i data-lucide="hexagon"></i><span>Stisla MCP</span></a>
+    <div class="navbar__menu flex items-center gap-1">
+      <ul class="navbar__nav">
+        <li><a class="navbar__button" href="../index.html#install">Install</a></li>
+        <li><a class="navbar__button" href="../index.html#tools">Tools</a></li>
+        <li><a class="navbar__button" href="../index.html#recipes">Recipes</a></li>
+        <li><a class="navbar__button" href="../components/index.html" data-state="active">Components</a></li>
+      </ul>
+      <button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-theme-toggle aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="button button--sm button--outline button--neutral" href="https://github.com/arifjsn/stisla-mcp" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+    </div>
+  </nav>
+</header>
+<main class="page max-w-4xl mx-auto p-4 sm:p-6">
+  <nav class="text-sm text-muted-foreground mb-4"><a class="link" href="index.html">← All components</a></nav>
+  <header class="page__header">
+    <div class="page__headline">
+      <h1 class="page__title">Carousel</h1>
+      <p class="page__description">A swipeable slideshow with edge controls and indicator dots.</p>
+    </div>
+    <div class="page__action"><a class="button button--outline button--neutral button--sm" href="https://stisla.dev/docs/vanilla/carousel" target="_blank" rel="noopener">Official docs <i data-lucide="external-link"></i></a></div>
+  </header>
+  <section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Basic</h2></header>
+  <p class="text-muted-foreground">The <code>.carousel</code> region wraps a <code>.carousel__viewport</code> that clips a <code>.carousel__track</code> of <code>.carousel__slide</code> children, with optional prev/next <code>.carousel__control</code> chips, a <code>.carousel__indicators</code> row, and per-slide <code>.carousel__caption</code> overlays. The slide motion (Embla, which writes a transform on the track) ships with the JS layer. The overlay chrome reads the theme-independent overlay tokens so it stays legible over any imagery in light or dark. This basic example is a 16:9 viewport with controls on the slide edges, a dot row at the bottom (the active dot stretches to a pill), and a caption gradient on the first slide.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/carousel-0-0.html" title="Carousel — Basic 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;carousel&quot; data-stisla-carousel tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Gallery&quot;&gt;
+  &lt;div class=&quot;carousel__viewport&quot;&gt;
+    &lt;div class=&quot;carousel__track&quot;&gt;
+      &lt;div class=&quot;carousel__slide&quot; role=&quot;group&quot; aria-label=&quot;1 of 3&quot;&gt;
+        &lt;div class=&quot;h-full w-full bg-[#0ea5e9] flex items-center justify-center text-[#fff] text-2xl font-semibold&quot;&gt;Slide 1&lt;/div&gt;
+        &lt;div class=&quot;carousel__caption&quot;&gt;
+          &lt;strong&gt;Mountain vista&lt;/strong&gt;
+          &lt;p class=&quot;m-0&quot;&gt;A wide alpine panorama at first light.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;carousel__slide&quot; role=&quot;group&quot; aria-label=&quot;2 of 3&quot;&gt;
+        &lt;div class=&quot;h-full w-full bg-[#8b5cf6] flex items-center justify-center text-[#fff] text-2xl font-semibold&quot;&gt;Slide 2&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;carousel__slide&quot; role=&quot;group&quot; aria-label=&quot;3 of 3&quot;&gt;
+        &lt;div class=&quot;h-full w-full bg-[#10b981] flex items-center justify-center text-[#fff] text-2xl font-semibold&quot;&gt;Slide 3&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;button class=&quot;carousel__control carousel__control--prev&quot; aria-label=&quot;Previous slide&quot;&gt;&lt;i data-lucide=&quot;chevron-left&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;button class=&quot;carousel__control carousel__control--next&quot; aria-label=&quot;Next slide&quot;&gt;&lt;i data-lucide=&quot;chevron-right&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;ul class=&quot;carousel__indicators&quot;&gt;
+    &lt;li&gt;&lt;button class=&quot;carousel__indicator&quot; aria-label=&quot;Slide 1&quot;&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button class=&quot;carousel__indicator&quot; aria-label=&quot;Slide 2&quot;&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button class=&quot;carousel__indicator&quot; aria-label=&quot;Slide 3&quot;&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Without a fixed ratio</h2></header>
+  <p class="text-muted-foreground">Add <code>.carousel--no-aspect</code> so the viewport sizes to the slide content instead of locking to 16:9 — useful for text cards of varying height.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/carousel-1-0.html" title="Carousel — Without a fixed ratio 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;carousel carousel--no-aspect&quot; data-stisla-carousel tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Quotes&quot;&gt;
+  &lt;div class=&quot;carousel__viewport&quot;&gt;
+    &lt;div class=&quot;carousel__track&quot;&gt;
+      &lt;div class=&quot;carousel__slide&quot; role=&quot;group&quot; aria-label=&quot;1 of 2&quot;&gt;
+        &lt;div class=&quot;p-8 bg-(--color-surface)&quot;&gt;
+          &lt;p class=&quot;mt-0 text-lg&quot;&gt;&quot;It is the framework I reach for first.&quot;&lt;/p&gt;
+          &lt;p class=&quot;mb-0 text-muted-foreground&quot;&gt;— A happy developer&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;carousel__slide&quot; role=&quot;group&quot; aria-label=&quot;2 of 2&quot;&gt;
+        &lt;div class=&quot;p-8 bg-(--color-surface)&quot;&gt;
+          &lt;p class=&quot;mt-0 text-lg&quot;&gt;&quot;Tokens all the way down.&quot;&lt;/p&gt;
+          &lt;p class=&quot;mb-0 text-muted-foreground&quot;&gt;— Another one&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;button class=&quot;carousel__control carousel__control--prev&quot; aria-label=&quot;Previous&quot;&gt;&lt;i data-lucide=&quot;chevron-left&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;button class=&quot;carousel__control carousel__control--next&quot; aria-label=&quot;Next&quot;&gt;&lt;i data-lucide=&quot;chevron-right&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Keyboard</h2></header>
+  <p class="text-muted-foreground">The root is focusable. Once focus lands on the carousel itself (not on a slide child), these keys move the track. ArrowLeft : previous slide ArrowRight : next slide Home : first slide End : last slide</p>
+  
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">With controls</h2></header>
+  <p class="text-muted-foreground">Add <code>.carousel__control--prev</code> and <code>.carousel__control--next</code> as direct children of the root. The wrapper auto-disables the chip at the end of the track unless <code>loop</code> is on.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/carousel-3-0.html" title="Carousel — With controls 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;carousel&quot; data-stisla-carousel tabindex=&quot;0&quot; role=&quot;region&quot; aria-roledescription=&quot;carousel&quot; aria-label=&quot;Travel destinations&quot;&gt;
+  &lt;div class=&quot;carousel__viewport&quot;&gt;
+    &lt;div class=&quot;carousel__track&quot;&gt;
+      &lt;div class=&quot;carousel__slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;1 of 3&quot;&gt;
+        &lt;div class=&quot;h-full w-full bg-[#0ea5e9] flex items-center justify-center text-[#fff] text-2xl font-semibold&quot;&gt;Slide 1&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;carousel__slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;2 of 3&quot;&gt;
+        &lt;div class=&quot;h-full w-full bg-[#8b5cf6] flex items-center justify-center text-[#fff] text-2xl font-semibold&quot;&gt;Slide 2&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;carousel__slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;3 of 3&quot;&gt;
+        &lt;div class=&quot;h-full w-full bg-[#10b981] flex items-center justify-center text-[#fff] text-2xl font-semibold&quot;&gt;Slide 3&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;carousel__control carousel__control--prev&quot; aria-label=&quot;Previous slide&quot;&gt;&lt;i data-lucide=&quot;chevron-left&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;carousel__control carousel__control--next&quot; aria-label=&quot;Next slide&quot;&gt;&lt;i data-lucide=&quot;chevron-right&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">With indicators</h2></header>
+  <p class="text-muted-foreground">One <code>.carousel__indicator</code> button per slide inside <code>.carousel__indicators</code>. The wrapper paints the active chip via <code>[data-state=&quot;active&quot;]</code> and <code>aria-current=&quot;true&quot;</code>.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/carousel-4-0.html" title="Carousel — With indicators 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;carousel&quot; data-stisla-carousel tabindex=&quot;0&quot; role=&quot;region&quot; aria-roledescription=&quot;carousel&quot; aria-label=&quot;Travel destinations&quot;&gt;
+  &lt;div class=&quot;carousel__viewport&quot;&gt;
+    &lt;div class=&quot;carousel__track&quot;&gt;
+      &lt;div class=&quot;carousel__slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;1 of 3&quot;&gt;
+        &lt;div class=&quot;h-full w-full bg-[#0ea5e9] flex items-center justify-center text-[#fff] text-2xl font-semibold&quot;&gt;Slide 1&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;carousel__slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;2 of 3&quot;&gt;
+        &lt;div class=&quot;h-full w-full bg-[#8b5cf6] flex items-center justify-center text-[#fff] text-2xl font-semibold&quot;&gt;Slide 2&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;carousel__slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;3 of 3&quot;&gt;
+        &lt;div class=&quot;h-full w-full bg-[#10b981] flex items-center justify-center text-[#fff] text-2xl font-semibold&quot;&gt;Slide 3&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;carousel__control carousel__control--prev&quot; aria-label=&quot;Previous slide&quot;&gt;&lt;i data-lucide=&quot;chevron-left&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;carousel__control carousel__control--next&quot; aria-label=&quot;Next slide&quot;&gt;&lt;i data-lucide=&quot;chevron-right&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;div class=&quot;carousel__indicators&quot; role=&quot;group&quot; aria-label=&quot;Slides&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;carousel__indicator&quot; data-state=&quot;active&quot; aria-current=&quot;true&quot; aria-label=&quot;Go to slide 1&quot;&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;carousel__indicator&quot; aria-label=&quot;Go to slide 2&quot;&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;carousel__indicator&quot; aria-label=&quot;Go to slide 3&quot;&gt;&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">With captions</h2></header>
+  <p class="text-muted-foreground">Drop a <code>.carousel__caption</code> inside any <code>.carousel__slide</code>. It pins to the bottom edge with a gradient overlay.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/carousel-5-0.html" title="Carousel — With captions 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;carousel&quot; data-stisla-carousel tabindex=&quot;0&quot; role=&quot;region&quot; aria-roledescription=&quot;carousel&quot; aria-label=&quot;Travel destinations&quot;&gt;
+  &lt;div class=&quot;carousel__viewport&quot;&gt;
+    &lt;div class=&quot;carousel__track&quot;&gt;
+      &lt;div class=&quot;carousel__slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;1 of 3&quot;&gt;
+        &lt;div class=&quot;h-full w-full bg-[#0ea5e9]&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;carousel__caption&quot;&gt;
+          &lt;h3 class=&quot;m-0 mb-1 text-lg font-semibold&quot;&gt;Above the clouds&lt;/h3&gt;
+          &lt;p class=&quot;m-0 text-sm&quot;&gt;A break in the weather over the eastern alps.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;carousel__slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;2 of 3&quot;&gt;
+        &lt;div class=&quot;h-full w-full bg-[#8b5cf6]&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;carousel__caption&quot;&gt;
+          &lt;h3 class=&quot;m-0 mb-1 text-lg font-semibold&quot;&gt;City after dark&lt;/h3&gt;
+          &lt;p class=&quot;m-0 text-sm&quot;&gt;Lights up just as the last of the day fades out.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;carousel__slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;3 of 3&quot;&gt;
+        &lt;div class=&quot;h-full w-full bg-[#10b981]&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;carousel__caption&quot;&gt;
+          &lt;h3 class=&quot;m-0 mb-1 text-lg font-semibold&quot;&gt;Iron lattice&lt;/h3&gt;
+          &lt;p class=&quot;m-0 text-sm&quot;&gt;Paris in the gold hour from the Trocadero.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;carousel__control carousel__control--prev&quot; aria-label=&quot;Previous slide&quot;&gt;&lt;i data-lucide=&quot;chevron-left&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;carousel__control carousel__control--next&quot; aria-label=&quot;Next slide&quot;&gt;&lt;i data-lucide=&quot;chevron-right&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;div class=&quot;carousel__indicators&quot; role=&quot;group&quot; aria-label=&quot;Slides&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;carousel__indicator&quot; data-state=&quot;active&quot; aria-current=&quot;true&quot; aria-label=&quot;Go to slide 1&quot;&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;carousel__indicator&quot; aria-label=&quot;Go to slide 2&quot;&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;carousel__indicator&quot; aria-label=&quot;Go to slide 3&quot;&gt;&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Card content</h2></header>
+  <p class="text-muted-foreground">Slides aren&#39;t limited to images. Add <code>.carousel--no-aspect</code> on the root and the viewport sizes to its tallest slide instead of locking to 16:9. The chrome tokens can be retuned to track theme surfaces so the controls and indicators read on both light and dark.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/carousel-6-0.html" title="Carousel — Card content 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;carousel carousel--no-aspect&quot; data-stisla-carousel data-stisla-carousel-loop=&quot;true&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-roledescription=&quot;carousel&quot; aria-label=&quot;Customer stories&quot;
+     style=&quot;--carousel-control-bg: var(--color-surface); --carousel-control-bg-hover: var(--color-accent); --carousel-control-color: var(--color-foreground); --carousel-indicator-bg: var(--color-border); --carousel-indicator-bg-active: var(--color-primary); --carousel-indicators-inset: -1rem;&quot;&gt;
+  &lt;div class=&quot;carousel__viewport&quot;&gt;
+    &lt;div class=&quot;carousel__track&quot;&gt;
+      &lt;div class=&quot;carousel__slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;1 of 3&quot;&gt;
+        &lt;div class=&quot;card m-0&quot;&gt;
+          &lt;div class=&quot;card__body&quot;&gt;
+            &lt;p class=&quot;m-0 text-lg leading-relaxed&quot;&gt;&quot;Stisla took the headache out of rebuilding our internal admin tool. The token system meant we could ship a brand refresh in a single PR, with no per-component overrides.&quot;&lt;/p&gt;
+            &lt;div class=&quot;mt-5&quot;&gt;
+              &lt;strong&gt;Maya Tanaka&lt;/strong&gt;
+              &lt;div class=&quot;text-muted-foreground text-sm&quot;&gt;Engineering Lead, Northwind Labs&lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;carousel__slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;2 of 3&quot;&gt;
+        &lt;div class=&quot;card m-0&quot;&gt;
+          &lt;div class=&quot;card__body&quot;&gt;
+            &lt;p class=&quot;m-0 text-lg leading-relaxed&quot;&gt;&quot;We bought into the older version for a client project two years ago. The rewrite kept everything we liked and dropped the bits we were already hacking around.&quot;&lt;/p&gt;
+            &lt;div class=&quot;mt-5&quot;&gt;
+              &lt;strong&gt;Diego Romero&lt;/strong&gt;
+              &lt;div class=&quot;text-muted-foreground text-sm&quot;&gt;Design Engineer, Forge and Tide&lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;carousel__slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;3 of 3&quot;&gt;
+        &lt;div class=&quot;card m-0&quot;&gt;
+          &lt;div class=&quot;card__body&quot;&gt;
+            &lt;p class=&quot;m-0 text-lg leading-relaxed&quot;&gt;&quot;Dark mode used to be a quarterly bug ticket. Now it&#39;s a single data-theme flip on the root element and we don&#39;t think about it again.&quot;&lt;/p&gt;
+            &lt;div class=&quot;mt-5&quot;&gt;
+              &lt;strong&gt;Priya Reddy&lt;/strong&gt;
+              &lt;div class=&quot;text-muted-foreground text-sm&quot;&gt;Product Engineer, Helix Health&lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;carousel__control carousel__control--prev&quot; aria-label=&quot;Previous testimonial&quot;&gt;&lt;i data-lucide=&quot;chevron-left&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;carousel__control carousel__control--next&quot; aria-label=&quot;Next testimonial&quot;&gt;&lt;i data-lucide=&quot;chevron-right&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;div class=&quot;carousel__indicators&quot; role=&quot;group&quot; aria-label=&quot;Testimonials&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;carousel__indicator&quot; data-state=&quot;active&quot; aria-current=&quot;true&quot; aria-label=&quot;Testimonial 1&quot;&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;carousel__indicator&quot; aria-label=&quot;Testimonial 2&quot;&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;carousel__indicator&quot; aria-label=&quot;Testimonial 3&quot;&gt;&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Autoplay</h2></header>
+  <p class="text-muted-foreground">Pass <code>data-stisla-carousel-autoplay=&quot;true&quot;</code> for a 4s tick. Autoplay pauses on hover, on focus, while dragging, and while the tab is hidden. Reduced motion turns it off entirely.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/carousel-7-0.html" title="Carousel — Autoplay 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;carousel&quot; data-stisla-carousel data-stisla-carousel-autoplay=&quot;true&quot; data-stisla-carousel-loop=&quot;true&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-roledescription=&quot;carousel&quot; aria-label=&quot;Travel destinations&quot;&gt;
+  &lt;div class=&quot;carousel__viewport&quot;&gt;
+    &lt;div class=&quot;carousel__track&quot;&gt;
+      &lt;div class=&quot;carousel__slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;1 of 3&quot;&gt;
+        &lt;div class=&quot;h-full w-full bg-[#0ea5e9] flex items-center justify-center text-[#fff] text-2xl font-semibold&quot;&gt;Slide 1&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;carousel__slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;2 of 3&quot;&gt;
+        &lt;div class=&quot;h-full w-full bg-[#8b5cf6] flex items-center justify-center text-[#fff] text-2xl font-semibold&quot;&gt;Slide 2&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;carousel__slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;3 of 3&quot;&gt;
+        &lt;div class=&quot;h-full w-full bg-[#10b981] flex items-center justify-center text-[#fff] text-2xl font-semibold&quot;&gt;Slide 3&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;carousel__indicators&quot; role=&quot;group&quot; aria-label=&quot;Slides&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;carousel__indicator&quot; data-state=&quot;active&quot; aria-current=&quot;true&quot; aria-label=&quot;Go to slide 1&quot;&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;carousel__indicator&quot; aria-label=&quot;Go to slide 2&quot;&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;carousel__indicator&quot; aria-label=&quot;Go to slide 3&quot;&gt;&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Loop</h2></header>
+  <p class="text-muted-foreground"><code>data-stisla-carousel-loop=&quot;true&quot;</code> wraps past the last slide back to the first. The prev / next chips stay enabled at the ends.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/carousel-8-0.html" title="Carousel — Loop 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;carousel&quot; data-stisla-carousel data-stisla-carousel-loop=&quot;true&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-roledescription=&quot;carousel&quot; aria-label=&quot;Travel destinations&quot;&gt;
+  &lt;div class=&quot;carousel__viewport&quot;&gt;
+    &lt;div class=&quot;carousel__track&quot;&gt;
+      &lt;div class=&quot;carousel__slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;1 of 3&quot;&gt;
+        &lt;div class=&quot;h-full w-full bg-[#0ea5e9] flex items-center justify-center text-[#fff] text-2xl font-semibold&quot;&gt;Slide 1&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;carousel__slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;2 of 3&quot;&gt;
+        &lt;div class=&quot;h-full w-full bg-[#8b5cf6] flex items-center justify-center text-[#fff] text-2xl font-semibold&quot;&gt;Slide 2&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;carousel__slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;3 of 3&quot;&gt;
+        &lt;div class=&quot;h-full w-full bg-[#10b981] flex items-center justify-center text-[#fff] text-2xl font-semibold&quot;&gt;Slide 3&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;carousel__control carousel__control--prev&quot; aria-label=&quot;Previous slide&quot;&gt;&lt;i data-lucide=&quot;chevron-left&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;carousel__control carousel__control--next&quot; aria-label=&quot;Next slide&quot;&gt;&lt;i data-lucide=&quot;chevron-right&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Events</h2></header>
+  <p class="text-muted-foreground">Four events fire on the carousel root. None are cancelable; they report state after the change has already landed. <code>stisla:carousel:selected</code> fires when the highlighted slide changes (drag, click, key, or autoplay). The <code>detail</code> object carries the new <code>index</code> and the <code>previousIndex</code>. Use it for highlight sync. <code>stisla:carousel:settled</code> fires after the slide transition ends and the track is at rest at the new <code>index</code>. Use it for work that should wait until motion is done, like lazy-loading the visible slide. <code>stisla:carousel:autoplay-paused</code> fires when autoplay pauses; the <code>detail.reason</code> is one of <code>&quot;hover&quot;</code>, <code>&quot;focus&quot;</code>, <code>&quot;drag&quot;</code>, or <code>&quot;visibility&quot;</code>. <code>stisla:carousel:autoplay-resumed</code> fires when autoplay resumes, with the same <code>detail.reason</code> field.</p>
+  
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Customization</h2></header>
+  <p class="text-muted-foreground">These variables retune the carousel. Override on the root or any wrapper. Variable Use <code>--carousel-radius</code> Viewport corner radius <code>--carousel-aspect-ratio</code> Viewport ratio (default 16/9; ignored under --no-aspect) <code>--carousel-slide-gap</code> Inline gap between slides <code>--carousel-control-size</code> / <code>-control-inset</code> Control chip size and edge inset <code>--carousel-control-bg</code> / <code>-control-bg-hover</code> / <code>-control-color</code> Control chip paint <code>--carousel-indicators-inset</code> / <code>-indicator-gap</code> Indicator row position and spacing <code>--carousel-indicator-size</code> / <code>-indicator-width-active</code> Dot size and active pill width <code>--carousel-indicator-bg</code> / <code>-indicator-bg-active</code> Dot color, resting and active <code>--carousel-caption-padding-block</code> / <code>-caption-padding-inline</code> Caption padding <code>--carousel-caption-bg</code> / <code>-caption-color</code> Caption gradient and text <code>--carousel-transition-duration</code> Control and indicator timing; zeroed under reduced-motion</p>
+  
+  
+</section>
+</main>
+<footer class="site-footer">Stisla MCP · <a class="link" href="https://github.com/arifjsn/stisla-mcp">GitHub</a> · MIT</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scroll area — Stisla MCP</title>
+<meta name="description" content="A clipped, rounded scroll container with themed overlay scrollbars.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("stisla-mcp-theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stisla/css@3/dist/stisla.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+@theme {
+  
+  --color-*: initial;
+
+  
+  --color-primary: oklch(0.573 0.1844 257.69);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-primary-emphasis: oklch(0.521 0.1844 257.69);
+  --color-success: oklch(0.536 0.1853 149.54);
+  --color-success-foreground: oklch(1 0 0);
+  --color-success-emphasis: oklch(0.484 0.1853 149.54);
+  --color-warning: oklch(0.7697 0.1645 70.61);
+  --color-warning-foreground: oklch(0.27 0 0);
+  --color-warning-emphasis: oklch(0.543 0.1645 70.61);
+  --color-danger: oklch(0.594 0.2229 26.82);
+  --color-danger-foreground: oklch(1 0 0);
+  --color-danger-emphasis: oklch(0.529 0.2229 26.82);
+  --color-info: oklch(0.55 0.148143 238.1044);
+  --color-info-foreground: oklch(1 0 0);
+  --color-info-emphasis: oklch(0.501 0.148143 238.1044);
+
+  
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.27 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-surface-2: oklch(0.98 0 0);
+  --color-surface-3: oklch(0.97 0 0);
+  --color-border: oklch(0.95 0 0);
+  --color-border-strong: oklch(0.93 0 0);
+  --color-muted-foreground: oklch(0.52 0 0);
+
+  
+  --color-overlay: oklch(0.155 0 0);
+  --color-overlay-foreground: oklch(0.98 0 0);
+
+  
+  --color-neutral: oklch(0.91 0 0);
+  --color-neutral-foreground: oklch(0.27 0 0); 
+
+  
+  --color-accent: oklch(0.96 0 0);
+  --color-accent-foreground: oklch(0.27 0 0);
+  --color-highlight: color-mix(in oklch, var(--color-primary) 12%, transparent);
+  --color-highlight-foreground: var(--color-primary-emphasis);
+
+  
+  --color-ring: var(--color-primary);
+
+  
+  
+  --radius: 1rem;
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+  --shadow-sm:
+    0 1px 2px 0 color-mix(in oklch, black 5%, transparent),
+    0 1px 3px 0 color-mix(in oklch, black 4%, transparent);
+  --shadow-md:
+    0 2px 6px -1px color-mix(in oklch, black 5%, transparent),
+    0 8px 16px -4px color-mix(in oklch, black 6%, transparent);
+  --shadow-lg:
+    0 4px 12px -2px color-mix(in oklch, black 6%, transparent),
+    0 16px 36px -8px color-mix(in oklch, black 9%, transparent);
+  --shadow-xl:
+    0 8px 24px -4px color-mix(in oklch, black 7%, transparent),
+    0 24px 56px -12px color-mix(in oklch, black 12%, transparent);
+
+  
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+
+  
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-overlay: 1030;
+  --z-index-modal: 1040;
+  --z-index-popover: 1050;
+  --z-index-toast: 1060;
+  --z-index-tooltip: 1070;
+
+  --transition-duration-fast: 120ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 320ms;
+}
+
+:root {
+  @variant dark {
+    --color-background: oklch(0.155 0 0);
+    --color-foreground: oklch(0.97 0 0);
+    --color-surface: oklch(0.18 0 0);
+    --color-surface-2: oklch(0.21 0 0);
+    --color-surface-3: oklch(0.23 0 0);
+    --color-border: oklch(0.25 0 0);
+    --color-border-strong: oklch(0.32 0 0);
+    --color-muted-foreground: oklch(0.72 0 0);
+    --color-neutral: oklch(0.27 0 0);
+    --color-neutral-foreground: oklch(0.97 0 0);
+    --color-accent: oklch(0.26 0 0);
+    --color-accent-foreground: oklch(0.97 0 0);
+    
+    --color-primary-emphasis: oklch(0.625 0.1844 257.69);
+    --color-success-emphasis: oklch(0.594 0.1853 149.54);
+    --color-warning-emphasis: oklch(0.663 0.1645 70.61);
+    --color-danger-emphasis: oklch(0.641 0.2229 26.82);
+    --color-info-emphasis: oklch(0.609 0.148143 238.1044);
+  }
+}
+
+
+:root {
+  --st-border-width: 1px;
+}
+
+
+@layer base {
+  body {
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+</style>
+<script src="https://unpkg.com/lucide@1.21.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stisla/vanilla@3/dist/stisla.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="min-h-screen">
+<header class="site-header">
+  <nav class="navbar navbar--block navbar--expand max-w-6xl mx-auto px-4 sm:px-6" aria-label="Main">
+    <a class="navbar__brand" href="../index.html"><i data-lucide="hexagon"></i><span>Stisla MCP</span></a>
+    <div class="navbar__menu flex items-center gap-1">
+      <ul class="navbar__nav">
+        <li><a class="navbar__button" href="../index.html#install">Install</a></li>
+        <li><a class="navbar__button" href="../index.html#tools">Tools</a></li>
+        <li><a class="navbar__button" href="../index.html#recipes">Recipes</a></li>
+        <li><a class="navbar__button" href="../components/index.html" data-state="active">Components</a></li>
+      </ul>
+      <button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-theme-toggle aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="button button--sm button--outline button--neutral" href="https://github.com/arifjsn/stisla-mcp" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+    </div>
+  </nav>
+</header>
+<main class="page max-w-4xl mx-auto p-4 sm:p-6">
+  <nav class="text-sm text-muted-foreground mb-4"><a class="link" href="index.html">← All components</a></nav>
+  <header class="page__header">
+    <div class="page__headline">
+      <h1 class="page__title">Scroll area</h1>
+      <p class="page__description">A clipped, rounded scroll container with themed overlay scrollbars.</p>
+    </div>
+    <div class="page__action"><a class="button button--outline button--neutral button--sm" href="https://stisla.dev/docs/vanilla/scroll-area" target="_blank" rel="noopener">Official docs <i data-lucide="external-link"></i></a></div>
+  </header>
+  <section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Basic</h2></header>
+  <p class="text-muted-foreground">The <code>.scroll-area</code> root is a rounded, clipped box. Its vanilla implementation is enhanced by OverlayScrollbars ( <code>data-stisla-scroll-area</code>), which replaces the native bars with thin overlay handles painted from the <code>--scroll-area-*</code> knobs; that binding ships with the JS layer. Give it a fixed height and content beyond it scrolls; with the plugin active the handles fade in on interaction. These examples add a rim with border utilities.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/scroll-area-0-0.html" title="Scroll area — Basic 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;scroll-area border border-border h-48 w-full max-w-md p-4&quot; data-stisla-scroll-area&gt;
+  &lt;div class=&quot;flex flex-col gap-3&quot;&gt;
+    &lt;div class=&quot;font-semibold&quot;&gt;Release notes&lt;/div&gt;
+    &lt;div class=&quot;text-muted-foreground&quot;&gt;3.0.0 — the framework-agnostic rewrite lands: every component reads design tokens, no Bootstrap underneath.&lt;/div&gt;
+    &lt;div class=&quot;text-muted-foreground&quot;&gt;2.4.0 — new illustration system with recolorable empty states.&lt;/div&gt;
+    &lt;div class=&quot;text-muted-foreground&quot;&gt;2.3.0 — data-grid primitive powers every dashboard table.&lt;/div&gt;
+    &lt;div class=&quot;text-muted-foreground&quot;&gt;2.2.0 — drawer gains a floating modifier and four placements.&lt;/div&gt;
+    &lt;div class=&quot;text-muted-foreground&quot;&gt;2.1.0 — toast region with six corner placements.&lt;/div&gt;
+    &lt;div class=&quot;text-muted-foreground&quot;&gt;2.0.0 — tokens move to the runtime namespace.&lt;/div&gt;
+    &lt;div class=&quot;text-muted-foreground&quot;&gt;1.9.0 — accordion, popover, and tooltip join the catalog.&lt;/div&gt;
+    &lt;div class=&quot;text-muted-foreground&quot;&gt;1.8.0 — slider, meter, and progress get token knobs.&lt;/div&gt;
+    &lt;div class=&quot;text-muted-foreground&quot;&gt;1.7.0 — combobox built on the table-core primitive.&lt;/div&gt;
+    &lt;div class=&quot;text-muted-foreground&quot;&gt;1.6.0 — avatar, avatar-group, and indicator land.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Horizontal</h2></header>
+  <p class="text-muted-foreground">Set <code>data-stisla-scroll-area-overflow-y=&quot;hidden&quot;</code> for a track that scrolls along the x axis only. The card row stays one row at any width.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/scroll-area-1-0.html" title="Scroll area — Horizontal 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;scroll-area border border-border w-full max-w-lg&quot; data-stisla-scroll-area data-stisla-scroll-area-overflow-y=&quot;hidden&quot;&gt;
+  &lt;div class=&quot;flex gap-3 p-4 min-w-max&quot;&gt;
+    &lt;div class=&quot;card m-0 min-w-56&quot;&gt;&lt;div class=&quot;card__body&quot;&gt;&lt;strong&gt;Acme Inc&lt;/strong&gt;&lt;div class=&quot;text-muted-foreground text-sm&quot;&gt;Active project&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;card m-0 min-w-56&quot;&gt;&lt;div class=&quot;card__body&quot;&gt;&lt;strong&gt;Helix Health&lt;/strong&gt;&lt;div class=&quot;text-muted-foreground text-sm&quot;&gt;Active project&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;card m-0 min-w-56&quot;&gt;&lt;div class=&quot;card__body&quot;&gt;&lt;strong&gt;Northwind Labs&lt;/strong&gt;&lt;div class=&quot;text-muted-foreground text-sm&quot;&gt;Active project&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;card m-0 min-w-56&quot;&gt;&lt;div class=&quot;card__body&quot;&gt;&lt;strong&gt;Forge &amp;amp; Tide&lt;/strong&gt;&lt;div class=&quot;text-muted-foreground text-sm&quot;&gt;Paused&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;card m-0 min-w-56&quot;&gt;&lt;div class=&quot;card__body&quot;&gt;&lt;strong&gt;Quill Press&lt;/strong&gt;&lt;div class=&quot;text-muted-foreground text-sm&quot;&gt;Active project&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;card m-0 min-w-56&quot;&gt;&lt;div class=&quot;card__body&quot;&gt;&lt;strong&gt;Mariner Logistics&lt;/strong&gt;&lt;div class=&quot;text-muted-foreground text-sm&quot;&gt;Archived&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;card m-0 min-w-56&quot;&gt;&lt;div class=&quot;card__body&quot;&gt;&lt;strong&gt;Oryx Systems&lt;/strong&gt;&lt;div class=&quot;text-muted-foreground text-sm&quot;&gt;Active project&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Both axes</h2></header>
+  <p class="text-muted-foreground">A bounded box with content larger than its viewport scrolls in both directions. The two bars share the same skin.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/scroll-area-2-0.html" title="Scroll area — Both axes 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;scroll-area border border-border h-72 w-full max-w-lg&quot; data-stisla-scroll-area&gt;
+  &lt;table class=&quot;table m-0 min-w-3xl&quot;&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;&lt;th&gt;Project&lt;/th&gt;&lt;th&gt;Owner&lt;/th&gt;&lt;th&gt;Stage&lt;/th&gt;&lt;th&gt;Region&lt;/th&gt;&lt;th&gt;Updated&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;Acme Inc&lt;/td&gt;&lt;td&gt;Maya Tanaka&lt;/td&gt;&lt;td&gt;Discovery&lt;/td&gt;&lt;td&gt;APAC&lt;/td&gt;&lt;td&gt;2 days ago&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;badge badge--success&quot;&gt;Active&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Helix Health&lt;/td&gt;&lt;td&gt;Priya Reddy&lt;/td&gt;&lt;td&gt;Implementation&lt;/td&gt;&lt;td&gt;EMEA&lt;/td&gt;&lt;td&gt;4 hours ago&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;badge badge--success&quot;&gt;Active&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Northwind Labs&lt;/td&gt;&lt;td&gt;Diego Romero&lt;/td&gt;&lt;td&gt;Discovery&lt;/td&gt;&lt;td&gt;AMER&lt;/td&gt;&lt;td&gt;1 week ago&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;badge badge--warning&quot;&gt;Stalled&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Forge &amp;amp; Tide&lt;/td&gt;&lt;td&gt;Lin Wei&lt;/td&gt;&lt;td&gt;Onboarding&lt;/td&gt;&lt;td&gt;APAC&lt;/td&gt;&lt;td&gt;3 weeks ago&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;badge&quot;&gt;Paused&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Quill Press&lt;/td&gt;&lt;td&gt;Rafiq Ahmad&lt;/td&gt;&lt;td&gt;Implementation&lt;/td&gt;&lt;td&gt;EMEA&lt;/td&gt;&lt;td&gt;Yesterday&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;badge badge--success&quot;&gt;Active&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Mariner Logistics&lt;/td&gt;&lt;td&gt;Sofia Costa&lt;/td&gt;&lt;td&gt;Closeout&lt;/td&gt;&lt;td&gt;AMER&lt;/td&gt;&lt;td&gt;2 months ago&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;badge&quot;&gt;Archived&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Oryx Systems&lt;/td&gt;&lt;td&gt;Ida Pham&lt;/td&gt;&lt;td&gt;Discovery&lt;/td&gt;&lt;td&gt;EMEA&lt;/td&gt;&lt;td&gt;5 hours ago&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;badge badge--success&quot;&gt;Active&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Atlas &amp;amp; Vine&lt;/td&gt;&lt;td&gt;Theo Becker&lt;/td&gt;&lt;td&gt;Implementation&lt;/td&gt;&lt;td&gt;AMER&lt;/td&gt;&lt;td&gt;1 day ago&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;badge badge--success&quot;&gt;Active&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Always visible</h2></header>
+  <p class="text-muted-foreground">Pass <code>data-stisla-scroll-area-auto-hide=&quot;never&quot;</code> for a bar that stays painted. Useful when the affordance is more important than the chrome budget.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/scroll-area-3-0.html" title="Scroll area — Always visible 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;scroll-area border border-border h-56 w-full max-w-md p-4&quot; data-stisla-scroll-area data-stisla-scroll-area-auto-hide=&quot;never&quot;&gt;
+  &lt;div class=&quot;flex flex-col gap-3&quot;&gt;
+    &lt;div&gt;A persistent scrollbar reads more like a native desktop pattern, and pairs well with long content that benefits from a visible position indicator at rest.&lt;/div&gt;
+    &lt;div&gt;The trade-off is a permanent chrome stripe along the edge, even when the content has nothing to scroll past the fold. Pick based on the surface.&lt;/div&gt;
+    &lt;div&gt;The cascade still respects per-axis overrides, so a track that hides on x and stays on y is one extra attribute.&lt;/div&gt;
+    &lt;div&gt;Reduced-motion users skip the fade entirely either way, since the transition runs through the same reduced-motion gate as the rest of the system.&lt;/div&gt;
+    &lt;div&gt;The handle still grows and shrinks with the viewport-to-content ratio, so the position read stays honest as content updates.&lt;/div&gt;
+    &lt;div&gt;Click-to-track jumps the handle to the position you clicked. Hold a click on the track to keep paging in that direction.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Tinted</h2></header>
+  <p class="text-muted-foreground">Override the handle vars in a parent scope to retune the bar paint to the surface&#39;s accent. The cascade scopes the change.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/scroll-area-4-0.html" title="Scroll area — Tinted 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;scroll-area border border-border h-56 w-full max-w-md p-4&quot; data-stisla-scroll-area data-stisla-scroll-area-auto-hide=&quot;never&quot; style=&quot;--scroll-area-bar-size: 0.875rem; --scroll-area-handle-bg: color-mix(in oklch, var(--color-primary) 35%, transparent); --scroll-area-handle-bg-hover: color-mix(in oklch, var(--color-primary) 55%, transparent); --scroll-area-handle-bg-active: var(--color-primary);&quot;&gt;
+  &lt;div class=&quot;flex flex-col gap-3&quot;&gt;
+    &lt;div&gt;The handle paints from a primary mix at rest, deepens on hover, and lands on the solid intent on active. The track sits transparent so the parent surface reads through.&lt;/div&gt;
+    &lt;div&gt;The same pattern works for success, danger, info, or any custom token a parent scope publishes. Set the three handle vars once and every scroll-area inside the scope picks the new tone up.&lt;/div&gt;
+    &lt;div&gt;The bar width here is bumped a notch to make the color read at a glance. Defaults stay narrow so the chrome reads as plumbing rather than decoration.&lt;/div&gt;
+    &lt;div&gt;Density still applies through the surrounding scale, so a compact view shrinks the surface around the bar without retuning the bar itself.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Events</h2></header>
+  <p class="text-muted-foreground"><code>stisla:scroll-area:destroyed</code> fires on the root when the underlying OverlayScrollbars instance is torn down (the component is destroyed or unmounted). Use it to detach any consumer-side listeners or refs you held against the scroll area.</p>
+  
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Customization</h2></header>
+  <p class="text-muted-foreground">These variables retune the area and forward to the overlay scrollbars. Override on the root or any wrapper. Variable Use <code>--scroll-area-radius</code> Corner radius of the clipped box <code>--scroll-area-bar-size</code> Scrollbar thickness <code>--scroll-area-bar-padding</code> Inset of the bar from the edge <code>--scroll-area-bar-radius</code> Handle corner radius <code>--scroll-area-track-bg</code> Track background (transparent by default) <code>--scroll-area-handle-bg</code> / <code>-handle-bg-hover</code> / <code>-handle-bg-active</code> Handle paint across states <code>--scroll-area-handle-min-size</code> Minimum handle length</p>
+  
+  
+</section>
+</main>
+<footer class="site-footer">Stisla MCP · <a class="link" href="https://github.com/arifjsn/stisla-mcp">GitHub</a> · MIT</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

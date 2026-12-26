@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stisla MCP — Stisla v3 for AI models</title>
+<meta name="description" content="MCP server for Stisla v3: components, HTML examples, CSS rules, tokens, recipes and the Meridian admin template.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("stisla-mcp-theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stisla/css@3/dist/stisla.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+@theme {
+  
+  --color-*: initial;
+
+  
+  --color-primary: oklch(0.573 0.1844 257.69);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-primary-emphasis: oklch(0.521 0.1844 257.69);
+  --color-success: oklch(0.536 0.1853 149.54);
+  --color-success-foreground: oklch(1 0 0);
+  --color-success-emphasis: oklch(0.484 0.1853 149.54);
+  --color-warning: oklch(0.7697 0.1645 70.61);
+  --color-warning-foreground: oklch(0.27 0 0);
+  --color-warning-emphasis: oklch(0.543 0.1645 70.61);
+  --color-danger: oklch(0.594 0.2229 26.82);
+  --color-danger-foreground: oklch(1 0 0);
+  --color-danger-emphasis: oklch(0.529 0.2229 26.82);
+  --color-info: oklch(0.55 0.148143 238.1044);
+  --color-info-foreground: oklch(1 0 0);
+  --color-info-emphasis: oklch(0.501 0.148143 238.1044);
+
+  
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.27 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-surface-2: oklch(0.98 0 0);
+  --color-surface-3: oklch(0.97 0 0);
+  --color-border: oklch(0.95 0 0);
+  --color-border-strong: oklch(0.93 0 0);
+  --color-muted-foreground: oklch(0.52 0 0);
+
+  
+  --color-overlay: oklch(0.155 0 0);
+  --color-overlay-foreground: oklch(0.98 0 0);
+
+  
+  --color-neutral: oklch(0.91 0 0);
+  --color-neutral-foreground: oklch(0.27 0 0); 
+
+  
+  --color-accent: oklch(0.96 0 0);
+  --color-accent-foreground: oklch(0.27 0 0);
+  --color-highlight: color-mix(in oklch, var(--color-primary) 12%, transparent);
+  --color-highlight-foreground: var(--color-primary-emphasis);
+
+  
+  --color-ring: var(--color-primary);
+
+  
+  
+  --radius: 1rem;
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+  --shadow-sm:
+    0 1px 2px 0 color-mix(in oklch, black 5%, transparent),
+    0 1px 3px 0 color-mix(in oklch, black 4%, transparent);
+  --shadow-md:
+    0 2px 6px -1px color-mix(in oklch, black 5%, transparent),
+    0 8px 16px -4px color-mix(in oklch, black 6%, transparent);
+  --shadow-lg:
+    0 4px 12px -2px color-mix(in oklch, black 6%, transparent),
+    0 16px 36px -8px color-mix(in oklch, black 9%, transparent);
+  --shadow-xl:
+    0 8px 24px -4px color-mix(in oklch, black 7%, transparent),
+    0 24px 56px -12px color-mix(in oklch, black 12%, transparent);
+
+  
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+
+  
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-overlay: 1030;
+  --z-index-modal: 1040;
+  --z-index-popover: 1050;
+  --z-index-toast: 1060;
+  --z-index-tooltip: 1070;
+
+  --transition-duration-fast: 120ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 320ms;
+}
+
+:root {
+  @variant dark {
+    --color-background: oklch(0.155 0 0);
+    --color-foreground: oklch(0.97 0 0);
+    --color-surface: oklch(0.18 0 0);
+    --color-surface-2: oklch(0.21 0 0);
+    --color-surface-3: oklch(0.23 0 0);
+    --color-border: oklch(0.25 0 0);
+    --color-border-strong: oklch(0.32 0 0);
+    --color-muted-foreground: oklch(0.72 0 0);
+    --color-neutral: oklch(0.27 0 0);
+    --color-neutral-foreground: oklch(0.97 0 0);
+    --color-accent: oklch(0.26 0 0);
+    --color-accent-foreground: oklch(0.97 0 0);
+    
+    --color-primary-emphasis: oklch(0.625 0.1844 257.69);
+    --color-success-emphasis: oklch(0.594 0.1853 149.54);
+    --color-warning-emphasis: oklch(0.663 0.1645 70.61);
+    --color-danger-emphasis: oklch(0.641 0.2229 26.82);
+    --color-info-emphasis: oklch(0.609 0.148143 238.1044);
+  }
+}
+
+
+:root {
+  --st-border-width: 1px;
+}
+
+
+@layer base {
+  body {
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+</style>
+<script src="https://unpkg.com/lucide@1.21.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stisla/vanilla@3/dist/stisla.js"></script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="min-h-screen">
+<header class="site-header">
+  <nav class="navbar navbar--block navbar--expand max-w-6xl mx-auto px-4 sm:px-6" aria-label="Main">
+    <a class="navbar__brand" href="index.html"><i data-lucide="hexagon"></i><span>Stisla MCP</span></a>
+    <div class="navbar__menu flex items-center gap-1">
+      <ul class="navbar__nav">
+        <li><a class="navbar__button" href="index.html#install" data-state="active">Install</a></li>
+        <li><a class="navbar__button" href="index.html#tools">Tools</a></li>
+        <li><a class="navbar__button" href="index.html#recipes">Recipes</a></li>
+        <li><a class="navbar__button" href="components/index.html">Components</a></li>
+      </ul>
+      <button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-theme-toggle aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="button button--sm button--outline button--neutral" href="https://github.com/arifjsn/stisla-mcp" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+    </div>
+  </nav>
+</header>
+<main class="page max-w-6xl mx-auto p-4 sm:p-6">
+  <header class="page__header">
+    <div class="page__headline">
+      <span class="badge badge--soft badge--primary mb-2"><i data-lucide="sparkles"></i> MCP · Stisla v3</span>
+      <h1 class="page__title text-3xl sm:text-4xl">Stisla MCP</h1>
+      <p class="page__description max-w-2xl">Everything an AI model needs to build with <a class="link" href="https://stisla.dev" target="_blank" rel="noopener">Stisla v3</a> — component docs, exact HTML markup, CSS rules, design tokens, composition recipes, and the Meridian admin template — served over the Model Context Protocol.</p>
+    </div>
+    <div class="page__action">
+      <a class="button button--primary" href="components/index.html"><i data-lucide="eye"></i>Browse live previews</a>
+      <a class="button button--outline button--neutral" href="https://github.com/arifjsn/stisla-mcp" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+    </div>
+  </header>
+
+  <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
+    <div class="card"><div class="card__body"><div class="text-2xl font-bold">51</div><div class="text-muted-foreground text-sm">Components</div></div></div>
+    <div class="card"><div class="card__body"><div class="text-2xl font-bold">373</div><div class="text-muted-foreground text-sm">Live demos</div></div></div>
+    <div class="card"><div class="card__body"><div class="text-2xl font-bold">6</div><div class="text-muted-foreground text-sm">Recipes</div></div></div>
+    <div class="card"><div class="card__body"><div class="text-2xl font-bold">12</div><div class="text-muted-foreground text-sm">MCP tools</div></div></div>
+  </section>
+
+  <section class="page__section mt-10" id="install">
+    <header class="page__section-header"><h2 class="page__section-title"><i data-lucide="download"></i> Install</h2></header>
+    <div class="grid md:grid-cols-2 gap-3 mt-3">
+      <div class="card"><div class="card__body">
+        <div class="card__heading"><span class="card__title">npx (fastest)</span><button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-copy="0" aria-label="Copy"><i data-lucide="copy"></i></button></div>
+        <pre class="code-pre"><code id="snippet-0">npx -y github:arifjsn/stisla-mcp</code></pre>
+      </div></div>
+      <div class="card"><div class="card__body">
+        <div class="card__heading"><span class="card__title">OpenClaw</span><button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-copy="1" aria-label="Copy"><i data-lucide="copy"></i></button></div>
+        <pre class="code-pre"><code id="snippet-1">openclaw mcp set stisla &#39;{&quot;command&quot;:&quot;npx&quot;,&quot;args&quot;:[&quot;-y&quot;,&quot;github:arifjsn/stisla-mcp&quot;]}&#39;
+openclaw mcp reload</code></pre>
+      </div></div>
+      <div class="card"><div class="card__body">
+        <div class="card__heading"><span class="card__title">Codex CLI (~/.codex/config.toml)</span><button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-copy="2" aria-label="Copy"><i data-lucide="copy"></i></button></div>
+        <pre class="code-pre"><code id="snippet-2">[mcp_servers.stisla]
+command = &quot;npx&quot;
+args = [&quot;-y&quot;, &quot;github:arifjsn/stisla-mcp&quot;]</code></pre>
+      </div></div>
+      <div class="card"><div class="card__body">
+        <div class="card__heading"><span class="card__title">opencode (opencode.json)</span><button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-copy="3" aria-label="Copy"><i data-lucide="copy"></i></button></div>
+        <pre class="code-pre"><code id="snippet-3">{&quot;mcp&quot;:{&quot;stisla&quot;:{&quot;type&quot;:&quot;local&quot;,&quot;command&quot;:[&quot;npx&quot;,&quot;-y&quot;,&quot;github:arifjsn/stisla-mcp&quot;],&quot;enabled&quot;:true}}}</code></pre>
+      </div></div>
+    </div>
+    <p class="text-muted-foreground text-sm mt-3">Works with any MCP client over stdio. Data is bundled — no repo clone needed.</p>
+  </section>
+
+  <section class="page__section mt-10" id="tools">
+    <header class="page__section-header"><h2 class="page__section-title"><i data-lucide="wrench"></i> Tools</h2></header>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-3">
+      <div class="card"><div class="card__body"><code class="text-xs font-semibold">stisla_list_components</code><p class="card__text mt-1">List all Stisla components with summaries</p></div></div>
+      <div class="card"><div class="card__body"><code class="text-xs font-semibold">stisla_get_component</code><p class="card__text mt-1">Full docs for one component: variants, rules, exact HTML examples</p></div></div>
+      <div class="card"><div class="card__body"><code class="text-xs font-semibold">stisla_get_css</code><p class="card__text mt-1">CSS source for a component, rules for a class, or tokens</p></div></div>
+      <div class="card"><div class="card__body"><code class="text-xs font-semibold">stisla_get_tokens</code><p class="card__text mt-1">Design tokens + theme.css source</p></div></div>
+      <div class="card"><div class="card__body"><code class="text-xs font-semibold">stisla_get_guide</code><p class="card__text mt-1">Guides: installation, javascript, theming, styling, composition, …</p></div></div>
+      <div class="card"><div class="card__body"><code class="text-xs font-semibold">stisla_search</code><p class="card__text mt-1">Search components, docs prose, examples, classes, guides, templates</p></div></div>
+      <div class="card"><div class="card__body"><code class="text-xs font-semibold">stisla_get_install</code><p class="card__text mt-1">Install snippets: CDN/HTML, npm, React/Vue status</p></div></div>
+      <div class="card"><div class="card__body"><code class="text-xs font-semibold">stisla_list_template_files</code><p class="card__text mt-1">List the Meridian admin template files</p></div></div>
+      <div class="card"><div class="card__body"><code class="text-xs font-semibold">stisla_get_template_file</code><p class="card__text mt-1">Read one Meridian template file</p></div></div>
+      <div class="card"><div class="card__body"><code class="text-xs font-semibold">stisla_list_recipes</code><p class="card__text mt-1">List curated composition recipes</p></div></div>
+      <div class="card"><div class="card__body"><code class="text-xs font-semibold">stisla_get_recipe</code><p class="card__text mt-1">Full ready-to-use HTML for a recipe</p></div></div>
+      <div class="card"><div class="card__body"><code class="text-xs font-semibold">stisla_preview</code><p class="card__text mt-1">Render any snippet into a local live preview URL</p></div></div>
+    </div>
+  </section>
+
+  <section class="page__section mt-10" id="recipes">
+    <header class="page__section-header"><h2 class="page__section-title"><i data-lucide="layers"></i> Recipes — live preview</h2></header>
+    <p class="text-muted-foreground">Composed patterns built from the official docs demos. Each one is embedded live from the bundled Stisla CSS + vanilla runtime.</p>
+    <div class="grid md:grid-cols-2 gap-4 mt-3">
+      <div class="card" id="recipe-app-shell">
+  <div class="card__body">
+    <div class="card__heading"><span class="card__title">App shell — sidebar + navbar + page</span><span class="badge badge--soft badge--primary">recipe</span></div>
+    <p class="card__text">Responsive admin shell: sidebar (desktop) with header/footer, foldable navbar, and a Stisla page header with content sections.</p>
+  </div>
+  <iframe class="demo-frame demo-frame--card" src="recipes/app-shell.html" title="App shell — sidebar + navbar + page" loading="lazy"></iframe>
+  <div class="card__footer flex items-center justify-between gap-2">
+    <code class="text-xs">stisla_get_recipe app-shell</code>
+    <a class="button button--sm button--outline button--neutral" href="recipes/app-shell.html" target="_blank" rel="noopener">Open full <i data-lucide="external-link"></i></a>
+  </div>
+</div>
+<div class="card" id="recipe-table-with-actions">
+  <div class="card__body">
+    <div class="card__heading"><span class="card__title">Table in a card with row actions and pagination</span><span class="badge badge--soft badge--primary">recipe</span></div>
+    <p class="card__text">Card-wrapped table: small primary action in the header, status badges, right-aligned icon-only ghost row actions (copy/delete), and pagination in the footer.</p>
+  </div>
+  <iframe class="demo-frame demo-frame--card" src="recipes/table-with-actions.html" title="Table in a card with row actions and pagination" loading="lazy"></iframe>
+  <div class="card__footer flex items-center justify-between gap-2">
+    <code class="text-xs">stisla_get_recipe table-with-actions</code>
+    <a class="button button--sm button--outline button--neutral" href="recipes/table-with-actions.html" target="_blank" rel="noopener">Open full <i data-lucide="external-link"></i></a>
+  </div>
+</div>
+<div class="card" id="recipe-form-in-dialog">
+  <div class="card__body">
+    <div class="card__heading"><span class="card__title">Form inside a dialog</span><span class="badge badge--soft badge--primary">recipe</span></div>
+    <p class="card__text">Modal form pattern: trigger button, scrollable dialog with header/body/footer, Stisla field controls (input, select, textarea), Cancel ghost + primary Save.</p>
+  </div>
+  <iframe class="demo-frame demo-frame--card" src="recipes/form-in-dialog.html" title="Form inside a dialog" loading="lazy"></iframe>
+  <div class="card__footer flex items-center justify-between gap-2">
+    <code class="text-xs">stisla_get_recipe form-in-dialog</code>
+    <a class="button button--sm button--outline button--neutral" href="recipes/form-in-dialog.html" target="_blank" rel="noopener">Open full <i data-lucide="external-link"></i></a>
+  </div>
+</div>
+<div class="card" id="recipe-confirm-delete">
+  <div class="card__body">
+    <div class="card__heading"><span class="card__title">Delete confirmation (alertdialog)</span><span class="badge badge--soft badge--primary">recipe</span></div>
+    <p class="card__text">Stisla confirmation dialog for destructive actions: small alertdialog, danger icon-box, centered title/description, Cancel + danger Delete.</p>
+  </div>
+  <iframe class="demo-frame demo-frame--card" src="recipes/confirm-delete.html" title="Delete confirmation (alertdialog)" loading="lazy"></iframe>
+  <div class="card__footer flex items-center justify-between gap-2">
+    <code class="text-xs">stisla_get_recipe confirm-delete</code>
+    <a class="button button--sm button--outline button--neutral" href="recipes/confirm-delete.html" target="_blank" rel="noopener">Open full <i data-lucide="external-link"></i></a>
+  </div>
+</div>
+<div class="card" id="recipe-toast-feedback">
+  <div class="card__body">
+    <div class="card__heading"><span class="card__title">Toast feedback</span><span class="badge badge--soft badge--primary">recipe</span></div>
+    <p class="card__text">Trigger Stisla toasts from buttons (title/description, success/error shortcuts, action, promise) plus static intent examples.</p>
+  </div>
+  <iframe class="demo-frame demo-frame--card" src="recipes/toast-feedback.html" title="Toast feedback" loading="lazy"></iframe>
+  <div class="card__footer flex items-center justify-between gap-2">
+    <code class="text-xs">stisla_get_recipe toast-feedback</code>
+    <a class="button button--sm button--outline button--neutral" href="recipes/toast-feedback.html" target="_blank" rel="noopener">Open full <i data-lucide="external-link"></i></a>
+  </div>
+</div>
+<div class="card" id="recipe-empty-state">
+  <div class="card__body">
+    <div class="card__heading"><span class="card__title">Empty state with actions</span><span class="badge badge--soft badge--primary">recipe</span></div>
+    <p class="card__text">Empty-state block with media icon, title, description, and primary/outline action buttons.</p>
+  </div>
+  <iframe class="demo-frame demo-frame--card" src="recipes/empty-state.html" title="Empty state with actions" loading="lazy"></iframe>
+  <div class="card__footer flex items-center justify-between gap-2">
+    <code class="text-xs">stisla_get_recipe empty-state</code>
+    <a class="button button--sm button--outline button--neutral" href="recipes/empty-state.html" target="_blank" rel="noopener">Open full <i data-lucide="external-link"></i></a>
+  </div>
+</div>
+    </div>
+  </section>
+
+  <section class="page__section mt-10" id="components">
+    <header class="page__section-header"><h2 class="page__section-title"><i data-lucide="layout-grid"></i> Components — live preview</h2></header>
+    <p class="text-muted-foreground">51 components, 373 demos — all rendered live with the Stisla CSS + vanilla runtime. Every component, form control and overlay from the docs.</p>
+    <div class="mt-3"><a class="button button--primary" href="components/index.html"><i data-lucide="eye"></i>Open component previews</a></div>
+  </section>
+</main>
+<footer class="site-footer">Stisla MCP · <a class="link" href="https://github.com/arifjsn/stisla-mcp">GitHub</a> · Stisla v3 docs at <a class="link" href="https://stisla.dev">stisla.dev</a> · MIT</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

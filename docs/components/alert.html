@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alert — Stisla MCP</title>
+<meta name="description" content="A contextual feedback strip.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("stisla-mcp-theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stisla/css@3/dist/stisla.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+@theme {
+  
+  --color-*: initial;
+
+  
+  --color-primary: oklch(0.573 0.1844 257.69);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-primary-emphasis: oklch(0.521 0.1844 257.69);
+  --color-success: oklch(0.536 0.1853 149.54);
+  --color-success-foreground: oklch(1 0 0);
+  --color-success-emphasis: oklch(0.484 0.1853 149.54);
+  --color-warning: oklch(0.7697 0.1645 70.61);
+  --color-warning-foreground: oklch(0.27 0 0);
+  --color-warning-emphasis: oklch(0.543 0.1645 70.61);
+  --color-danger: oklch(0.594 0.2229 26.82);
+  --color-danger-foreground: oklch(1 0 0);
+  --color-danger-emphasis: oklch(0.529 0.2229 26.82);
+  --color-info: oklch(0.55 0.148143 238.1044);
+  --color-info-foreground: oklch(1 0 0);
+  --color-info-emphasis: oklch(0.501 0.148143 238.1044);
+
+  
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.27 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-surface-2: oklch(0.98 0 0);
+  --color-surface-3: oklch(0.97 0 0);
+  --color-border: oklch(0.95 0 0);
+  --color-border-strong: oklch(0.93 0 0);
+  --color-muted-foreground: oklch(0.52 0 0);
+
+  
+  --color-overlay: oklch(0.155 0 0);
+  --color-overlay-foreground: oklch(0.98 0 0);
+
+  
+  --color-neutral: oklch(0.91 0 0);
+  --color-neutral-foreground: oklch(0.27 0 0); 
+
+  
+  --color-accent: oklch(0.96 0 0);
+  --color-accent-foreground: oklch(0.27 0 0);
+  --color-highlight: color-mix(in oklch, var(--color-primary) 12%, transparent);
+  --color-highlight-foreground: var(--color-primary-emphasis);
+
+  
+  --color-ring: var(--color-primary);
+
+  
+  
+  --radius: 1rem;
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+  --shadow-sm:
+    0 1px 2px 0 color-mix(in oklch, black 5%, transparent),
+    0 1px 3px 0 color-mix(in oklch, black 4%, transparent);
+  --shadow-md:
+    0 2px 6px -1px color-mix(in oklch, black 5%, transparent),
+    0 8px 16px -4px color-mix(in oklch, black 6%, transparent);
+  --shadow-lg:
+    0 4px 12px -2px color-mix(in oklch, black 6%, transparent),
+    0 16px 36px -8px color-mix(in oklch, black 9%, transparent);
+  --shadow-xl:
+    0 8px 24px -4px color-mix(in oklch, black 7%, transparent),
+    0 24px 56px -12px color-mix(in oklch, black 12%, transparent);
+
+  
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+
+  
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-overlay: 1030;
+  --z-index-modal: 1040;
+  --z-index-popover: 1050;
+  --z-index-toast: 1060;
+  --z-index-tooltip: 1070;
+
+  --transition-duration-fast: 120ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 320ms;
+}
+
+:root {
+  @variant dark {
+    --color-background: oklch(0.155 0 0);
+    --color-foreground: oklch(0.97 0 0);
+    --color-surface: oklch(0.18 0 0);
+    --color-surface-2: oklch(0.21 0 0);
+    --color-surface-3: oklch(0.23 0 0);
+    --color-border: oklch(0.25 0 0);
+    --color-border-strong: oklch(0.32 0 0);
+    --color-muted-foreground: oklch(0.72 0 0);
+    --color-neutral: oklch(0.27 0 0);
+    --color-neutral-foreground: oklch(0.97 0 0);
+    --color-accent: oklch(0.26 0 0);
+    --color-accent-foreground: oklch(0.97 0 0);
+    
+    --color-primary-emphasis: oklch(0.625 0.1844 257.69);
+    --color-success-emphasis: oklch(0.594 0.1853 149.54);
+    --color-warning-emphasis: oklch(0.663 0.1645 70.61);
+    --color-danger-emphasis: oklch(0.641 0.2229 26.82);
+    --color-info-emphasis: oklch(0.609 0.148143 238.1044);
+  }
+}
+
+
+:root {
+  --st-border-width: 1px;
+}
+
+
+@layer base {
+  body {
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+</style>
+<script src="https://unpkg.com/lucide@1.21.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stisla/vanilla@3/dist/stisla.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="min-h-screen">
+<header class="site-header">
+  <nav class="navbar navbar--block navbar--expand max-w-6xl mx-auto px-4 sm:px-6" aria-label="Main">
+    <a class="navbar__brand" href="../index.html"><i data-lucide="hexagon"></i><span>Stisla MCP</span></a>
+    <div class="navbar__menu flex items-center gap-1">
+      <ul class="navbar__nav">
+        <li><a class="navbar__button" href="../index.html#install">Install</a></li>
+        <li><a class="navbar__button" href="../index.html#tools">Tools</a></li>
+        <li><a class="navbar__button" href="../index.html#recipes">Recipes</a></li>
+        <li><a class="navbar__button" href="../components/index.html" data-state="active">Components</a></li>
+      </ul>
+      <button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-theme-toggle aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="button button--sm button--outline button--neutral" href="https://github.com/arifjsn/stisla-mcp" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+    </div>
+  </nav>
+</header>
+<main class="page max-w-4xl mx-auto p-4 sm:p-6">
+  <nav class="text-sm text-muted-foreground mb-4"><a class="link" href="index.html">← All components</a></nav>
+  <header class="page__header">
+    <div class="page__headline">
+      <h1 class="page__title">Alert</h1>
+      <p class="page__description">A contextual feedback strip.</p>
+    </div>
+    <div class="page__action"><a class="button button--outline button--neutral button--sm" href="https://stisla.dev/docs/vanilla/alert" target="_blank" rel="noopener">Official docs <i data-lucide="external-link"></i></a></div>
+  </header>
+  <section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Basic</h2></header>
+  <p class="text-muted-foreground">Pair <code>.alert</code> with a tone modifier. Use <code>.alert--neutral</code> for the plain surface look, or an intent like <code>.alert--primary</code>, <code>.alert--success</code>, <code>.alert--warning</code>, <code>.alert--danger</code>, <code>.alert--info</code> for a tinted variant. A bare <code>.alert</code> renders transparent (the same contract as <code>.button</code>), so the tone gives the alert its visible chrome.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/alert-0-0.html" title="Alert — Basic 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;alert alert--neutral&quot;&gt;&lt;i data-lucide=&quot;info&quot;&gt;&lt;/i&gt;&lt;div&gt;Some neutral message here.&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;alert alert--primary&quot;&gt;&lt;i data-lucide=&quot;info&quot;&gt;&lt;/i&gt;&lt;div&gt;Heads up, your trial ends in 3 days.&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;alert alert--success&quot;&gt;&lt;i data-lucide=&quot;circle-check&quot;&gt;&lt;/i&gt;&lt;div&gt;Your changes have been saved successfully.&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;alert alert--warning&quot;&gt;&lt;i data-lucide=&quot;triangle-alert&quot;&gt;&lt;/i&gt;&lt;div&gt;Some features may not work.&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;alert alert--danger&quot;&gt;&lt;i data-lucide=&quot;circle-x&quot;&gt;&lt;/i&gt;&lt;div&gt;Payment failed. Check your card details.&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;alert alert--info&quot;&gt;&lt;i data-lucide=&quot;info&quot;&gt;&lt;/i&gt;&lt;div&gt;Some useful information here.&lt;/div&gt;&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Without icon</h2></header>
+  <p class="text-muted-foreground">There&#39;s no icon wrapper class. The leading icon is any direct <code>&lt;svg&gt;</code> or <code>&lt;i&gt;</code> child. Skip it and the row reflows around the text.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/alert-1-0.html" title="Alert — Without icon 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;alert alert--neutral&quot;&gt;Heads up, your trial ends in 3 days.&lt;/div&gt;
+&lt;div class=&quot;alert alert--success&quot;&gt;Your changes have been saved successfully.&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">With heading and description</h2></header>
+  <p class="text-muted-foreground">Add <code>.alert__description</code> for a stacked layout. The heading sits above the description, the icon aligns with the heading, and the row gains breathing room. Same layout, with an intent.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/alert-2-0.html" title="Alert — With heading and description 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;alert alert--neutral&quot;&gt;
+  &lt;i data-lucide=&quot;info&quot;&gt;&lt;/i&gt;
+  &lt;div class=&quot;alert__title&quot;&gt;Alert Title&lt;/div&gt;
+  &lt;div class=&quot;alert__description&quot;&gt;Alert Description&lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+<div class="demo-block">
+  <iframe class="demo-frame" src="../demos/alert-2-1.html" title="Alert — With heading and description 2" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;alert alert--info&quot;&gt;
+  &lt;i data-lucide=&quot;info&quot;&gt;&lt;/i&gt;
+  &lt;div class=&quot;alert__title&quot;&gt;Heads up&lt;/div&gt;
+  &lt;div class=&quot;alert__description&quot;&gt;A new version is available. Refresh to load it.&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;alert alert--warning&quot;&gt;
+  &lt;i data-lucide=&quot;triangle-alert&quot;&gt;&lt;/i&gt;
+  &lt;div class=&quot;alert__title&quot;&gt;Unsaved changes&lt;/div&gt;
+  &lt;div class=&quot;alert__description&quot;&gt;Leaving this page will discard your edits.&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;alert alert--danger&quot;&gt;
+  &lt;i data-lucide=&quot;circle-x&quot;&gt;&lt;/i&gt;
+  &lt;div class=&quot;alert__title&quot;&gt;Payment failed&lt;/div&gt;
+  &lt;div class=&quot;alert__description&quot;&gt;We couldn&#39;t charge your card. Update billing details and retry.&lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Action slot</h2></header>
+  <p class="text-muted-foreground"><code>.alert__action</code> is the trailing slot. It pushes to the right on single-line alerts and centers vertically when a description is present. Drop in a button, link, or any control. Multiple actions and intent variants.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/alert-3-0.html" title="Alert — Action slot 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;alert alert--neutral&quot;&gt;
+  &lt;i data-lucide=&quot;info&quot;&gt;&lt;/i&gt;
+  &lt;div&gt;Message deleted successfully.&lt;/div&gt;
+  &lt;div class=&quot;alert__action&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;button button--neutral button--sm&quot;&gt;Undo&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+<div class="demo-block">
+  <iframe class="demo-frame" src="../demos/alert-3-1.html" title="Alert — Action slot 2" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;alert alert--warning&quot;&gt;
+  &lt;i data-lucide=&quot;triangle-alert&quot;&gt;&lt;/i&gt;
+  &lt;div&gt;Your session is about to expire.&lt;/div&gt;
+  &lt;div class=&quot;alert__action&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;button button--ghost button--neutral button--sm&quot;&gt;Stay&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;button button--neutral button--sm&quot;&gt;Extend&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;alert alert--info&quot;&gt;
+  &lt;i data-lucide=&quot;info&quot;&gt;&lt;/i&gt;
+  &lt;div class=&quot;alert__title&quot;&gt;New version available&lt;/div&gt;
+  &lt;div class=&quot;alert__description&quot;&gt;Reload to pick up the latest changes.&lt;/div&gt;
+  &lt;div class=&quot;alert__action&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;button button--primary button--sm&quot;&gt;Reload&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Dismissible</h2></header>
+  <p class="text-muted-foreground">Alert ships no special close control. Drop a <code>.button--ghost.button--neutral.button--icon-only.button--sm</code> with an X icon inside <code>.alert__action</code> and wire your own dismiss handler.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/alert-4-0.html" title="Alert — Dismissible 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;alert alert--success&quot;&gt;
+  &lt;i data-lucide=&quot;circle-check&quot;&gt;&lt;/i&gt;
+  &lt;div&gt;Your changes have been saved.&lt;/div&gt;
+  &lt;div class=&quot;alert__action&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;button button--ghost button--neutral button--icon-only button--sm&quot; aria-label=&quot;Dismiss&quot;&gt;&lt;i data-lucide=&quot;x&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;alert alert--danger&quot;&gt;
+  &lt;i data-lucide=&quot;circle-x&quot;&gt;&lt;/i&gt;
+  &lt;div class=&quot;alert__title&quot;&gt;Couldn&#39;t connect&lt;/div&gt;
+  &lt;div class=&quot;alert__description&quot;&gt;We lost contact with the server. Try again in a moment.&lt;/div&gt;
+  &lt;div class=&quot;alert__action&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;button button--ghost button--neutral button--icon-only button--sm&quot; aria-label=&quot;Dismiss&quot;&gt;&lt;i data-lucide=&quot;x&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Inline link</h2></header>
+  <p class="text-muted-foreground"><code>.alert__link</code> reads <code>--alert-link-color</code>. That resolves to primary on a neutral alert and to the intent color on tinted alerts, so the link affordance stays readable regardless of tone.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/alert-5-0.html" title="Alert — Inline link 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;alert alert--neutral&quot;&gt;&lt;i data-lucide=&quot;info&quot;&gt;&lt;/i&gt;&lt;div&gt;A neutral alert with &lt;a href=&quot;#&quot; class=&quot;alert__link&quot;&gt;a primary link&lt;/a&gt;.&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;alert alert--info&quot;&gt;&lt;i data-lucide=&quot;info&quot;&gt;&lt;/i&gt;&lt;div&gt;An info alert with &lt;a href=&quot;#&quot; class=&quot;alert__link&quot;&gt;an info-colored link&lt;/a&gt;.&lt;/div&gt;&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Customization</h2></header>
+  <p class="text-muted-foreground">These variables retune <code>.alert</code> without touching component CSS. Override on <code>.alert</code> itself, on a parent scope, or on <code>:root</code>. The cascade scopes the change. Variable Use <code>--alert-radius</code> Corner radius <code>--alert-padding-block</code> Top and bottom padding; grows when <code>.alert__description</code> is present <code>--alert-padding-inline</code> Left and right padding <code>--alert-bg</code> Background; <code>--neutral</code> sets <code>--color-surface</code>, intents set a 7% tint <code>--alert-border-width</code> Border thickness; set <code>0</code> to drop the border <code>--alert-border-color</code> Border color; <code>--neutral</code> sets <code>--color-border</code>, intents a 40% tint <code>--alert-color</code> Body text color <code>--alert-icon-color</code> Leading icon color; intents flip this to the intent color <code>--alert-link-color</code> <code>.alert__link</code> color; intents flip this to the intent color A bare <code>.alert</code> stays transparent because <code>--alert-bg</code> and <code>--alert-border-color</code> default to transparent. The tone modifier provides the visible chrome, so an alert without a tone is invisible by design.</p>
+  
+  
+</section>
+</main>
+<footer class="site-footer">Stisla MCP · <a class="link" href="https://github.com/arifjsn/stisla-mcp">GitHub</a> · MIT</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

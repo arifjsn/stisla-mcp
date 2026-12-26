@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card — Stisla MCP</title>
+<meta name="description" content="A content container with body, optional header and footer, and image regions.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("stisla-mcp-theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stisla/css@3/dist/stisla.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+@theme {
+  
+  --color-*: initial;
+
+  
+  --color-primary: oklch(0.573 0.1844 257.69);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-primary-emphasis: oklch(0.521 0.1844 257.69);
+  --color-success: oklch(0.536 0.1853 149.54);
+  --color-success-foreground: oklch(1 0 0);
+  --color-success-emphasis: oklch(0.484 0.1853 149.54);
+  --color-warning: oklch(0.7697 0.1645 70.61);
+  --color-warning-foreground: oklch(0.27 0 0);
+  --color-warning-emphasis: oklch(0.543 0.1645 70.61);
+  --color-danger: oklch(0.594 0.2229 26.82);
+  --color-danger-foreground: oklch(1 0 0);
+  --color-danger-emphasis: oklch(0.529 0.2229 26.82);
+  --color-info: oklch(0.55 0.148143 238.1044);
+  --color-info-foreground: oklch(1 0 0);
+  --color-info-emphasis: oklch(0.501 0.148143 238.1044);
+
+  
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.27 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-surface-2: oklch(0.98 0 0);
+  --color-surface-3: oklch(0.97 0 0);
+  --color-border: oklch(0.95 0 0);
+  --color-border-strong: oklch(0.93 0 0);
+  --color-muted-foreground: oklch(0.52 0 0);
+
+  
+  --color-overlay: oklch(0.155 0 0);
+  --color-overlay-foreground: oklch(0.98 0 0);
+
+  
+  --color-neutral: oklch(0.91 0 0);
+  --color-neutral-foreground: oklch(0.27 0 0); 
+
+  
+  --color-accent: oklch(0.96 0 0);
+  --color-accent-foreground: oklch(0.27 0 0);
+  --color-highlight: color-mix(in oklch, var(--color-primary) 12%, transparent);
+  --color-highlight-foreground: var(--color-primary-emphasis);
+
+  
+  --color-ring: var(--color-primary);
+
+  
+  
+  --radius: 1rem;
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+  --shadow-sm:
+    0 1px 2px 0 color-mix(in oklch, black 5%, transparent),
+    0 1px 3px 0 color-mix(in oklch, black 4%, transparent);
+  --shadow-md:
+    0 2px 6px -1px color-mix(in oklch, black 5%, transparent),
+    0 8px 16px -4px color-mix(in oklch, black 6%, transparent);
+  --shadow-lg:
+    0 4px 12px -2px color-mix(in oklch, black 6%, transparent),
+    0 16px 36px -8px color-mix(in oklch, black 9%, transparent);
+  --shadow-xl:
+    0 8px 24px -4px color-mix(in oklch, black 7%, transparent),
+    0 24px 56px -12px color-mix(in oklch, black 12%, transparent);
+
+  
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+
+  
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-overlay: 1030;
+  --z-index-modal: 1040;
+  --z-index-popover: 1050;
+  --z-index-toast: 1060;
+  --z-index-tooltip: 1070;
+
+  --transition-duration-fast: 120ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 320ms;
+}
+
+:root {
+  @variant dark {
+    --color-background: oklch(0.155 0 0);
+    --color-foreground: oklch(0.97 0 0);
+    --color-surface: oklch(0.18 0 0);
+    --color-surface-2: oklch(0.21 0 0);
+    --color-surface-3: oklch(0.23 0 0);
+    --color-border: oklch(0.25 0 0);
+    --color-border-strong: oklch(0.32 0 0);
+    --color-muted-foreground: oklch(0.72 0 0);
+    --color-neutral: oklch(0.27 0 0);
+    --color-neutral-foreground: oklch(0.97 0 0);
+    --color-accent: oklch(0.26 0 0);
+    --color-accent-foreground: oklch(0.97 0 0);
+    
+    --color-primary-emphasis: oklch(0.625 0.1844 257.69);
+    --color-success-emphasis: oklch(0.594 0.1853 149.54);
+    --color-warning-emphasis: oklch(0.663 0.1645 70.61);
+    --color-danger-emphasis: oklch(0.641 0.2229 26.82);
+    --color-info-emphasis: oklch(0.609 0.148143 238.1044);
+  }
+}
+
+
+:root {
+  --st-border-width: 1px;
+}
+
+
+@layer base {
+  body {
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+</style>
+<script src="https://unpkg.com/lucide@1.21.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stisla/vanilla@3/dist/stisla.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="min-h-screen">
+<header class="site-header">
+  <nav class="navbar navbar--block navbar--expand max-w-6xl mx-auto px-4 sm:px-6" aria-label="Main">
+    <a class="navbar__brand" href="../index.html"><i data-lucide="hexagon"></i><span>Stisla MCP</span></a>
+    <div class="navbar__menu flex items-center gap-1">
+      <ul class="navbar__nav">
+        <li><a class="navbar__button" href="../index.html#install">Install</a></li>
+        <li><a class="navbar__button" href="../index.html#tools">Tools</a></li>
+        <li><a class="navbar__button" href="../index.html#recipes">Recipes</a></li>
+        <li><a class="navbar__button" href="../components/index.html" data-state="active">Components</a></li>
+      </ul>
+      <button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-theme-toggle aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="button button--sm button--outline button--neutral" href="https://github.com/arifjsn/stisla-mcp" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+    </div>
+  </nav>
+</header>
+<main class="page max-w-4xl mx-auto p-4 sm:p-6">
+  <nav class="text-sm text-muted-foreground mb-4"><a class="link" href="index.html">← All components</a></nav>
+  <header class="page__header">
+    <div class="page__headline">
+      <h1 class="page__title">Card</h1>
+      <p class="page__description">A content container with body, optional header and footer, and image regions.</p>
+    </div>
+    <div class="page__action"><a class="button button--outline button--neutral button--sm" href="https://stisla.dev/docs/vanilla/card" target="_blank" rel="noopener">Official docs <i data-lucide="external-link"></i></a></div>
+  </header>
+  <section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Basic</h2></header>
+  <p class="text-muted-foreground">A card with just <code>.card__body</code>. Drop in a form, a stack of fields, or any block of content.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/card-0-0.html" title="Card — Basic 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;card w-full max-w-sm&quot;&gt;
+  &lt;div class=&quot;card__body&quot;&gt;
+    &lt;h5 class=&quot;card__title&quot;&gt;Sign in&lt;/h5&gt;
+    &lt;p class=&quot;card__text&quot;&gt;Welcome back. Enter your details to continue.&lt;/p&gt;
+    &lt;form class=&quot;flex flex-col gap-4 w-full mt-4&quot;&gt;
+      &lt;div class=&quot;field&quot;&gt;
+        &lt;label for=&quot;cardLoginEmail&quot; class=&quot;field__label&quot;&gt;Email&lt;/label&gt;
+        &lt;input type=&quot;email&quot; class=&quot;input&quot; id=&quot;cardLoginEmail&quot; placeholder=&quot;you@example.com&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;
+        &lt;label for=&quot;cardLoginPwd&quot; class=&quot;field__label&quot;&gt;Password&lt;/label&gt;
+        &lt;input type=&quot;password&quot; class=&quot;input&quot; id=&quot;cardLoginPwd&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;field__item&quot;&gt;
+        &lt;input class=&quot;checkbox&quot; type=&quot;checkbox&quot; id=&quot;cardLoginRemember&quot; /&gt;
+        &lt;label class=&quot;field__label&quot; for=&quot;cardLoginRemember&quot;&gt;Remember me&lt;/label&gt;
+      &lt;/div&gt;
+      &lt;button type=&quot;submit&quot; class=&quot;button button--primary&quot;&gt;Sign in&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Title, subtitle, text, links</h2></header>
+  <p class="text-muted-foreground"><code>.card__title</code> sits at a fixed font size regardless of the heading tag you pick. <code>.card__subtitle</code> reads <code>--color-muted-foreground</code> so the muted treatment is baked in and no utility is needed.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/card-1-0.html" title="Card — Title, subtitle, text, links 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;card w-72&quot;&gt;
+  &lt;div class=&quot;card__body&quot;&gt;
+    &lt;h5 class=&quot;card__title&quot;&gt;Card title&lt;/h5&gt;
+    &lt;h6 class=&quot;card__subtitle&quot;&gt;Card subtitle&lt;/h6&gt;
+    &lt;p class=&quot;card__text&quot;&gt;Some quick example text to build on the card title and make up the bulk of the card&#39;s content.&lt;/p&gt;
+    &lt;a href=&quot;#&quot; class=&quot;card__link&quot;&gt;Card link&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Images</h2></header>
+  <p class="text-muted-foreground"><code>.card__image</code> is position-aware. As the first child it rounds its top corners; as the last child it rounds the bottom. Wrap content in <code>.card__overlay</code> to sit it over the image.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/card-2-0.html" title="Card — Images 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;card w-72&quot;&gt;
+  &lt;img src=&quot;${IMG_LANDSCAPE}&quot; class=&quot;card__image&quot; alt=&quot;Mountain landscape&quot; /&gt;
+  &lt;div class=&quot;card__body&quot;&gt;
+    &lt;h5 class=&quot;card__title&quot;&gt;Image top&lt;/h5&gt;
+    &lt;p class=&quot;card__text&quot;&gt;A card with supporting text below.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;card w-72&quot;&gt;
+  &lt;img src=&quot;${IMG_OVERLAY}&quot; class=&quot;card__image&quot; alt=&quot;Forest path&quot; /&gt;
+  &lt;div class=&quot;card__overlay&quot;&gt;
+    &lt;h5 class=&quot;card__title&quot;&gt;Image overlay&lt;/h5&gt;
+    &lt;p class=&quot;card__text&quot;&gt;Supporting text laid over the image.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Header, body, footer</h2></header>
+  <p class="text-muted-foreground">The default header is transparent and inherits the card body background. The footer sits on <code>--color-surface-2</code> so the body and footer split reads without a heavy border. Wrap trailing controls in a <code>.card__action</code> slot to push them to the end of the header row.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/card-3-0.html" title="Card — Header, body, footer 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;card w-88&quot;&gt;
+  &lt;div class=&quot;card__header&quot;&gt;
+    Featured
+    &lt;div class=&quot;card__action&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button button--neutral button--sm&quot;&gt;Action&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card__body&quot;&gt;
+    &lt;h5 class=&quot;card__title&quot;&gt;Special title treatment&lt;/h5&gt;
+    &lt;p class=&quot;card__text&quot;&gt;With supporting text below as a natural lead-in to additional content.&lt;/p&gt;
+    &lt;button type=&quot;button&quot; class=&quot;button button--primary&quot;&gt;Go somewhere&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card__footer&quot;&gt;
+    &lt;span class=&quot;card__subtitle&quot;&gt;2 days ago&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Heading row</h2></header>
+  <p class="text-muted-foreground"><code>.card__heading</code> is a section sub-header for use inside the body: a title with optional trailing controls. Put the controls in a <code>.card__action</code> slot and they sit at the end of the row while the title packs to the start, the same slot the header row uses.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/card-4-0.html" title="Card — Heading row 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;card w-full max-w-sm&quot;&gt;
+  &lt;div class=&quot;card__body&quot;&gt;
+    &lt;div class=&quot;card__heading&quot;&gt;
+      &lt;span class=&quot;card__title&quot;&gt;Recent activity&lt;/span&gt;
+      &lt;div class=&quot;card__action&quot;&gt;
+        &lt;a class=&quot;card__link&quot; href=&quot;#&quot;&gt;See all&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;p class=&quot;card__text&quot;&gt;Three new comments and a deploy since your last visit.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Alternate header</h2></header>
+  <p class="text-muted-foreground">Opt the header onto <code>--color-surface-2</code> with <code>.card__header--alt</code> to mirror the footer&#39;s contrast. Composes with <code>.card__header</code>.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/card-5-0.html" title="Card — Alternate header 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;card w-full max-w-sm&quot;&gt;
+  &lt;div class=&quot;card__header&quot;&gt;Default header&lt;/div&gt;
+  &lt;div class=&quot;card__body&quot;&gt;
+    &lt;p class=&quot;card__text&quot;&gt;Header inherits the card body background.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;card w-full max-w-sm&quot;&gt;
+  &lt;div class=&quot;card__header card__header--alt&quot;&gt;Alt header&lt;/div&gt;
+  &lt;div class=&quot;card__body&quot;&gt;
+    &lt;p class=&quot;card__text&quot;&gt;Header sits on the alt surface.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Small header</h2></header>
+  <p class="text-muted-foreground">The header row defaults to a taller height. Add <code>.card__header--sm</code> to tighten it for dense layouts.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/card-6-0.html" title="Card — Small header 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;card w-72&quot;&gt;
+  &lt;div class=&quot;card__header&quot;&gt;Default header&lt;/div&gt;
+  &lt;div class=&quot;card__body&quot;&gt;
+    &lt;p class=&quot;card__text&quot;&gt;The standard header height.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;card w-72&quot;&gt;
+  &lt;div class=&quot;card__header card__header--sm&quot;&gt;Small header&lt;/div&gt;
+  &lt;div class=&quot;card__body&quot;&gt;
+    &lt;p class=&quot;card__text&quot;&gt;A tighter header for dense rows.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Customization</h2></header>
+  <p class="text-muted-foreground">These variables retune <code>.card</code> without touching component CSS. Override on <code>.card</code> itself, on a parent scope, or on <code>:root</code>. The cascade scopes the change. Variable Use <code>--card-radius</code> Corner radius <code>--card-padding-inline</code> Left and right padding, shared by header, body, and footer so their edges align <code>--card-padding-block</code> Top and bottom padding of the body <code>--card-bg</code> Background <code>--card-color</code> Text color <code>--card-border-width</code> Border thickness; set <code>0</code> to drop the border <code>--card-border-color</code> Border color <code>--card-shadow</code> Drop shadow; set to <code>none</code> for a flat, frame-only card <code>--card-header-height</code> Minimum height of the header row; <code>.card__header--sm</code> lowers it</p>
+  
+  
+</section>
+</main>
+<footer class="site-footer">Stisla MCP · <a class="link" href="https://github.com/arifjsn/stisla-mcp">GitHub</a> · MIT</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

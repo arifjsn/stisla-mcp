@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Input group — Stisla MCP</title>
+<meta name="description" content="An input paired with leading or trailing addons on one continuous surface.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("stisla-mcp-theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stisla/css@3/dist/stisla.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+@theme {
+  
+  --color-*: initial;
+
+  
+  --color-primary: oklch(0.573 0.1844 257.69);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-primary-emphasis: oklch(0.521 0.1844 257.69);
+  --color-success: oklch(0.536 0.1853 149.54);
+  --color-success-foreground: oklch(1 0 0);
+  --color-success-emphasis: oklch(0.484 0.1853 149.54);
+  --color-warning: oklch(0.7697 0.1645 70.61);
+  --color-warning-foreground: oklch(0.27 0 0);
+  --color-warning-emphasis: oklch(0.543 0.1645 70.61);
+  --color-danger: oklch(0.594 0.2229 26.82);
+  --color-danger-foreground: oklch(1 0 0);
+  --color-danger-emphasis: oklch(0.529 0.2229 26.82);
+  --color-info: oklch(0.55 0.148143 238.1044);
+  --color-info-foreground: oklch(1 0 0);
+  --color-info-emphasis: oklch(0.501 0.148143 238.1044);
+
+  
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.27 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-surface-2: oklch(0.98 0 0);
+  --color-surface-3: oklch(0.97 0 0);
+  --color-border: oklch(0.95 0 0);
+  --color-border-strong: oklch(0.93 0 0);
+  --color-muted-foreground: oklch(0.52 0 0);
+
+  
+  --color-overlay: oklch(0.155 0 0);
+  --color-overlay-foreground: oklch(0.98 0 0);
+
+  
+  --color-neutral: oklch(0.91 0 0);
+  --color-neutral-foreground: oklch(0.27 0 0); 
+
+  
+  --color-accent: oklch(0.96 0 0);
+  --color-accent-foreground: oklch(0.27 0 0);
+  --color-highlight: color-mix(in oklch, var(--color-primary) 12%, transparent);
+  --color-highlight-foreground: var(--color-primary-emphasis);
+
+  
+  --color-ring: var(--color-primary);
+
+  
+  
+  --radius: 1rem;
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+  --shadow-sm:
+    0 1px 2px 0 color-mix(in oklch, black 5%, transparent),
+    0 1px 3px 0 color-mix(in oklch, black 4%, transparent);
+  --shadow-md:
+    0 2px 6px -1px color-mix(in oklch, black 5%, transparent),
+    0 8px 16px -4px color-mix(in oklch, black 6%, transparent);
+  --shadow-lg:
+    0 4px 12px -2px color-mix(in oklch, black 6%, transparent),
+    0 16px 36px -8px color-mix(in oklch, black 9%, transparent);
+  --shadow-xl:
+    0 8px 24px -4px color-mix(in oklch, black 7%, transparent),
+    0 24px 56px -12px color-mix(in oklch, black 12%, transparent);
+
+  
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+
+  
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-overlay: 1030;
+  --z-index-modal: 1040;
+  --z-index-popover: 1050;
+  --z-index-toast: 1060;
+  --z-index-tooltip: 1070;
+
+  --transition-duration-fast: 120ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 320ms;
+}
+
+:root {
+  @variant dark {
+    --color-background: oklch(0.155 0 0);
+    --color-foreground: oklch(0.97 0 0);
+    --color-surface: oklch(0.18 0 0);
+    --color-surface-2: oklch(0.21 0 0);
+    --color-surface-3: oklch(0.23 0 0);
+    --color-border: oklch(0.25 0 0);
+    --color-border-strong: oklch(0.32 0 0);
+    --color-muted-foreground: oklch(0.72 0 0);
+    --color-neutral: oklch(0.27 0 0);
+    --color-neutral-foreground: oklch(0.97 0 0);
+    --color-accent: oklch(0.26 0 0);
+    --color-accent-foreground: oklch(0.97 0 0);
+    
+    --color-primary-emphasis: oklch(0.625 0.1844 257.69);
+    --color-success-emphasis: oklch(0.594 0.1853 149.54);
+    --color-warning-emphasis: oklch(0.663 0.1645 70.61);
+    --color-danger-emphasis: oklch(0.641 0.2229 26.82);
+    --color-info-emphasis: oklch(0.609 0.148143 238.1044);
+  }
+}
+
+
+:root {
+  --st-border-width: 1px;
+}
+
+
+@layer base {
+  body {
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+</style>
+<script src="https://unpkg.com/lucide@1.21.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stisla/vanilla@3/dist/stisla.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="min-h-screen">
+<header class="site-header">
+  <nav class="navbar navbar--block navbar--expand max-w-6xl mx-auto px-4 sm:px-6" aria-label="Main">
+    <a class="navbar__brand" href="../index.html"><i data-lucide="hexagon"></i><span>Stisla MCP</span></a>
+    <div class="navbar__menu flex items-center gap-1">
+      <ul class="navbar__nav">
+        <li><a class="navbar__button" href="../index.html#install">Install</a></li>
+        <li><a class="navbar__button" href="../index.html#tools">Tools</a></li>
+        <li><a class="navbar__button" href="../index.html#recipes">Recipes</a></li>
+        <li><a class="navbar__button" href="../components/index.html" data-state="active">Components</a></li>
+      </ul>
+      <button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-theme-toggle aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="button button--sm button--outline button--neutral" href="https://github.com/arifjsn/stisla-mcp" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+    </div>
+  </nav>
+</header>
+<main class="page max-w-4xl mx-auto p-4 sm:p-6">
+  <nav class="text-sm text-muted-foreground mb-4"><a class="link" href="index.html">← All components</a></nav>
+  <header class="page__header">
+    <div class="page__headline">
+      <h1 class="page__title">Input group</h1>
+      <p class="page__description">An input paired with leading or trailing addons on one continuous surface.</p>
+    </div>
+    <div class="page__action"><a class="button button--outline button--neutral button--sm" href="https://stisla.dev/docs/vanilla/input-group" target="_blank" rel="noopener">Official docs <i data-lucide="external-link"></i></a></div>
+  </header>
+  <section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Basic</h2></header>
+  <p class="text-muted-foreground">Wrap an addon and a field (<code>.input</code>, <code>.select</code>, or <code>.textarea</code>) in <code>.input-group</code>. The addon sits flush against the input on a shared surface, with a single focus state on the wrapper.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/input-group-0-0.html" title="Input group — Basic 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;input-group max-w-sm&quot;&gt;
+  &lt;span class=&quot;input-group__text&quot;&gt;https://&lt;/span&gt;
+  &lt;input type=&quot;text&quot; class=&quot;input&quot; placeholder=&quot;example.com&quot; /&gt;
+&lt;/div&gt;
+&lt;div class=&quot;input-group max-w-sm&quot;&gt;
+  &lt;input type=&quot;text&quot; class=&quot;input&quot; placeholder=&quot;yourname&quot; /&gt;
+  &lt;span class=&quot;input-group__text&quot;&gt;@company.com&lt;/span&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Icon</h2></header>
+  <p class="text-muted-foreground">Drop an icon into <code>.input-group__text</code> for a leading or trailing glyph. The addon stays transparent so the icon reads against the wrapper.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/input-group-1-0.html" title="Input group — Icon 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;input-group max-w-sm&quot;&gt;
+  &lt;span class=&quot;input-group__text&quot;&gt;&lt;i data-lucide=&quot;search&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+  &lt;input type=&quot;search&quot; class=&quot;input&quot; placeholder=&quot;Search&quot; /&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Sizes</h2></header>
+  <p class="text-muted-foreground">Add <code>.input-group--sm</code> or <code>.input-group--lg</code> on the wrapper and the matching size modifier on the field child (e.g. <code>.input--sm</code>) to scale every member together.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/input-group-2-0.html" title="Input group — Sizes 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;input-group input-group--sm max-w-sm&quot;&gt;
+  &lt;span class=&quot;input-group__text&quot;&gt;&lt;i data-lucide=&quot;at-sign&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+  &lt;input type=&quot;text&quot; class=&quot;input input--sm&quot; placeholder=&quot;Small&quot; /&gt;
+&lt;/div&gt;
+&lt;div class=&quot;input-group max-w-sm&quot;&gt;
+  &lt;span class=&quot;input-group__text&quot;&gt;&lt;i data-lucide=&quot;at-sign&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+  &lt;input type=&quot;text&quot; class=&quot;input&quot; placeholder=&quot;Default&quot; /&gt;
+&lt;/div&gt;
+&lt;div class=&quot;input-group input-group--lg max-w-sm&quot;&gt;
+  &lt;span class=&quot;input-group__text&quot;&gt;&lt;i data-lucide=&quot;at-sign&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+  &lt;input type=&quot;text&quot; class=&quot;input input--lg&quot; placeholder=&quot;Large&quot; /&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">With button</h2></header>
+  <p class="text-muted-foreground">A button slot sits inset inside the wrapper with its own concentric radius, reading as a chip floating in the field. Pair the button size with the wrapper size; retune the inset with <code>--input-group-inset</code>. Pair the button size with the wrapper size so the chip&#39;s text fits its chip: <code>.input-group--sm</code> + <code>.button--sm</code>, default + default, <code>.input-group--lg</code> + <code>.button--lg</code>.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/input-group-3-0.html" title="Input group — With button 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;input-group max-w-sm&quot;&gt;
+  &lt;input type=&quot;search&quot; class=&quot;input&quot; placeholder=&quot;Search&quot; /&gt;
+  &lt;button type=&quot;button&quot; class=&quot;button button--primary&quot;&gt;Go&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class=&quot;input-group max-w-sm&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot;&gt;Copy&lt;/button&gt;
+  &lt;input type=&quot;text&quot; class=&quot;input&quot; value=&quot;https://stisla.dev&quot; readonly /&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+<div class="demo-block">
+  <iframe class="demo-frame" src="../demos/input-group-3-1.html" title="Input group — With button 2" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;input-group input-group--sm max-w-sm&quot;&gt;
+  &lt;input type=&quot;search&quot; class=&quot;input input--sm&quot; placeholder=&quot;Small&quot; /&gt;
+  &lt;button type=&quot;button&quot; class=&quot;button button--sm button--primary&quot;&gt;Go&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class=&quot;input-group max-w-sm&quot;&gt;
+  &lt;input type=&quot;search&quot; class=&quot;input&quot; placeholder=&quot;Default&quot; /&gt;
+  &lt;button type=&quot;button&quot; class=&quot;button button--primary&quot;&gt;Go&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class=&quot;input-group input-group--lg max-w-sm&quot;&gt;
+  &lt;input type=&quot;search&quot; class=&quot;input input--lg&quot; placeholder=&quot;Large&quot; /&gt;
+  &lt;button type=&quot;button&quot; class=&quot;button button--lg button--primary&quot;&gt;Go&lt;/button&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Select</h2></header>
+  <p class="text-muted-foreground">A <code>&lt;select class=&quot;select&quot;&gt;</code> stands in for the input. The wrapper strips its border the same way it does for <code>.input</code>.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/input-group-4-0.html" title="Input group — Select 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;input-group max-w-sm&quot;&gt;
+  &lt;select class=&quot;select max-w-22&quot; aria-label=&quot;Currency&quot;&gt;
+    &lt;option selected&gt;USD&lt;/option&gt;
+    &lt;option&gt;EUR&lt;/option&gt;
+    &lt;option&gt;GBP&lt;/option&gt;
+    &lt;option&gt;JPY&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;input type=&quot;number&quot; class=&quot;input&quot; placeholder=&quot;Amount&quot; /&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Labelled select</h2></header>
+  <p class="text-muted-foreground">Lead with a text or icon addon and let the select stand in for the input. Reads as a labelled chooser, no separate field needed.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/input-group-5-0.html" title="Input group — Labelled select 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;input-group max-w-sm&quot;&gt;
+  &lt;label class=&quot;input-group__text&quot; for=&quot;currencyOnly&quot;&gt;Currency&lt;/label&gt;
+  &lt;select class=&quot;select&quot; id=&quot;currencyOnly&quot;&gt;
+    &lt;option selected&gt;USD&lt;/option&gt;
+    &lt;option&gt;EUR&lt;/option&gt;
+    &lt;option&gt;GBP&lt;/option&gt;
+    &lt;option&gt;JPY&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;
+&lt;div class=&quot;input-group max-w-sm&quot;&gt;
+  &lt;span class=&quot;input-group__text&quot;&gt;&lt;i data-lucide=&quot;globe&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+  &lt;select class=&quot;select&quot; aria-label=&quot;Language&quot;&gt;
+    &lt;option selected&gt;English&lt;/option&gt;
+    &lt;option&gt;Bahasa Indonesia&lt;/option&gt;
+    &lt;option&gt;日本語&lt;/option&gt;
+    &lt;option&gt;Deutsch&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">With select</h2></header>
+  <p class="text-muted-foreground">Mix a text addon and a select on opposite sides for a labelled, scoped input.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/input-group-6-0.html" title="Input group — With select 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;input-group max-w-sm&quot;&gt;
+  &lt;label class=&quot;input-group__text&quot; for=&quot;amountCurrency&quot;&gt;$&lt;/label&gt;
+  &lt;input type=&quot;number&quot; class=&quot;input&quot; id=&quot;amountCurrency&quot; placeholder=&quot;Amount&quot; /&gt;
+  &lt;select class=&quot;select max-w-22&quot; aria-label=&quot;Currency&quot;&gt;
+    &lt;option selected&gt;USD&lt;/option&gt;
+    &lt;option&gt;EUR&lt;/option&gt;
+    &lt;option&gt;GBP&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Multiple addons</h2></header>
+  <p class="text-muted-foreground">Stack more than one addon on the same side. They share the surface and read as one phrase.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/input-group-7-0.html" title="Input group — Multiple addons 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;input-group max-w-sm&quot;&gt;
+  &lt;span class=&quot;input-group__text&quot;&gt;$&lt;/span&gt;
+  &lt;span class=&quot;input-group__text&quot;&gt;0.00&lt;/span&gt;
+  &lt;input type=&quot;text&quot; class=&quot;input&quot; /&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Textarea</h2></header>
+  <p class="text-muted-foreground">A textarea grows past the default height and the wrapper grows with it. Addons hold to their top edge.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/input-group-8-0.html" title="Input group — Textarea 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;input-group max-w-sm&quot;&gt;
+  &lt;span class=&quot;input-group__text&quot;&gt;&lt;i data-lucide=&quot;message-square&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+  &lt;textarea class=&quot;textarea&quot; rows=&quot;3&quot; placeholder=&quot;Leave a note&quot;&gt;&lt;/textarea&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Validation</h2></header>
+  <p class="text-muted-foreground">An invalid child paints the wrapper red. Set <code>aria-invalid=&quot;true&quot;</code> for server-rendered errors, or pair <code>required</code> with <code>:user-invalid</code> for native validation after the first touch.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/input-group-9-0.html" title="Input group — Validation 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;input-group max-w-sm&quot;&gt;
+  &lt;span class=&quot;input-group__text&quot;&gt;&lt;i data-lucide=&quot;at-sign&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+  &lt;input type=&quot;email&quot; class=&quot;input&quot; value=&quot;not-an-email&quot; aria-invalid=&quot;true&quot; /&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Disabled</h2></header>
+  <p class="text-muted-foreground">Disable the input directly; the wrapper dims with it via its opacity, no extra class on the group.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/input-group-10-0.html" title="Input group — Disabled 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;input-group max-w-sm&quot;&gt;
+  &lt;span class=&quot;input-group__text&quot;&gt;https://&lt;/span&gt;
+  &lt;input type=&quot;text&quot; class=&quot;input&quot; value=&quot;example.com&quot; disabled /&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Customization</h2></header>
+  <p class="text-muted-foreground">These variables retune <code>.input-group</code> without touching component CSS. Override on the wrapper, a parent scope, or <code>:root</code>. Variable Use <code>--input-group-radius</code> Wrapper corner radius; the sm and lg variants reassign this <code>--input-group-height</code> Wrapper height; the sm and lg variants reassign this <code>--input-group-bg</code> Wrapper background <code>--input-group-border-width</code> Wrapper border thickness <code>--input-group-border-color</code> Wrapper border color <code>--input-group-padding-inline</code> Addon horizontal padding; matches the field child&#39;s inline padding so an addon&#39;s text baseline aligns with the input&#39;s <code>--input-group-inset</code> Margin around an inline <code>.button</code> child; its height becomes wrapper height − 2 × inset and its radius wrapper radius − inset for concentric corners <code>--input-group-addon-color</code> Addon text and icon color</p>
+  
+  
+</section>
+</main>
+<footer class="site-footer">Stisla MCP · <a class="link" href="https://github.com/arifjsn/stisla-mcp">GitHub</a> · MIT</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

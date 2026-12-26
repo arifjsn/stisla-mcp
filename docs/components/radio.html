@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio — Stisla MCP</title>
+<meta name="description" content="A native radio input styled as a small round dot.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("stisla-mcp-theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stisla/css@3/dist/stisla.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+@theme {
+  
+  --color-*: initial;
+
+  
+  --color-primary: oklch(0.573 0.1844 257.69);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-primary-emphasis: oklch(0.521 0.1844 257.69);
+  --color-success: oklch(0.536 0.1853 149.54);
+  --color-success-foreground: oklch(1 0 0);
+  --color-success-emphasis: oklch(0.484 0.1853 149.54);
+  --color-warning: oklch(0.7697 0.1645 70.61);
+  --color-warning-foreground: oklch(0.27 0 0);
+  --color-warning-emphasis: oklch(0.543 0.1645 70.61);
+  --color-danger: oklch(0.594 0.2229 26.82);
+  --color-danger-foreground: oklch(1 0 0);
+  --color-danger-emphasis: oklch(0.529 0.2229 26.82);
+  --color-info: oklch(0.55 0.148143 238.1044);
+  --color-info-foreground: oklch(1 0 0);
+  --color-info-emphasis: oklch(0.501 0.148143 238.1044);
+
+  
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.27 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-surface-2: oklch(0.98 0 0);
+  --color-surface-3: oklch(0.97 0 0);
+  --color-border: oklch(0.95 0 0);
+  --color-border-strong: oklch(0.93 0 0);
+  --color-muted-foreground: oklch(0.52 0 0);
+
+  
+  --color-overlay: oklch(0.155 0 0);
+  --color-overlay-foreground: oklch(0.98 0 0);
+
+  
+  --color-neutral: oklch(0.91 0 0);
+  --color-neutral-foreground: oklch(0.27 0 0); 
+
+  
+  --color-accent: oklch(0.96 0 0);
+  --color-accent-foreground: oklch(0.27 0 0);
+  --color-highlight: color-mix(in oklch, var(--color-primary) 12%, transparent);
+  --color-highlight-foreground: var(--color-primary-emphasis);
+
+  
+  --color-ring: var(--color-primary);
+
+  
+  
+  --radius: 1rem;
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+  --shadow-sm:
+    0 1px 2px 0 color-mix(in oklch, black 5%, transparent),
+    0 1px 3px 0 color-mix(in oklch, black 4%, transparent);
+  --shadow-md:
+    0 2px 6px -1px color-mix(in oklch, black 5%, transparent),
+    0 8px 16px -4px color-mix(in oklch, black 6%, transparent);
+  --shadow-lg:
+    0 4px 12px -2px color-mix(in oklch, black 6%, transparent),
+    0 16px 36px -8px color-mix(in oklch, black 9%, transparent);
+  --shadow-xl:
+    0 8px 24px -4px color-mix(in oklch, black 7%, transparent),
+    0 24px 56px -12px color-mix(in oklch, black 12%, transparent);
+
+  
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+
+  
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-overlay: 1030;
+  --z-index-modal: 1040;
+  --z-index-popover: 1050;
+  --z-index-toast: 1060;
+  --z-index-tooltip: 1070;
+
+  --transition-duration-fast: 120ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 320ms;
+}
+
+:root {
+  @variant dark {
+    --color-background: oklch(0.155 0 0);
+    --color-foreground: oklch(0.97 0 0);
+    --color-surface: oklch(0.18 0 0);
+    --color-surface-2: oklch(0.21 0 0);
+    --color-surface-3: oklch(0.23 0 0);
+    --color-border: oklch(0.25 0 0);
+    --color-border-strong: oklch(0.32 0 0);
+    --color-muted-foreground: oklch(0.72 0 0);
+    --color-neutral: oklch(0.27 0 0);
+    --color-neutral-foreground: oklch(0.97 0 0);
+    --color-accent: oklch(0.26 0 0);
+    --color-accent-foreground: oklch(0.97 0 0);
+    
+    --color-primary-emphasis: oklch(0.625 0.1844 257.69);
+    --color-success-emphasis: oklch(0.594 0.1853 149.54);
+    --color-warning-emphasis: oklch(0.663 0.1645 70.61);
+    --color-danger-emphasis: oklch(0.641 0.2229 26.82);
+    --color-info-emphasis: oklch(0.609 0.148143 238.1044);
+  }
+}
+
+
+:root {
+  --st-border-width: 1px;
+}
+
+
+@layer base {
+  body {
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+</style>
+<script src="https://unpkg.com/lucide@1.21.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stisla/vanilla@3/dist/stisla.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="min-h-screen">
+<header class="site-header">
+  <nav class="navbar navbar--block navbar--expand max-w-6xl mx-auto px-4 sm:px-6" aria-label="Main">
+    <a class="navbar__brand" href="../index.html"><i data-lucide="hexagon"></i><span>Stisla MCP</span></a>
+    <div class="navbar__menu flex items-center gap-1">
+      <ul class="navbar__nav">
+        <li><a class="navbar__button" href="../index.html#install">Install</a></li>
+        <li><a class="navbar__button" href="../index.html#tools">Tools</a></li>
+        <li><a class="navbar__button" href="../index.html#recipes">Recipes</a></li>
+        <li><a class="navbar__button" href="../components/index.html" data-state="active">Components</a></li>
+      </ul>
+      <button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-theme-toggle aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="button button--sm button--outline button--neutral" href="https://github.com/arifjsn/stisla-mcp" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+    </div>
+  </nav>
+</header>
+<main class="page max-w-4xl mx-auto p-4 sm:p-6">
+  <nav class="text-sm text-muted-foreground mb-4"><a class="link" href="index.html">← All components</a></nav>
+  <header class="page__header">
+    <div class="page__headline">
+      <h1 class="page__title">Radio</h1>
+      <p class="page__description">A native radio input styled as a small round dot.</p>
+    </div>
+    <div class="page__action"><a class="button button--outline button--neutral button--sm" href="https://stisla.dev/docs/vanilla/radio" target="_blank" rel="noopener">Official docs <i data-lucide="external-link"></i></a></div>
+  </header>
+  <section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Basic</h2></header>
+  <p class="text-muted-foreground">Add <code>.radio</code> to the input. Wrap each input + label pair in <code>.field__item</code> inside a <code>.field</code>, and give every radio in the group a shared <code>name</code> so the browser handles single-selection.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/radio-0-0.html" title="Radio — Basic 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field w-auto max-w-96&quot;&gt;
+  &lt;div class=&quot;field__item&quot;&gt;
+    &lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;defaultRadio&quot; id=&quot;defaultRadio1&quot; checked /&gt;
+    &lt;label class=&quot;field__label&quot; for=&quot;defaultRadio1&quot;&gt;First option&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field__item&quot;&gt;
+    &lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;defaultRadio&quot; id=&quot;defaultRadio2&quot; /&gt;
+    &lt;label class=&quot;field__label&quot; for=&quot;defaultRadio2&quot;&gt;Second option&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field__item&quot;&gt;
+    &lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;defaultRadio&quot; id=&quot;defaultRadio3&quot; /&gt;
+    &lt;label class=&quot;field__label&quot; for=&quot;defaultRadio3&quot;&gt;Third option&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Inline</h2></header>
+  <p class="text-muted-foreground">Add <code>.field--inline</code> on the field root to lay items on one row with wrap.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/radio-1-0.html" title="Radio — Inline 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field field--inline w-auto&quot;&gt;
+  &lt;div class=&quot;field__item&quot;&gt;
+    &lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;inlineRadio&quot; id=&quot;inlineRadio1&quot; checked /&gt;
+    &lt;label class=&quot;field__label&quot; for=&quot;inlineRadio1&quot;&gt;One&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field__item&quot;&gt;
+    &lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;inlineRadio&quot; id=&quot;inlineRadio2&quot; /&gt;
+    &lt;label class=&quot;field__label&quot; for=&quot;inlineRadio2&quot;&gt;Two&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field__item&quot;&gt;
+    &lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;inlineRadio&quot; id=&quot;inlineRadio3&quot; /&gt;
+    &lt;label class=&quot;field__label&quot; for=&quot;inlineRadio3&quot;&gt;Three&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Reverse</h2></header>
+  <p class="text-muted-foreground">Add <code>.field__item--reverse</code> to flip the label to the start and the input to the end.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/radio-2-0.html" title="Radio — Reverse 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field w-auto max-w-96&quot;&gt;
+  &lt;div class=&quot;field__item field__item--reverse&quot;&gt;
+    &lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;reverseRadio&quot; id=&quot;reverseRadio&quot; checked /&gt;
+    &lt;label class=&quot;field__label&quot; for=&quot;reverseRadio&quot;&gt;Reversed radio&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Disabled</h2></header>
+  <p class="text-muted-foreground">Add <code>disabled</code> to dim the input and its label, and block interaction.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/radio-3-0.html" title="Radio — Disabled 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field w-auto max-w-96&quot;&gt;
+  &lt;div class=&quot;field__item&quot;&gt;
+    &lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;disabledRadio&quot; id=&quot;disabledRadio1&quot; disabled /&gt;
+    &lt;label class=&quot;field__label&quot; for=&quot;disabledRadio1&quot;&gt;Disabled radio&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field__item&quot;&gt;
+    &lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;disabledRadio&quot; id=&quot;disabledRadio2&quot; checked disabled /&gt;
+    &lt;label class=&quot;field__label&quot; for=&quot;disabledRadio2&quot;&gt;Disabled, selected&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Browser validation</h2></header>
+  <p class="text-muted-foreground">Pair <code>required</code> on any radio in the group with <code>:user-invalid</code>. The browser fires it after a submit attempt, and clears it once any radio in the group is selected.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/radio-4-0.html" title="Radio — Browser validation 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;form class=&quot;flex flex-col gap-3 max-w-96&quot; onsubmit=&quot;event.preventDefault()&quot;&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;div class=&quot;field__item&quot;&gt;
+      &lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;reqPlan&quot; id=&quot;reqPlanBasic&quot; required /&gt;
+      &lt;label class=&quot;field__label&quot; for=&quot;reqPlanBasic&quot;&gt;Basic plan&lt;/label&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;field__item&quot;&gt;
+      &lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;reqPlan&quot; id=&quot;reqPlanPro&quot; required /&gt;
+      &lt;label class=&quot;field__label&quot; for=&quot;reqPlanPro&quot;&gt;Pro plan&lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;submit&quot; class=&quot;button button--primary self-start&quot;&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Server validation</h2></header>
+  <p class="text-muted-foreground">Set <code>aria-invalid=&quot;true&quot;</code> from your form library. The attribute is sticky; Stisla just paints the red while it&#39;s present. The selected variant shows both signals at once.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/radio-5-0.html" title="Radio — Server validation 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field w-auto max-w-96&quot;&gt;
+  &lt;div class=&quot;field__item&quot;&gt;
+    &lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;srvPlan&quot; id=&quot;srvPlanBasic&quot; aria-invalid=&quot;true&quot; /&gt;
+    &lt;label class=&quot;field__label&quot; for=&quot;srvPlanBasic&quot;&gt;Basic plan&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field__item&quot;&gt;
+    &lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;srvPlan&quot; id=&quot;srvPlanPro&quot; aria-invalid=&quot;true&quot; checked /&gt;
+    &lt;label class=&quot;field__label&quot; for=&quot;srvPlanPro&quot;&gt;Pro plan (selected, still flagged)&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Without labels</h2></header>
+  <p class="text-muted-foreground">Drop the <code>.field__item</code> wrapper for a bare <code>.radio</code>. Always pair with an <code>aria-label</code>.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/radio-6-0.html" title="Radio — Without labels 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;bareRadio&quot; aria-label=&quot;Bare radio&quot; /&gt;
+&lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;bareRadio&quot; aria-label=&quot;Bare radio, selected&quot; checked /&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Customization</h2></header>
+  <p class="text-muted-foreground">These variables retune <code>.radio</code> without touching component CSS. Override on the input, a parent scope, or <code>:root</code>. Variable Use <code>--radio-size</code> Dot diameter <code>--radio-bg</code> Unchecked background <code>--radio-border-width</code> Border thickness <code>--radio-border-color</code> Unchecked border; validation hooks flip this to the danger token <code>--radio-bg-checked</code> Selected background <code>--radio-indicator</code> Dot SVG painted over the selected fill; the fill is a literal because <code>data:</code> URLs can&#39;t read CSS vars, so recolor by replacing the URL</p>
+  
+  
+</section>
+</main>
+<footer class="site-footer">Stisla MCP · <a class="link" href="https://github.com/arifjsn/stisla-mcp">GitHub</a> · MIT</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

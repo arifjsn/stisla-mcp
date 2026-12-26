@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabs — Stisla MCP</title>
+<meta name="description" content="A content-panel switcher: the active trigger paints with the highlight over a muted rail.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("stisla-mcp-theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stisla/css@3/dist/stisla.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+@theme {
+  
+  --color-*: initial;
+
+  
+  --color-primary: oklch(0.573 0.1844 257.69);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-primary-emphasis: oklch(0.521 0.1844 257.69);
+  --color-success: oklch(0.536 0.1853 149.54);
+  --color-success-foreground: oklch(1 0 0);
+  --color-success-emphasis: oklch(0.484 0.1853 149.54);
+  --color-warning: oklch(0.7697 0.1645 70.61);
+  --color-warning-foreground: oklch(0.27 0 0);
+  --color-warning-emphasis: oklch(0.543 0.1645 70.61);
+  --color-danger: oklch(0.594 0.2229 26.82);
+  --color-danger-foreground: oklch(1 0 0);
+  --color-danger-emphasis: oklch(0.529 0.2229 26.82);
+  --color-info: oklch(0.55 0.148143 238.1044);
+  --color-info-foreground: oklch(1 0 0);
+  --color-info-emphasis: oklch(0.501 0.148143 238.1044);
+
+  
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.27 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-surface-2: oklch(0.98 0 0);
+  --color-surface-3: oklch(0.97 0 0);
+  --color-border: oklch(0.95 0 0);
+  --color-border-strong: oklch(0.93 0 0);
+  --color-muted-foreground: oklch(0.52 0 0);
+
+  
+  --color-overlay: oklch(0.155 0 0);
+  --color-overlay-foreground: oklch(0.98 0 0);
+
+  
+  --color-neutral: oklch(0.91 0 0);
+  --color-neutral-foreground: oklch(0.27 0 0); 
+
+  
+  --color-accent: oklch(0.96 0 0);
+  --color-accent-foreground: oklch(0.27 0 0);
+  --color-highlight: color-mix(in oklch, var(--color-primary) 12%, transparent);
+  --color-highlight-foreground: var(--color-primary-emphasis);
+
+  
+  --color-ring: var(--color-primary);
+
+  
+  
+  --radius: 1rem;
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+  --shadow-sm:
+    0 1px 2px 0 color-mix(in oklch, black 5%, transparent),
+    0 1px 3px 0 color-mix(in oklch, black 4%, transparent);
+  --shadow-md:
+    0 2px 6px -1px color-mix(in oklch, black 5%, transparent),
+    0 8px 16px -4px color-mix(in oklch, black 6%, transparent);
+  --shadow-lg:
+    0 4px 12px -2px color-mix(in oklch, black 6%, transparent),
+    0 16px 36px -8px color-mix(in oklch, black 9%, transparent);
+  --shadow-xl:
+    0 8px 24px -4px color-mix(in oklch, black 7%, transparent),
+    0 24px 56px -12px color-mix(in oklch, black 12%, transparent);
+
+  
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+
+  
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-overlay: 1030;
+  --z-index-modal: 1040;
+  --z-index-popover: 1050;
+  --z-index-toast: 1060;
+  --z-index-tooltip: 1070;
+
+  --transition-duration-fast: 120ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 320ms;
+}
+
+:root {
+  @variant dark {
+    --color-background: oklch(0.155 0 0);
+    --color-foreground: oklch(0.97 0 0);
+    --color-surface: oklch(0.18 0 0);
+    --color-surface-2: oklch(0.21 0 0);
+    --color-surface-3: oklch(0.23 0 0);
+    --color-border: oklch(0.25 0 0);
+    --color-border-strong: oklch(0.32 0 0);
+    --color-muted-foreground: oklch(0.72 0 0);
+    --color-neutral: oklch(0.27 0 0);
+    --color-neutral-foreground: oklch(0.97 0 0);
+    --color-accent: oklch(0.26 0 0);
+    --color-accent-foreground: oklch(0.97 0 0);
+    
+    --color-primary-emphasis: oklch(0.625 0.1844 257.69);
+    --color-success-emphasis: oklch(0.594 0.1853 149.54);
+    --color-warning-emphasis: oklch(0.663 0.1645 70.61);
+    --color-danger-emphasis: oklch(0.641 0.2229 26.82);
+    --color-info-emphasis: oklch(0.609 0.148143 238.1044);
+  }
+}
+
+
+:root {
+  --st-border-width: 1px;
+}
+
+
+@layer base {
+  body {
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+</style>
+<script src="https://unpkg.com/lucide@1.21.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stisla/vanilla@3/dist/stisla.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="min-h-screen">
+<header class="site-header">
+  <nav class="navbar navbar--block navbar--expand max-w-6xl mx-auto px-4 sm:px-6" aria-label="Main">
+    <a class="navbar__brand" href="../index.html"><i data-lucide="hexagon"></i><span>Stisla MCP</span></a>
+    <div class="navbar__menu flex items-center gap-1">
+      <ul class="navbar__nav">
+        <li><a class="navbar__button" href="../index.html#install">Install</a></li>
+        <li><a class="navbar__button" href="../index.html#tools">Tools</a></li>
+        <li><a class="navbar__button" href="../index.html#recipes">Recipes</a></li>
+        <li><a class="navbar__button" href="../components/index.html" data-state="active">Components</a></li>
+      </ul>
+      <button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-theme-toggle aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="button button--sm button--outline button--neutral" href="https://github.com/arifjsn/stisla-mcp" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+    </div>
+  </nav>
+</header>
+<main class="page max-w-4xl mx-auto p-4 sm:p-6">
+  <nav class="text-sm text-muted-foreground mb-4"><a class="link" href="index.html">← All components</a></nav>
+  <header class="page__header">
+    <div class="page__headline">
+      <h1 class="page__title">Tabs</h1>
+      <p class="page__description">A content-panel switcher: the active trigger paints with the highlight over a muted rail.</p>
+    </div>
+    <div class="page__action"><a class="button button--outline button--neutral button--sm" href="https://stisla.dev/docs/vanilla/tabs" target="_blank" rel="noopener">Official docs <i data-lucide="external-link"></i></a></div>
+  </header>
+  <section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Basic</h2></header>
+  <p class="text-muted-foreground">State lives in <code>data-state=&quot;active|inactive&quot;</code> on triggers and panels. Add <code>data-stisla-tabs</code> to the root and the <code>@stisla/vanilla</code> layer wires the ARIA, roving tabindex, and arrow-key navigation from your <code>data-value</code>s. Pair each <code>.tabs__trigger</code> with a <code>.tabs__panel</code> by <code>data-value</code>. The active trigger rises out of the rail as a pill; only the active panel shows. The demos below are live.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/tabs-0-0.html" title="Tabs — Basic 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;tabs tabs--block&quot; data-stisla-tabs&gt;
+  &lt;div class=&quot;tabs__list&quot; role=&quot;tablist&quot;&gt;
+    &lt;button class=&quot;tabs__trigger&quot; data-state=&quot;active&quot; data-value=&quot;overview&quot;&gt;Overview&lt;/button&gt;
+    &lt;button class=&quot;tabs__trigger&quot; data-state=&quot;inactive&quot; data-value=&quot;activity&quot;&gt;Activity&lt;/button&gt;
+    &lt;button class=&quot;tabs__trigger&quot; data-state=&quot;inactive&quot; data-value=&quot;settings&quot;&gt;Settings&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;tabs__panel&quot; data-state=&quot;active&quot; data-value=&quot;overview&quot;&gt;&lt;p&gt;The overview pane gives you the big picture: at-a-glance metrics and recent changes.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;tabs__panel&quot; data-state=&quot;inactive&quot; data-value=&quot;activity&quot;&gt;&lt;p&gt;Activity log lists every recent event in reverse chronological order.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;tabs__panel&quot; data-state=&quot;inactive&quot; data-value=&quot;settings&quot;&gt;&lt;p&gt;Settings content lives here: name, preferences, integrations.&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Keyboard</h2></header>
+  <p class="text-muted-foreground">Tabs follow the WAI-ARIA tabs pattern with a roving <code>tabindex</code>. Only the active trigger is in the tab order; arrow keys move focus along the list. Tab : focus the active trigger (or leave the list if a trigger is already focused) ArrowRight / ArrowLeft : move focus through enabled triggers (wraps). ArrowDown / ArrowUp in vertical mode. Home / End : focus the first / last enabled trigger Enter / Space : activate the focused trigger (only needed in manual activation mode) Automatic activation (the default) commits the focused trigger as soon as arrow keys move focus. Manual mode decouples them; see the Manual activation section below.</p>
+  
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">With icons</h2></header>
+  <p class="text-muted-foreground">Drop an <code>&lt;i&gt;</code> next to the label. Icons scale with the trigger&#39;s font-size (1em).</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/tabs-2-0.html" title="Tabs — With icons 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;tabs tabs--block&quot; data-stisla-tabs&gt;
+  &lt;div class=&quot;tabs__list&quot; role=&quot;tablist&quot;&gt;
+    &lt;button class=&quot;tabs__trigger&quot; data-state=&quot;active&quot; data-value=&quot;inbox&quot;&gt;&lt;i data-lucide=&quot;inbox&quot;&gt;&lt;/i&gt; Inbox&lt;/button&gt;
+    &lt;button class=&quot;tabs__trigger&quot; data-state=&quot;inactive&quot; data-value=&quot;drafts&quot;&gt;&lt;i data-lucide=&quot;file-text&quot;&gt;&lt;/i&gt; Drafts&lt;/button&gt;
+    &lt;button class=&quot;tabs__trigger&quot; data-state=&quot;inactive&quot; data-value=&quot;sent&quot;&gt;&lt;i data-lucide=&quot;send&quot;&gt;&lt;/i&gt; Sent&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;tabs__panel&quot; data-state=&quot;active&quot; data-value=&quot;inbox&quot;&gt;&lt;p&gt;3 unread messages.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;tabs__panel&quot; data-state=&quot;inactive&quot; data-value=&quot;drafts&quot;&gt;&lt;p&gt;1 draft saved.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;tabs__panel&quot; data-state=&quot;inactive&quot; data-value=&quot;sent&quot;&gt;&lt;p&gt;Last sent 2 hours ago.&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Vertical</h2></header>
+  <p class="text-muted-foreground">Add <code>.tabs--vertical</code> to flip the layout: the rail becomes a column on the inline-start side and panels fill the remaining row.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/tabs-3-0.html" title="Tabs — Vertical 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;tabs tabs--vertical tabs--block&quot; data-stisla-tabs&gt;
+  &lt;div class=&quot;tabs__list&quot; role=&quot;tablist&quot;&gt;
+    &lt;button class=&quot;tabs__trigger&quot; data-state=&quot;active&quot; data-value=&quot;account&quot;&gt;&lt;i data-lucide=&quot;user&quot;&gt;&lt;/i&gt; Account&lt;/button&gt;
+    &lt;button class=&quot;tabs__trigger&quot; data-state=&quot;inactive&quot; data-value=&quot;billing&quot;&gt;&lt;i data-lucide=&quot;credit-card&quot;&gt;&lt;/i&gt; Billing&lt;/button&gt;
+    &lt;button class=&quot;tabs__trigger&quot; data-state=&quot;inactive&quot; data-value=&quot;team&quot;&gt;&lt;i data-lucide=&quot;users&quot;&gt;&lt;/i&gt; Team&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;tabs__panel&quot; data-state=&quot;active&quot; data-value=&quot;account&quot;&gt;&lt;p&gt;Your account details and profile.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;tabs__panel&quot; data-state=&quot;inactive&quot; data-value=&quot;billing&quot;&gt;&lt;p&gt;Plan, invoices, and payment methods.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;tabs__panel&quot; data-state=&quot;inactive&quot; data-value=&quot;team&quot;&gt;&lt;p&gt;Members and their roles.&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Disabled trigger</h2></header>
+  <p class="text-muted-foreground">Add <code>data-disabled</code> (or a native <code>disabled</code> on a button) to fade a trigger and block it.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/tabs-4-0.html" title="Tabs — Disabled trigger 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;tabs tabs--block&quot; data-stisla-tabs&gt;
+  &lt;div class=&quot;tabs__list&quot; role=&quot;tablist&quot;&gt;
+    &lt;button class=&quot;tabs__trigger&quot; data-state=&quot;active&quot; data-value=&quot;general&quot;&gt;General&lt;/button&gt;
+    &lt;button class=&quot;tabs__trigger&quot; data-state=&quot;inactive&quot; data-value=&quot;advanced&quot;&gt;Advanced&lt;/button&gt;
+    &lt;button class=&quot;tabs__trigger&quot; data-state=&quot;inactive&quot; data-value=&quot;beta&quot; data-disabled disabled&gt;Beta&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;tabs__panel&quot; data-state=&quot;active&quot; data-value=&quot;general&quot;&gt;&lt;p&gt;General settings.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;tabs__panel&quot; data-state=&quot;inactive&quot; data-value=&quot;advanced&quot;&gt;&lt;p&gt;Advanced settings.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;tabs__panel&quot; data-state=&quot;inactive&quot; data-value=&quot;beta&quot;&gt;&lt;p&gt;Beta features (locked).&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Manual activation</h2></header>
+  <p class="text-muted-foreground">Set <code>data-stisla-tabs-activation-mode=&quot;manual&quot;</code> to decouple focus from selection. Arrow keys move focus only; Space or Enter commits via native button click.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/tabs-5-0.html" title="Tabs — Manual activation 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;tabs tabs--block&quot; data-stisla-tabs data-stisla-tabs-activation-mode=&quot;manual&quot;&gt;
+  &lt;div class=&quot;tabs__list&quot; role=&quot;tablist&quot;&gt;
+    &lt;button class=&quot;tabs__trigger&quot; data-value=&quot;one&quot;&gt;One&lt;/button&gt;
+    &lt;button class=&quot;tabs__trigger&quot; data-value=&quot;two&quot;&gt;Two&lt;/button&gt;
+    &lt;button class=&quot;tabs__trigger&quot; data-value=&quot;three&quot;&gt;Three&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;tabs__panel&quot; data-value=&quot;one&quot;&gt;&lt;p&gt;Pane one. Arrow keys move focus without changing the active panel.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;tabs__panel&quot; data-value=&quot;two&quot;&gt;&lt;p&gt;Pane two.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;tabs__panel&quot; data-value=&quot;three&quot;&gt;&lt;p&gt;Pane three.&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Programmatic control</h2></header>
+  <p class="text-muted-foreground">Resolve an instance via <code>Stisla.Tabs.getOrCreate(el)</code> and drive it with <code>setValue(value)</code>. The instance fires <code>stisla:tabs:changing</code> (cancelable) and <code>stisla:tabs:changed</code> on every flip.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/tabs-6-0.html" title="Tabs — Programmatic control 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col gap-3 w-full&quot;&gt;
+  &lt;div id=&quot;tabs-programmatic&quot; class=&quot;tabs&quot; data-stisla-tabs&gt;
+    &lt;div class=&quot;tabs__list&quot; role=&quot;tablist&quot;&gt;
+      &lt;button class=&quot;tabs__trigger&quot; data-value=&quot;alpha&quot;&gt;Alpha&lt;/button&gt;
+      &lt;button class=&quot;tabs__trigger&quot; data-value=&quot;beta&quot;&gt;Beta&lt;/button&gt;
+      &lt;button class=&quot;tabs__trigger&quot; data-value=&quot;gamma&quot;&gt;Gamma&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;tabs__panel&quot; data-value=&quot;alpha&quot;&gt;&lt;p&gt;Alpha pane.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;tabs__panel&quot; data-value=&quot;beta&quot;&gt;&lt;p&gt;Beta pane.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;tabs__panel&quot; data-value=&quot;gamma&quot;&gt;&lt;p&gt;Gamma pane.&lt;/p&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;flex flex-wrap items-center gap-2&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral button--sm&quot; data-tabs-demo=&quot;alpha&quot;&gt;Open Alpha&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral button--sm&quot; data-tabs-demo=&quot;beta&quot;&gt;Open Beta&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral button--sm&quot; data-tabs-demo=&quot;gamma&quot;&gt;Open Gamma&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;pre id=&quot;tabs-programmatic-log&quot; class=&quot;block&quot;&gt;Listening for stisla:tabs:changed…&lt;/pre&gt;
+&lt;/div&gt;
+&lt;script&gt;
+  (function () {
+    var root = document.getElementById(&#39;tabs-programmatic&#39;);
+    var log = document.getElementById(&#39;tabs-programmatic-log&#39;);
+    if (!root || !log) return;
+    var inst = Stisla.Tabs.getOrCreate(root);
+    document.querySelectorAll(&#39;[data-tabs-demo]&#39;).forEach(function (btn) {
+      btn.addEventListener(&#39;click&#39;, function () {
+        inst.setValue(btn.dataset.tabsDemo);
+      });
+    });
+    root.addEventListener(&#39;stisla:tabs:changed&#39;, function (e) {
+      log.textContent = &#39;changed -&gt; &#39; + e.detail.value + &#39; (from &#39; + e.detail.previousValue + &#39;)&#39;;
+    });
+  })();
+&lt;/script&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">External triggers</h2></header>
+  <p class="text-muted-foreground">Any element on the page can drive a tabs instance declaratively. Carry <code>aria-controls=&quot;&lt;tabsRootId&gt;&quot;</code> + <code>data-stisla-tabs-value=&quot;&lt;value&gt;&quot;</code> on the trigger; the click delegate flips the matching panel without imperative JS. The tabs root needs an explicit <code>id</code> for the wire-up. Useful for sidebar links, toolbar buttons, command-palette entries, even a <code>.toggle-group</code> member that doubles as a tab switcher. Native click semantics carry, so buttons fire on click + Enter + Space, and anchors fire on click + Enter. The <code>.tabs__list</code> is optional. Drop it entirely and the tabs run on external triggers alone. The instance resolves each value against its panels and reflects the active state back onto the triggers (<code>data-state=&quot;active&quot;</code> + <code>aria-current=&quot;page&quot;</code>), so a <code>.sidebar</code> used as a section nav lights its own row with no extra script. The active panel still comes from <code>opts.value</code>, an existing active trigger/panel, or the first panel. Without a list Drop the <code>.tabs__list</code> entirely and the external triggers become the whole trigger set. The instance resolves each value against its panels and writes <code>data-state=&quot;active&quot;</code> + <code>aria-current=&quot;page&quot;</code> back onto the active trigger, so the triggers light themselves with no extra script. Here a <code>.toggle-group</code> of plain toggles (no toggle-group JS) is the nav; the same wiring lets a <code>.sidebar</code> drive a settings page. The first panel activates on init.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/tabs-7-0.html" title="Tabs — External triggers 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col gap-4 w-full&quot;&gt;
+  &lt;div class=&quot;flex flex-wrap items-center gap-2&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral button--sm&quot; aria-controls=&quot;tabs-external&quot; data-stisla-tabs-value=&quot;overview&quot;&gt;Jump to Overview&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral button--sm&quot; aria-controls=&quot;tabs-external&quot; data-stisla-tabs-value=&quot;activity&quot;&gt;Jump to Activity&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral button--sm&quot; aria-controls=&quot;tabs-external&quot; data-stisla-tabs-value=&quot;settings&quot;&gt;Jump to Settings&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div id=&quot;tabs-external&quot; class=&quot;tabs&quot; data-stisla-tabs&gt;
+    &lt;div class=&quot;tabs__list&quot; role=&quot;tablist&quot;&gt;
+      &lt;button class=&quot;tabs__trigger&quot; data-value=&quot;overview&quot;&gt;Overview&lt;/button&gt;
+      &lt;button class=&quot;tabs__trigger&quot; data-value=&quot;activity&quot;&gt;Activity&lt;/button&gt;
+      &lt;button class=&quot;tabs__trigger&quot; data-value=&quot;settings&quot;&gt;Settings&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;tabs__panel&quot; data-value=&quot;overview&quot;&gt;&lt;p&gt;Overview pane. Open me from the external buttons above.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;tabs__panel&quot; data-value=&quot;activity&quot;&gt;&lt;p&gt;Activity pane.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;tabs__panel&quot; data-value=&quot;settings&quot;&gt;&lt;p&gt;Settings pane.&lt;/p&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+<div class="demo-block">
+  <iframe class="demo-frame" src="../demos/tabs-7-1.html" title="Tabs — External triggers 2" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col items-start gap-3 w-full&quot;&gt;
+  &lt;div class=&quot;toggle-group&quot; role=&quot;group&quot; aria-label=&quot;Workspace section&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;toggle&quot; aria-controls=&quot;tabs-listless&quot; data-stisla-tabs-value=&quot;general&quot;&gt;General&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;toggle&quot; aria-controls=&quot;tabs-listless&quot; data-stisla-tabs-value=&quot;members&quot;&gt;Members&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;toggle&quot; aria-controls=&quot;tabs-listless&quot; data-stisla-tabs-value=&quot;billing&quot;&gt;Billing&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div id=&quot;tabs-listless&quot; class=&quot;tabs&quot; data-stisla-tabs&gt;
+    &lt;div class=&quot;tabs__panel&quot; data-value=&quot;general&quot;&gt;&lt;p&gt;General workspace settings.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;tabs__panel&quot; data-value=&quot;members&quot;&gt;&lt;p&gt;People with access to the workspace.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;tabs__panel&quot; data-value=&quot;billing&quot;&gt;&lt;p&gt;Plan, payment method, and invoices.&lt;/p&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Events</h2></header>
+  <p class="text-muted-foreground">Two events fire on the tabs root. Both carry <code>value</code> (the new selection) and <code>previousValue</code> (the prior selection) in <code>detail</code>. <code>stisla:tabs:changing</code> fires before the flip and is cancelable. Call <code>preventDefault()</code> on the event to keep the current selection (useful for unsaved-changes guards). <code>stisla:tabs:changed</code> fires after the new panel is active. Use it to sync URL hash state or persist the last-open tab.</p>
+  
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Customization</h2></header>
+  <p class="text-muted-foreground">These variables retune <code>.tabs</code>. Override on the root or any wrapper. Variable Use <code>--tabs-gap</code> Space between the rail and the panel <code>--tabs-list-height</code> Rail height (horizontal mode) <code>--tabs-list-bg</code> Rail background <code>--tabs-list-radius</code> Rail corner radius; triggers derive a concentric inner radius <code>--tabs-list-padding-block</code> / <code>-padding-inline</code> Rail interior padding <code>--tabs-list-gap</code> Gap between triggers <code>--tabs-trigger-padding-inline</code> Trigger horizontal padding <code>--tabs-trigger-font-size</code> / <code>-font-weight</code> Trigger label size / weight <code>--tabs-trigger-color-hover</code> Hover text color on inactive triggers <code>--tabs-trigger-bg-active</code> / <code>-color-active</code> Active trigger fill / text (highlight tier) <code>--tabs-trigger-border-color-active</code> Active trigger rim; defaults to the active bg <code>--tabs-ring</code> Focus outline color <code>--tabs-transition-duration</code> Trigger state change; zeroed under reduced-motion</p>
+  
+  
+</section>
+</main>
+<footer class="site-footer">Stisla MCP · <a class="link" href="https://github.com/arifjsn/stisla-mcp">GitHub</a> · MIT</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

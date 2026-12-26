@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navbar — Stisla MCP</title>
+<meta name="description" content="A top bar of brand, navigation, and trailing actions that folds on small screens.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("stisla-mcp-theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stisla/css@3/dist/stisla.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+@theme {
+  
+  --color-*: initial;
+
+  
+  --color-primary: oklch(0.573 0.1844 257.69);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-primary-emphasis: oklch(0.521 0.1844 257.69);
+  --color-success: oklch(0.536 0.1853 149.54);
+  --color-success-foreground: oklch(1 0 0);
+  --color-success-emphasis: oklch(0.484 0.1853 149.54);
+  --color-warning: oklch(0.7697 0.1645 70.61);
+  --color-warning-foreground: oklch(0.27 0 0);
+  --color-warning-emphasis: oklch(0.543 0.1645 70.61);
+  --color-danger: oklch(0.594 0.2229 26.82);
+  --color-danger-foreground: oklch(1 0 0);
+  --color-danger-emphasis: oklch(0.529 0.2229 26.82);
+  --color-info: oklch(0.55 0.148143 238.1044);
+  --color-info-foreground: oklch(1 0 0);
+  --color-info-emphasis: oklch(0.501 0.148143 238.1044);
+
+  
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.27 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-surface-2: oklch(0.98 0 0);
+  --color-surface-3: oklch(0.97 0 0);
+  --color-border: oklch(0.95 0 0);
+  --color-border-strong: oklch(0.93 0 0);
+  --color-muted-foreground: oklch(0.52 0 0);
+
+  
+  --color-overlay: oklch(0.155 0 0);
+  --color-overlay-foreground: oklch(0.98 0 0);
+
+  
+  --color-neutral: oklch(0.91 0 0);
+  --color-neutral-foreground: oklch(0.27 0 0); 
+
+  
+  --color-accent: oklch(0.96 0 0);
+  --color-accent-foreground: oklch(0.27 0 0);
+  --color-highlight: color-mix(in oklch, var(--color-primary) 12%, transparent);
+  --color-highlight-foreground: var(--color-primary-emphasis);
+
+  
+  --color-ring: var(--color-primary);
+
+  
+  
+  --radius: 1rem;
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+  --shadow-sm:
+    0 1px 2px 0 color-mix(in oklch, black 5%, transparent),
+    0 1px 3px 0 color-mix(in oklch, black 4%, transparent);
+  --shadow-md:
+    0 2px 6px -1px color-mix(in oklch, black 5%, transparent),
+    0 8px 16px -4px color-mix(in oklch, black 6%, transparent);
+  --shadow-lg:
+    0 4px 12px -2px color-mix(in oklch, black 6%, transparent),
+    0 16px 36px -8px color-mix(in oklch, black 9%, transparent);
+  --shadow-xl:
+    0 8px 24px -4px color-mix(in oklch, black 7%, transparent),
+    0 24px 56px -12px color-mix(in oklch, black 12%, transparent);
+
+  
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+
+  
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-overlay: 1030;
+  --z-index-modal: 1040;
+  --z-index-popover: 1050;
+  --z-index-toast: 1060;
+  --z-index-tooltip: 1070;
+
+  --transition-duration-fast: 120ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 320ms;
+}
+
+:root {
+  @variant dark {
+    --color-background: oklch(0.155 0 0);
+    --color-foreground: oklch(0.97 0 0);
+    --color-surface: oklch(0.18 0 0);
+    --color-surface-2: oklch(0.21 0 0);
+    --color-surface-3: oklch(0.23 0 0);
+    --color-border: oklch(0.25 0 0);
+    --color-border-strong: oklch(0.32 0 0);
+    --color-muted-foreground: oklch(0.72 0 0);
+    --color-neutral: oklch(0.27 0 0);
+    --color-neutral-foreground: oklch(0.97 0 0);
+    --color-accent: oklch(0.26 0 0);
+    --color-accent-foreground: oklch(0.97 0 0);
+    
+    --color-primary-emphasis: oklch(0.625 0.1844 257.69);
+    --color-success-emphasis: oklch(0.594 0.1853 149.54);
+    --color-warning-emphasis: oklch(0.663 0.1645 70.61);
+    --color-danger-emphasis: oklch(0.641 0.2229 26.82);
+    --color-info-emphasis: oklch(0.609 0.148143 238.1044);
+  }
+}
+
+
+:root {
+  --st-border-width: 1px;
+}
+
+
+@layer base {
+  body {
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+</style>
+<script src="https://unpkg.com/lucide@1.21.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stisla/vanilla@3/dist/stisla.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="min-h-screen">
+<header class="site-header">
+  <nav class="navbar navbar--block navbar--expand max-w-6xl mx-auto px-4 sm:px-6" aria-label="Main">
+    <a class="navbar__brand" href="../index.html"><i data-lucide="hexagon"></i><span>Stisla MCP</span></a>
+    <div class="navbar__menu flex items-center gap-1">
+      <ul class="navbar__nav">
+        <li><a class="navbar__button" href="../index.html#install">Install</a></li>
+        <li><a class="navbar__button" href="../index.html#tools">Tools</a></li>
+        <li><a class="navbar__button" href="../index.html#recipes">Recipes</a></li>
+        <li><a class="navbar__button" href="../components/index.html" data-state="active">Components</a></li>
+      </ul>
+      <button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-theme-toggle aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="button button--sm button--outline button--neutral" href="https://github.com/arifjsn/stisla-mcp" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+    </div>
+  </nav>
+</header>
+<main class="page max-w-4xl mx-auto p-4 sm:p-6">
+  <nav class="text-sm text-muted-foreground mb-4"><a class="link" href="index.html">← All components</a></nav>
+  <header class="page__header">
+    <div class="page__headline">
+      <h1 class="page__title">Navbar</h1>
+      <p class="page__description">A top bar of brand, navigation, and trailing actions that folds on small screens.</p>
+    </div>
+    <div class="page__action"><a class="button button--outline button--neutral button--sm" href="https://stisla.dev/docs/vanilla/navbar" target="_blank" rel="noopener">Official docs <i data-lucide="external-link"></i></a></div>
+  </header>
+  <section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Basic</h2></header>
+  <p class="text-muted-foreground">The <code>.navbar</code> lays out a <code>.navbar__brand</code>, a <code>.navbar__menu</code> wrapping the <code>.navbar__nav</code> link list, and any trailing extras in a flex row. The nav sits on the leading edge and the extras (here an action button) trail. Mark the current page with <code>data-state=&quot;active&quot;</code> on its <code>.navbar__button</code>, and fade an unreachable one with <code>aria-disabled</code>. This bar carries <code>.navbar--expand</code>, which keeps it horizontal at every width.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/navbar-0-0.html" title="Navbar — Basic 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;nav class=&quot;navbar navbar--block navbar--expand&quot; aria-label=&quot;Main&quot;&gt;
+  &lt;a class=&quot;navbar__brand&quot; href=&quot;#&quot;&gt;Stisla&lt;/a&gt;
+  &lt;div class=&quot;navbar__menu&quot;&gt;
+    &lt;ul class=&quot;navbar__nav&quot;&gt;
+      &lt;li&gt;&lt;a class=&quot;navbar__button&quot; href=&quot;#&quot; data-state=&quot;active&quot;&gt;Dashboard&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class=&quot;navbar__button&quot; href=&quot;#&quot;&gt;Reports&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class=&quot;navbar__button&quot; href=&quot;#&quot;&gt;Settings&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class=&quot;navbar__button&quot; aria-disabled=&quot;true&quot;&gt;Admin&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;button class=&quot;button button--primary button--sm&quot;&gt;New report&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Responsive fold</h2></header>
+  <p class="text-muted-foreground">A plain <code>.navbar</code> folds into a column behind the <code>.navbar__toggle</code> hamburger below the <code>lg</code> breakpoint (64rem), and rides as a horizontal row above it. Put <code>data-stisla-navbar</code> on the root and <code>data-stisla-navbar-toggle</code> on the hamburger, and the <code>@stisla/vanilla</code> layer animates the fold. The demo frame is narrower than <code>lg</code>, so the bar is folded — click the hamburger to toggle the menu. Move the fold point with the <code>.navbar--expand-*</code> modifiers, named after the width at which the bar expands to a row (like a <code>md:</code> utility): <code>--expand-sm</code>, <code>--expand-md</code>, <code>--expand-lg</code>, or <code>--expand-xl</code>. Plain <code>.navbar</code> matches <code>--expand-lg</code>; <code>.navbar--expand</code> never folds.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/navbar-1-0.html" title="Navbar — Responsive fold 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;nav class=&quot;navbar navbar--block&quot; data-stisla-navbar aria-label=&quot;Main&quot;&gt;
+  &lt;a class=&quot;navbar__brand&quot; href=&quot;#&quot;&gt;Stisla&lt;/a&gt;
+  &lt;button class=&quot;navbar__toggle&quot; data-stisla-navbar-toggle aria-label=&quot;Toggle menu&quot; aria-expanded=&quot;false&quot;&gt;&lt;i data-lucide=&quot;menu&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;div class=&quot;navbar__menu&quot; data-state=&quot;closed&quot;&gt;
+    &lt;ul class=&quot;navbar__nav&quot;&gt;
+      &lt;li&gt;&lt;a class=&quot;navbar__button&quot; href=&quot;#&quot; data-state=&quot;active&quot;&gt;Dashboard&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class=&quot;navbar__button&quot; href=&quot;#&quot;&gt;Reports&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class=&quot;navbar__button&quot; href=&quot;#&quot;&gt;Settings&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;button class=&quot;button button--primary button--sm&quot;&gt;New report&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Customization</h2></header>
+  <p class="text-muted-foreground">These variables retune the navbar. Override on the root or any wrapper. Variable Use <code>--navbar-gap</code> Gap between brand, menu, and extras <code>--navbar-padding-block</code> / <code>-padding-inline</code> Bar interior padding (inline zeroes out when wrapping a <code>.container</code>) <code>--navbar-bg</code> / <code>-color</code> Bar background and text <code>--navbar-button-height</code> Brand, toggle, and button chip height <code>--navbar-button-padding-block</code> / <code>-button-padding-inline</code> Button chip padding <code>--navbar-button-radius</code> Button and toggle corner radius <code>--navbar-button-gap</code> Gap between nav links <code>--navbar-button-color</code> Resting link text <code>--navbar-button-bg-hover</code> / <code>-button-color-hover</code> Hover / focus paint (accent) <code>--navbar-button-bg-active</code> / <code>-button-color-active</code> Current-page paint (highlight) <code>--navbar-brand-padding-inline</code> Brand inline inset (set 0 for a flush brand) <code>--navbar-toggle-size</code> Hamburger button size <code>--navbar-transition-duration</code> Hover and active timing; near-zeroed under reduced-motion</p>
+  
+  
+</section>
+</main>
+<footer class="site-footer">Stisla MCP · <a class="link" href="https://github.com/arifjsn/stisla-mcp">GitHub</a> · MIT</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

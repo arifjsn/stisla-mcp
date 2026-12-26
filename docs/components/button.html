@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button — Stisla MCP</title>
+<meta name="description" content="A clickable control that triggers an action.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("stisla-mcp-theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stisla/css@3/dist/stisla.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+@theme {
+  
+  --color-*: initial;
+
+  
+  --color-primary: oklch(0.573 0.1844 257.69);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-primary-emphasis: oklch(0.521 0.1844 257.69);
+  --color-success: oklch(0.536 0.1853 149.54);
+  --color-success-foreground: oklch(1 0 0);
+  --color-success-emphasis: oklch(0.484 0.1853 149.54);
+  --color-warning: oklch(0.7697 0.1645 70.61);
+  --color-warning-foreground: oklch(0.27 0 0);
+  --color-warning-emphasis: oklch(0.543 0.1645 70.61);
+  --color-danger: oklch(0.594 0.2229 26.82);
+  --color-danger-foreground: oklch(1 0 0);
+  --color-danger-emphasis: oklch(0.529 0.2229 26.82);
+  --color-info: oklch(0.55 0.148143 238.1044);
+  --color-info-foreground: oklch(1 0 0);
+  --color-info-emphasis: oklch(0.501 0.148143 238.1044);
+
+  
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.27 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-surface-2: oklch(0.98 0 0);
+  --color-surface-3: oklch(0.97 0 0);
+  --color-border: oklch(0.95 0 0);
+  --color-border-strong: oklch(0.93 0 0);
+  --color-muted-foreground: oklch(0.52 0 0);
+
+  
+  --color-overlay: oklch(0.155 0 0);
+  --color-overlay-foreground: oklch(0.98 0 0);
+
+  
+  --color-neutral: oklch(0.91 0 0);
+  --color-neutral-foreground: oklch(0.27 0 0); 
+
+  
+  --color-accent: oklch(0.96 0 0);
+  --color-accent-foreground: oklch(0.27 0 0);
+  --color-highlight: color-mix(in oklch, var(--color-primary) 12%, transparent);
+  --color-highlight-foreground: var(--color-primary-emphasis);
+
+  
+  --color-ring: var(--color-primary);
+
+  
+  
+  --radius: 1rem;
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+  --shadow-sm:
+    0 1px 2px 0 color-mix(in oklch, black 5%, transparent),
+    0 1px 3px 0 color-mix(in oklch, black 4%, transparent);
+  --shadow-md:
+    0 2px 6px -1px color-mix(in oklch, black 5%, transparent),
+    0 8px 16px -4px color-mix(in oklch, black 6%, transparent);
+  --shadow-lg:
+    0 4px 12px -2px color-mix(in oklch, black 6%, transparent),
+    0 16px 36px -8px color-mix(in oklch, black 9%, transparent);
+  --shadow-xl:
+    0 8px 24px -4px color-mix(in oklch, black 7%, transparent),
+    0 24px 56px -12px color-mix(in oklch, black 12%, transparent);
+
+  
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+
+  
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-overlay: 1030;
+  --z-index-modal: 1040;
+  --z-index-popover: 1050;
+  --z-index-toast: 1060;
+  --z-index-tooltip: 1070;
+
+  --transition-duration-fast: 120ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 320ms;
+}
+
+:root {
+  @variant dark {
+    --color-background: oklch(0.155 0 0);
+    --color-foreground: oklch(0.97 0 0);
+    --color-surface: oklch(0.18 0 0);
+    --color-surface-2: oklch(0.21 0 0);
+    --color-surface-3: oklch(0.23 0 0);
+    --color-border: oklch(0.25 0 0);
+    --color-border-strong: oklch(0.32 0 0);
+    --color-muted-foreground: oklch(0.72 0 0);
+    --color-neutral: oklch(0.27 0 0);
+    --color-neutral-foreground: oklch(0.97 0 0);
+    --color-accent: oklch(0.26 0 0);
+    --color-accent-foreground: oklch(0.97 0 0);
+    
+    --color-primary-emphasis: oklch(0.625 0.1844 257.69);
+    --color-success-emphasis: oklch(0.594 0.1853 149.54);
+    --color-warning-emphasis: oklch(0.663 0.1645 70.61);
+    --color-danger-emphasis: oklch(0.641 0.2229 26.82);
+    --color-info-emphasis: oklch(0.609 0.148143 238.1044);
+  }
+}
+
+
+:root {
+  --st-border-width: 1px;
+}
+
+
+@layer base {
+  body {
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+</style>
+<script src="https://unpkg.com/lucide@1.21.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stisla/vanilla@3/dist/stisla.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="min-h-screen">
+<header class="site-header">
+  <nav class="navbar navbar--block navbar--expand max-w-6xl mx-auto px-4 sm:px-6" aria-label="Main">
+    <a class="navbar__brand" href="../index.html"><i data-lucide="hexagon"></i><span>Stisla MCP</span></a>
+    <div class="navbar__menu flex items-center gap-1">
+      <ul class="navbar__nav">
+        <li><a class="navbar__button" href="../index.html#install">Install</a></li>
+        <li><a class="navbar__button" href="../index.html#tools">Tools</a></li>
+        <li><a class="navbar__button" href="../index.html#recipes">Recipes</a></li>
+        <li><a class="navbar__button" href="../components/index.html" data-state="active">Components</a></li>
+      </ul>
+      <button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-theme-toggle aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="button button--sm button--outline button--neutral" href="https://github.com/arifjsn/stisla-mcp" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+    </div>
+  </nav>
+</header>
+<main class="page max-w-4xl mx-auto p-4 sm:p-6">
+  <nav class="text-sm text-muted-foreground mb-4"><a class="link" href="index.html">← All components</a></nav>
+  <header class="page__header">
+    <div class="page__headline">
+      <h1 class="page__title">Button</h1>
+      <p class="page__description">A clickable control that triggers an action.</p>
+    </div>
+    <div class="page__action"><a class="button button--outline button--neutral button--sm" href="https://stisla.dev/docs/vanilla/button" target="_blank" rel="noopener">Official docs <i data-lucide="external-link"></i></a></div>
+  </header>
+  <section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Basic</h2></header>
+  <p class="text-muted-foreground">Add <code>.button</code> to a <code>&lt;button&gt;</code>, then pair it with a tone modifier for the role. <code>.button--primary</code> is the main call to action; use one per surface for the action you most want the user to take.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/button-0-0.html" title="Button — Basic 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button type=&quot;button&quot; class=&quot;button button--primary&quot;&gt;Primary&lt;/button&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Neutral</h2></header>
+  <p class="text-muted-foreground">A quieter button next to primary. Use for actions that should sit alongside primary without competing for attention, like Cancel next to Save. The canonical pairing in context.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/button-1-0.html" title="Button — Neutral 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button type=&quot;button&quot; class=&quot;button button--neutral&quot;&gt;Neutral&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot;&gt;Outline&lt;/button&gt;</code></pre></details>
+</div>
+<div class="demo-block">
+  <iframe class="demo-frame" src="../demos/button-1-1.html" title="Button — Neutral 2" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button type=&quot;button&quot; class=&quot;button button--primary&quot;&gt;Save changes&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot;&gt;Cancel&lt;/button&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Tertiary</h2></header>
+  <p class="text-muted-foreground">An alternative to primary when the brand color is already taken on the page. The fill flips by theme, dark in light mode and light in dark mode.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/button-2-0.html" title="Button — Tertiary 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button type=&quot;button&quot; class=&quot;button button--tertiary&quot;&gt;Tertiary&lt;/button&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Danger</h2></header>
+  <p class="text-muted-foreground">For destructive actions like Delete or Discard. Filled red is the safe default for a confirm dialog; outline and soft fit softer surfaces such as row-level deletes.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/button-3-0.html" title="Button — Danger 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button type=&quot;button&quot; class=&quot;button button--danger&quot;&gt;Danger&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;button button--outline button--danger&quot;&gt;Outline&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;button button--soft button--danger&quot;&gt;Soft&lt;/button&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Ghost</h2></header>
+  <p class="text-muted-foreground">No background, no border, just a colored label. Use for low-stakes actions in toolbars or quiet inline triggers. Hover paints a soft tint so the affordance shows on interaction.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/button-4-0.html" title="Button — Ghost 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button type=&quot;button&quot; class=&quot;button button--ghost button--neutral&quot;&gt;Cancel&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;button button--ghost button--primary&quot;&gt;View details&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;button button--ghost button--danger&quot;&gt;Remove&lt;/button&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Custom color</h2></header>
+  <p class="text-muted-foreground">For one-off colors outside the shipped tones, set <code>--button-tone</code> and <code>--button-color</code> inline. The fill gradient, rim, and inset edge all derive from <code>--button-tone</code>, and hover/active fade a white <code>--button-overlay</code> wash over it, so a one-line override carries every state. If the same color appears in three or more places, promote it to a project class.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/button-5-0.html" title="Button — Custom color 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button type=&quot;button&quot; class=&quot;button&quot; style=&quot;--button-tone: oklch(0.55 0.18 149); --button-color: white;&quot;&gt;Custom green&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;button&quot; style=&quot;--button-tone: oklch(0.55 0.15 285); --button-color: white;&quot;&gt;Custom violet&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;button&quot; style=&quot;--button-tone: oklch(0.65 0.18 55); --button-color: white;&quot;&gt;Custom orange&lt;/button&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Sizes</h2></header>
+  <p class="text-muted-foreground">Heights are pinned across each size regardless of content. Base (unmodified) is <code>md</code>; <code>.button--sm</code>, <code>.button--lg</code>, and <code>.button--xl</code> step it.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/button-6-0.html" title="Button — Sizes 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button type=&quot;button&quot; class=&quot;button button--primary button--sm&quot;&gt;Small&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;button button--primary&quot;&gt;Default&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;button button--primary button--lg&quot;&gt;Large&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;button button--primary button--xl&quot;&gt;XL&lt;/button&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">With icon</h2></header>
+  <p class="text-muted-foreground">Icons drop in via flexbox <code>gap</code> and scale to the label&#39;s font size.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/button-7-0.html" title="Button — With icon 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button type=&quot;button&quot; class=&quot;button button--primary&quot;&gt;&lt;i data-lucide=&quot;plus&quot;&gt;&lt;/i&gt; Leading icon&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;button button--primary&quot;&gt;Trailing icon &lt;i data-lucide=&quot;arrow-right&quot;&gt;&lt;/i&gt;&lt;/button&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Icon only</h2></header>
+  <p class="text-muted-foreground">Add <code>.button--icon-only</code> for a square button at any size. Pair with <code>aria-label</code> so the action stays announced. Add <code>.button--pill</code> to round the ends fully; on an icon-only button that reads as a circle.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/button-8-0.html" title="Button — Icon only 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button type=&quot;button&quot; class=&quot;button button--primary button--icon-only button--sm&quot; aria-label=&quot;Add&quot;&gt;&lt;i data-lucide=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;button button--primary button--icon-only&quot; aria-label=&quot;Add&quot;&gt;&lt;i data-lucide=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;button button--primary button--icon-only button--lg&quot; aria-label=&quot;Add&quot;&gt;&lt;i data-lucide=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;button button--outline button--danger button--icon-only&quot; aria-label=&quot;Delete&quot;&gt;&lt;i data-lucide=&quot;trash-2&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral button--icon-only&quot; aria-label=&quot;Edit&quot;&gt;&lt;i data-lucide=&quot;pencil&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;button button--ghost button--neutral button--icon-only button--pill&quot; aria-label=&quot;Edit&quot;&gt;&lt;i data-lucide=&quot;pencil&quot;&gt;&lt;/i&gt;&lt;/button&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">States</h2></header>
+  <p class="text-muted-foreground"><code>aria-pressed=&quot;true&quot;</code> applies the pressed-in fill on any tone. Native <code>:disabled</code> applies on form controls; <code>aria-disabled=&quot;true&quot;</code> mirrors it on link buttons.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/button-9-0.html" title="Button — States 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button type=&quot;button&quot; class=&quot;button button--primary&quot; aria-pressed=&quot;true&quot;&gt;Pressed&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;button button--primary&quot; disabled&gt;Disabled button&lt;/button&gt;
+&lt;a href=&quot;#&quot; role=&quot;button&quot; class=&quot;button button--primary&quot; aria-disabled=&quot;true&quot; tabindex=&quot;-1&quot;&gt;Disabled link&lt;/a&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Loading</h2></header>
+  <p class="text-muted-foreground">Set <code>aria-busy=&quot;true&quot;</code> to show a leading spinner. The label stays; leading or trailing icons hide so the spinner takes their place. Click is blocked while busy. The spinner is pure CSS, no JS in this demo. With icons, the spinner replaces them in place.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/button-10-0.html" title="Button — Loading 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button type=&quot;button&quot; class=&quot;button button--primary button--sm&quot; aria-busy=&quot;true&quot;&gt;Saving&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;button button--primary&quot; aria-busy=&quot;true&quot;&gt;Saving&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;button button--primary button--lg&quot; aria-busy=&quot;true&quot;&gt;Saving&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot; aria-busy=&quot;true&quot;&gt;Loading&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;button button--danger button--icon-only&quot; aria-busy=&quot;true&quot; aria-label=&quot;Deleting&quot;&gt;&lt;/button&gt;</code></pre></details>
+</div>
+<div class="demo-block">
+  <iframe class="demo-frame" src="../demos/button-10-1.html" title="Button — Loading 2" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button type=&quot;button&quot; class=&quot;button button--primary&quot; aria-busy=&quot;true&quot;&gt;&lt;i data-lucide=&quot;plus&quot;&gt;&lt;/i&gt; Adding&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;button button--primary&quot; aria-busy=&quot;true&quot;&gt;Continuing &lt;i data-lucide=&quot;arrow-right&quot;&gt;&lt;/i&gt;&lt;/button&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Works on any element</h2></header>
+  <p class="text-muted-foreground"><code>.button</code> renders the same on <code>&lt;button&gt;</code>, <code>&lt;a&gt;</code>, and form inputs.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/button-11-0.html" title="Button — Works on any element 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button type=&quot;button&quot; class=&quot;button button--primary&quot;&gt;&amp;lt;button&amp;gt;&lt;/button&gt;
+&lt;a href=&quot;#&quot; role=&quot;button&quot; class=&quot;button button--primary&quot;&gt;&amp;lt;a&amp;gt;&lt;/a&gt;
+&lt;input type=&quot;submit&quot; class=&quot;button button--primary&quot; value=&quot;&lt;input type=submit&gt;&quot; /&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Customization</h2></header>
+  <p class="text-muted-foreground">Override on <code>.button</code> itself, on a parent scope, or on <code>:root</code>. The cascade scopes the change. The variable surface splits into four groups. Geometry and sizes Shape, height, and text scale. Size modifiers (<code>--sm</code>, <code>--lg</code>, <code>--xl</code>) reassign each row to the corresponding value. Variable Use <code>--button-radius</code> Corner radius. Size modifiers step it to a smaller or larger tier <code>--button-height</code> Hard single-line height — a <code>--spacing()</code> multiple, so it tracks <code>--spacing</code> <code>--button-padding-inline</code> Inline padding (left and right) <code>--button-padding-block</code> Block padding (top and bottom); defaults to <code>0</code> since the height owns the rhythm. <code>--wrap</code> sets it for multi-line buttons <code>--button-border-width</code> Border thickness; set <code>0</code> to drop the rim <code>--button-font-size</code> Label size <code>--button-font-weight</code> Label weight <code>--button-icon-size</code> Width and height of inline icons Color knobs The surface variables that paint each state. Most default from <code>--button-tone</code>, so retoning is usually a one-line <code>--button-tone</code> override. Variable Use <code>--button-bg</code> Background fill. Defaults to a lighter-tone → tone gradient; set a flat color to override. Stays fixed across states — <code>--button-overlay</code> paints hover/active <code>--button-color</code> Label color. Pairs with <code>--button-tone</code> for legibility across overrides <code>--button-tone-emphasis</code> Label color for <code>--outline</code>/<code>--ghost</code>/<code>--soft</code>, where the tone is text on a transparent or tinted bg. Intents set it from <code>--color-&lt;intent&gt;-emphasis</code> so it clears AA contrast; falls back to <code>--button-tone</code> <code>--button-overlay</code> Color of the hover/active wash faded over the fill. White by default; neutral washes with foreground and tertiary with background so the wash stays visible on any fill <code>--button-overlay-strength</code> Peak (active) opacity of the wash; hover shows 0.6 of it. Raise for a stronger wash, set <code>0</code> to disable (outline/ghost/soft do this) <code>--button-border-color</code> Rim border — recessed in light, rim-lit in dark <code>--button-inset-shadow-color</code> Color of the all-around inset edge. Set <code>transparent</code> to drop it (outline/ghost/soft do this automatically) Tone source One variable carries the button&#39;s color; the four color knobs derive from it. Tone modifiers reassign <code>--button-tone</code> to the matching token. Modifier Sets <code>--button-tone</code> <code>.button--primary</code> <code>var(--color-primary)</code> + <code>--button-color: var(--color-primary-foreground)</code> <code>.button--danger</code> <code>var(--color-danger)</code> + <code>--button-color: var(--color-danger-foreground)</code> <code>.button--neutral</code> <code>var(--color-neutral)</code> + <code>--button-tone-emphasis: var(--color-foreground)</code>, <code>--button-color: var(--color-neutral-foreground)</code> <code>.button--tertiary</code> <code>var(--color-foreground)</code> + <code>--button-color: var(--color-background)</code>; flips with theme Shape variants Outline, ghost, and soft override the color knobs while leaving <code>--button-tone</code> intact, so a single tone reads three ways. Each drops the inset edge and wash (<code>--button-inset-shadow-color: transparent</code> and <code>--button-overlay-strength: 0</code>). Modifier <code>--button-bg</code> <code>--button-border-color</code> <code>.button--outline</code> transparent <code>var(--button-tone)</code> <code>.button--ghost</code> transparent transparent <code>.button--soft</code> tone @ 12% over transparent transparent</p>
+  
+  
+</section>
+</main>
+<footer class="site-footer">Stisla MCP · <a class="link" href="https://github.com/arifjsn/stisla-mcp">GitHub</a> · MIT</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

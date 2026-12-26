@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accordion — Stisla MCP</title>
+<meta name="description" content="A stack of collapsible panels where the open item rises as a soft chip.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("stisla-mcp-theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stisla/css@3/dist/stisla.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+@theme {
+  
+  --color-*: initial;
+
+  
+  --color-primary: oklch(0.573 0.1844 257.69);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-primary-emphasis: oklch(0.521 0.1844 257.69);
+  --color-success: oklch(0.536 0.1853 149.54);
+  --color-success-foreground: oklch(1 0 0);
+  --color-success-emphasis: oklch(0.484 0.1853 149.54);
+  --color-warning: oklch(0.7697 0.1645 70.61);
+  --color-warning-foreground: oklch(0.27 0 0);
+  --color-warning-emphasis: oklch(0.543 0.1645 70.61);
+  --color-danger: oklch(0.594 0.2229 26.82);
+  --color-danger-foreground: oklch(1 0 0);
+  --color-danger-emphasis: oklch(0.529 0.2229 26.82);
+  --color-info: oklch(0.55 0.148143 238.1044);
+  --color-info-foreground: oklch(1 0 0);
+  --color-info-emphasis: oklch(0.501 0.148143 238.1044);
+
+  
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.27 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-surface-2: oklch(0.98 0 0);
+  --color-surface-3: oklch(0.97 0 0);
+  --color-border: oklch(0.95 0 0);
+  --color-border-strong: oklch(0.93 0 0);
+  --color-muted-foreground: oklch(0.52 0 0);
+
+  
+  --color-overlay: oklch(0.155 0 0);
+  --color-overlay-foreground: oklch(0.98 0 0);
+
+  
+  --color-neutral: oklch(0.91 0 0);
+  --color-neutral-foreground: oklch(0.27 0 0); 
+
+  
+  --color-accent: oklch(0.96 0 0);
+  --color-accent-foreground: oklch(0.27 0 0);
+  --color-highlight: color-mix(in oklch, var(--color-primary) 12%, transparent);
+  --color-highlight-foreground: var(--color-primary-emphasis);
+
+  
+  --color-ring: var(--color-primary);
+
+  
+  
+  --radius: 1rem;
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+  --shadow-sm:
+    0 1px 2px 0 color-mix(in oklch, black 5%, transparent),
+    0 1px 3px 0 color-mix(in oklch, black 4%, transparent);
+  --shadow-md:
+    0 2px 6px -1px color-mix(in oklch, black 5%, transparent),
+    0 8px 16px -4px color-mix(in oklch, black 6%, transparent);
+  --shadow-lg:
+    0 4px 12px -2px color-mix(in oklch, black 6%, transparent),
+    0 16px 36px -8px color-mix(in oklch, black 9%, transparent);
+  --shadow-xl:
+    0 8px 24px -4px color-mix(in oklch, black 7%, transparent),
+    0 24px 56px -12px color-mix(in oklch, black 12%, transparent);
+
+  
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+
+  
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-overlay: 1030;
+  --z-index-modal: 1040;
+  --z-index-popover: 1050;
+  --z-index-toast: 1060;
+  --z-index-tooltip: 1070;
+
+  --transition-duration-fast: 120ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 320ms;
+}
+
+:root {
+  @variant dark {
+    --color-background: oklch(0.155 0 0);
+    --color-foreground: oklch(0.97 0 0);
+    --color-surface: oklch(0.18 0 0);
+    --color-surface-2: oklch(0.21 0 0);
+    --color-surface-3: oklch(0.23 0 0);
+    --color-border: oklch(0.25 0 0);
+    --color-border-strong: oklch(0.32 0 0);
+    --color-muted-foreground: oklch(0.72 0 0);
+    --color-neutral: oklch(0.27 0 0);
+    --color-neutral-foreground: oklch(0.97 0 0);
+    --color-accent: oklch(0.26 0 0);
+    --color-accent-foreground: oklch(0.97 0 0);
+    
+    --color-primary-emphasis: oklch(0.625 0.1844 257.69);
+    --color-success-emphasis: oklch(0.594 0.1853 149.54);
+    --color-warning-emphasis: oklch(0.663 0.1645 70.61);
+    --color-danger-emphasis: oklch(0.641 0.2229 26.82);
+    --color-info-emphasis: oklch(0.609 0.148143 238.1044);
+  }
+}
+
+
+:root {
+  --st-border-width: 1px;
+}
+
+
+@layer base {
+  body {
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+</style>
+<script src="https://unpkg.com/lucide@1.21.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stisla/vanilla@3/dist/stisla.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="min-h-screen">
+<header class="site-header">
+  <nav class="navbar navbar--block navbar--expand max-w-6xl mx-auto px-4 sm:px-6" aria-label="Main">
+    <a class="navbar__brand" href="../index.html"><i data-lucide="hexagon"></i><span>Stisla MCP</span></a>
+    <div class="navbar__menu flex items-center gap-1">
+      <ul class="navbar__nav">
+        <li><a class="navbar__button" href="../index.html#install">Install</a></li>
+        <li><a class="navbar__button" href="../index.html#tools">Tools</a></li>
+        <li><a class="navbar__button" href="../index.html#recipes">Recipes</a></li>
+        <li><a class="navbar__button" href="../components/index.html" data-state="active">Components</a></li>
+      </ul>
+      <button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-theme-toggle aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="button button--sm button--outline button--neutral" href="https://github.com/arifjsn/stisla-mcp" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+    </div>
+  </nav>
+</header>
+<main class="page max-w-4xl mx-auto p-4 sm:p-6">
+  <nav class="text-sm text-muted-foreground mb-4"><a class="link" href="index.html">← All components</a></nav>
+  <header class="page__header">
+    <div class="page__headline">
+      <h1 class="page__title">Accordion</h1>
+      <p class="page__description">A stack of collapsible panels where the open item rises as a soft chip.</p>
+    </div>
+    <div class="page__action"><a class="button button--outline button--neutral button--sm" href="https://stisla.dev/docs/vanilla/accordion" target="_blank" rel="noopener">Official docs <i data-lucide="external-link"></i></a></div>
+  </header>
+  <section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Basic</h2></header>
+  <p class="text-muted-foreground">Each <code>.accordion__item</code> carries <code>data-state=&quot;open|closed&quot;</code>: a closed item sits transparent on the frame, an open one fills with a surface chip and reveals its body. The toggling — the measured height transition and single-open coordination — comes from the <code>@stisla/vanilla</code> layer via <code>data-stisla-accordion</code> on the root and <code>data-stisla-accordion-trigger</code> on each button. Multiple items may stay open at once. The demos below are live: click a header to expand it.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/accordion-0-0.html" title="Accordion — Basic 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;accordion&quot; data-stisla-accordion&gt;
+  &lt;div class=&quot;accordion__item&quot; data-state=&quot;open&quot;&gt;
+    &lt;h3 class=&quot;accordion__heading&quot;&gt;
+      &lt;button class=&quot;accordion__trigger&quot; data-stisla-accordion-trigger aria-expanded=&quot;true&quot; aria-controls=&quot;acc-default-1&quot; id=&quot;acc-default-1-trigger&quot;&gt;
+        What is a design system?
+        &lt;i data-lucide=&quot;chevron-down&quot; class=&quot;accordion__icon&quot;&gt;&lt;/i&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class=&quot;accordion__body&quot; id=&quot;acc-default-1&quot; role=&quot;region&quot; aria-labelledby=&quot;acc-default-1-trigger&quot;&gt;
+      &lt;div class=&quot;accordion__body-inner&quot;&gt;
+        A shared vocabulary of tokens, primitives, and patterns that lets every screen in a product look like it was made by the same hand. Stisla is one of them, implemented first as a vanilla CSS + JS layer, with React and Vue layers to follow.
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;accordion__item&quot; data-state=&quot;closed&quot;&gt;
+    &lt;h3 class=&quot;accordion__heading&quot;&gt;
+      &lt;button class=&quot;accordion__trigger&quot; data-stisla-accordion-trigger aria-expanded=&quot;false&quot; aria-controls=&quot;acc-default-2&quot; id=&quot;acc-default-2-trigger&quot;&gt;
+        How are corners kept concentric?
+        &lt;i data-lucide=&quot;chevron-down&quot; class=&quot;accordion__icon&quot;&gt;&lt;/i&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class=&quot;accordion__body&quot; id=&quot;acc-default-2&quot; role=&quot;region&quot; aria-labelledby=&quot;acc-default-2-trigger&quot;&gt;
+      &lt;div class=&quot;accordion__body-inner&quot;&gt;
+        The frame owns a single radius. Each item subtracts the wrapper padding from that radius so the inner arc shares a center with the outer arc. Change &lt;code&gt;--accordion-radius&lt;/code&gt; on a parent and every nested item keeps the rhythm.
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;accordion__item&quot; data-state=&quot;closed&quot;&gt;
+    &lt;h3 class=&quot;accordion__heading&quot;&gt;
+      &lt;button class=&quot;accordion__trigger&quot; data-stisla-accordion-trigger aria-expanded=&quot;false&quot; aria-controls=&quot;acc-default-3&quot; id=&quot;acc-default-3-trigger&quot;&gt;
+        Does it animate?
+        &lt;i data-lucide=&quot;chevron-down&quot; class=&quot;accordion__icon&quot;&gt;&lt;/i&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class=&quot;accordion__body&quot; id=&quot;acc-default-3&quot; role=&quot;region&quot; aria-labelledby=&quot;acc-default-3-trigger&quot;&gt;
+      &lt;div class=&quot;accordion__body-inner&quot;&gt;
+        The chevron rotates and the panel slides open and closed. Both transitions follow the standard Stisla motion curve and ease at the same duration.
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Keyboard</h2></header>
+  <p class="text-muted-foreground">Each <code>.accordion__trigger</code> is a native <code>&lt;button&gt;</code>, so the browser handles focus and activation. Key Action Tab Move focus to the next trigger, or out of the accordion Shift + Tab Move focus backward Enter / Space Toggle the focused panel</p>
+  
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Single open</h2></header>
+  <p class="text-muted-foreground">Add <code>data-stisla-accordion-type=&quot;single&quot;</code> on the root to enforce one-open-at-a-time. Opening any trigger closes the others.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/accordion-2-0.html" title="Accordion — Single open 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;accordion&quot; data-stisla-accordion data-stisla-accordion-type=&quot;single&quot;&gt;
+  &lt;div class=&quot;accordion__item&quot; data-state=&quot;open&quot;&gt;
+    &lt;h3 class=&quot;accordion__heading&quot;&gt;
+      &lt;button class=&quot;accordion__trigger&quot; data-stisla-accordion-trigger aria-expanded=&quot;true&quot; aria-controls=&quot;acc-single-1&quot; id=&quot;acc-single-1-trigger&quot;&gt;
+        Section one
+        &lt;i data-lucide=&quot;chevron-down&quot; class=&quot;accordion__icon&quot;&gt;&lt;/i&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class=&quot;accordion__body&quot; id=&quot;acc-single-1&quot; role=&quot;region&quot; aria-labelledby=&quot;acc-single-1-trigger&quot;&gt;
+      &lt;div class=&quot;accordion__body-inner&quot;&gt;
+        Opening section two will close this panel.
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;accordion__item&quot; data-state=&quot;closed&quot;&gt;
+    &lt;h3 class=&quot;accordion__heading&quot;&gt;
+      &lt;button class=&quot;accordion__trigger&quot; data-stisla-accordion-trigger aria-expanded=&quot;false&quot; aria-controls=&quot;acc-single-2&quot; id=&quot;acc-single-2-trigger&quot;&gt;
+        Section two
+        &lt;i data-lucide=&quot;chevron-down&quot; class=&quot;accordion__icon&quot;&gt;&lt;/i&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class=&quot;accordion__body&quot; id=&quot;acc-single-2&quot; role=&quot;region&quot; aria-labelledby=&quot;acc-single-2-trigger&quot;&gt;
+      &lt;div class=&quot;accordion__body-inner&quot;&gt;
+        Each trigger acts like a radio in a group.
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;accordion__item&quot; data-state=&quot;closed&quot;&gt;
+    &lt;h3 class=&quot;accordion__heading&quot;&gt;
+      &lt;button class=&quot;accordion__trigger&quot; data-stisla-accordion-trigger aria-expanded=&quot;false&quot; aria-controls=&quot;acc-single-3&quot; id=&quot;acc-single-3-trigger&quot;&gt;
+        Section three
+        &lt;i data-lucide=&quot;chevron-down&quot; class=&quot;accordion__icon&quot;&gt;&lt;/i&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class=&quot;accordion__body&quot; id=&quot;acc-single-3&quot; role=&quot;region&quot; aria-labelledby=&quot;acc-single-3-trigger&quot;&gt;
+      &lt;div class=&quot;accordion__body-inner&quot;&gt;
+        Closing the current one without opening another is fine too. Just click an open trigger again.
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Seamless in a card</h2></header>
+  <p class="text-muted-foreground">Add <code>.accordion--seamless</code> to drop the outer frame so the accordion sits edge-to-edge inside a card or page. Items lose their chip inset and a single divider sits between rows.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/accordion-3-0.html" title="Accordion — Seamless in a card 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;card w-full&quot;&gt;
+  &lt;div class=&quot;card__header&quot;&gt;
+    &lt;h4 class=&quot;card__title&quot;&gt;Frequently asked&lt;/h4&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;accordion accordion--seamless&quot; data-stisla-accordion&gt;
+    &lt;div class=&quot;accordion__item&quot; data-state=&quot;open&quot;&gt;
+      &lt;h4 class=&quot;accordion__heading&quot;&gt;
+        &lt;button class=&quot;accordion__trigger&quot; data-stisla-accordion-trigger aria-expanded=&quot;true&quot; aria-controls=&quot;acc-flush-1&quot; id=&quot;acc-flush-1-trigger&quot;&gt;
+          Can I deploy to my own domain?
+          &lt;i data-lucide=&quot;chevron-down&quot; class=&quot;accordion__icon&quot;&gt;&lt;/i&gt;
+        &lt;/button&gt;
+      &lt;/h4&gt;
+      &lt;div class=&quot;accordion__body&quot; id=&quot;acc-flush-1&quot; role=&quot;region&quot; aria-labelledby=&quot;acc-flush-1-trigger&quot;&gt;
+        &lt;div class=&quot;accordion__body-inner&quot;&gt;
+          Point your domain at the build output. Any static host works.
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;accordion__item&quot; data-state=&quot;closed&quot;&gt;
+      &lt;h4 class=&quot;accordion__heading&quot;&gt;
+        &lt;button class=&quot;accordion__trigger&quot; data-stisla-accordion-trigger aria-expanded=&quot;false&quot; aria-controls=&quot;acc-flush-2&quot; id=&quot;acc-flush-2-trigger&quot;&gt;
+          Do you ship a CLI?
+          &lt;i data-lucide=&quot;chevron-down&quot; class=&quot;accordion__icon&quot;&gt;&lt;/i&gt;
+        &lt;/button&gt;
+      &lt;/h4&gt;
+      &lt;div class=&quot;accordion__body&quot; id=&quot;acc-flush-2&quot; role=&quot;region&quot; aria-labelledby=&quot;acc-flush-2-trigger&quot;&gt;
+        &lt;div class=&quot;accordion__body-inner&quot;&gt;
+          Not in 3.0. The starter templates download as zips.
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;accordion__item&quot; data-state=&quot;closed&quot;&gt;
+      &lt;h4 class=&quot;accordion__heading&quot;&gt;
+        &lt;button class=&quot;accordion__trigger&quot; data-stisla-accordion-trigger aria-expanded=&quot;false&quot; aria-controls=&quot;acc-flush-3&quot; id=&quot;acc-flush-3-trigger&quot;&gt;
+          Is there a React wrapper?
+          &lt;i data-lucide=&quot;chevron-down&quot; class=&quot;accordion__icon&quot;&gt;&lt;/i&gt;
+        &lt;/button&gt;
+      &lt;/h4&gt;
+      &lt;div class=&quot;accordion__body&quot; id=&quot;acc-flush-3&quot; role=&quot;region&quot; aria-labelledby=&quot;acc-flush-3-trigger&quot;&gt;
+        &lt;div class=&quot;accordion__body-inner&quot;&gt;
+          Pair &lt;code&gt;@stisla/css&lt;/code&gt; with Radix or Base UI today. A first-party wrapper is post-3.0.
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">With leading icon</h2></header>
+  <p class="text-muted-foreground">Drop an icon inside the trigger before the label. The chevron stays pinned to the end.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/accordion-4-0.html" title="Accordion — With leading icon 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;accordion&quot; data-stisla-accordion&gt;
+  &lt;div class=&quot;accordion__item&quot; data-state=&quot;open&quot;&gt;
+    &lt;h3 class=&quot;accordion__heading&quot;&gt;
+      &lt;button class=&quot;accordion__trigger&quot; data-stisla-accordion-trigger aria-expanded=&quot;true&quot; aria-controls=&quot;acc-icon-1&quot; id=&quot;acc-icon-1-trigger&quot;&gt;
+        &lt;i data-lucide=&quot;truck&quot;&gt;&lt;/i&gt;
+        Shipping
+        &lt;i data-lucide=&quot;chevron-down&quot; class=&quot;accordion__icon&quot;&gt;&lt;/i&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class=&quot;accordion__body&quot; id=&quot;acc-icon-1&quot; role=&quot;region&quot; aria-labelledby=&quot;acc-icon-1-trigger&quot;&gt;
+      &lt;div class=&quot;accordion__body-inner&quot;&gt;
+        Free standard shipping on orders over $50. Express options at checkout.
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;accordion__item&quot; data-state=&quot;closed&quot;&gt;
+    &lt;h3 class=&quot;accordion__heading&quot;&gt;
+      &lt;button class=&quot;accordion__trigger&quot; data-stisla-accordion-trigger aria-expanded=&quot;false&quot; aria-controls=&quot;acc-icon-2&quot; id=&quot;acc-icon-2-trigger&quot;&gt;
+        &lt;i data-lucide=&quot;trash-2&quot;&gt;&lt;/i&gt;
+        Returns
+        &lt;i data-lucide=&quot;chevron-down&quot; class=&quot;accordion__icon&quot;&gt;&lt;/i&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class=&quot;accordion__body&quot; id=&quot;acc-icon-2&quot; role=&quot;region&quot; aria-labelledby=&quot;acc-icon-2-trigger&quot;&gt;
+      &lt;div class=&quot;accordion__body-inner&quot;&gt;
+        30-day window from delivery. Bring your order number.
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;accordion__item&quot; data-state=&quot;closed&quot;&gt;
+    &lt;h3 class=&quot;accordion__heading&quot;&gt;
+      &lt;button class=&quot;accordion__trigger&quot; data-stisla-accordion-trigger aria-expanded=&quot;false&quot; aria-controls=&quot;acc-icon-3&quot; id=&quot;acc-icon-3-trigger&quot;&gt;
+        &lt;i data-lucide=&quot;clock&quot;&gt;&lt;/i&gt;
+        Order tracking
+        &lt;i data-lucide=&quot;chevron-down&quot; class=&quot;accordion__icon&quot;&gt;&lt;/i&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class=&quot;accordion__body&quot; id=&quot;acc-icon-3&quot; role=&quot;region&quot; aria-labelledby=&quot;acc-icon-3-trigger&quot;&gt;
+      &lt;div class=&quot;accordion__body-inner&quot;&gt;
+        A tracking link emails out once your package leaves the warehouse.
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Disabled item</h2></header>
+  <p class="text-muted-foreground">A native <code>disabled</code> on the trigger fades it and blocks the toggle.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/accordion-5-0.html" title="Accordion — Disabled item 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;accordion&quot; data-stisla-accordion&gt;
+  &lt;div class=&quot;accordion__item&quot; data-state=&quot;closed&quot;&gt;
+    &lt;h3 class=&quot;accordion__heading&quot;&gt;
+      &lt;button class=&quot;accordion__trigger&quot; data-stisla-accordion-trigger aria-expanded=&quot;false&quot; aria-controls=&quot;acc-disabled-1&quot; id=&quot;acc-disabled-1-trigger&quot;&gt;
+        Active section
+        &lt;i data-lucide=&quot;chevron-down&quot; class=&quot;accordion__icon&quot;&gt;&lt;/i&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class=&quot;accordion__body&quot; id=&quot;acc-disabled-1&quot; role=&quot;region&quot; aria-labelledby=&quot;acc-disabled-1-trigger&quot;&gt;
+      &lt;div class=&quot;accordion__body-inner&quot;&gt;
+        This one opens.
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;accordion__item&quot; data-state=&quot;closed&quot;&gt;
+    &lt;h3 class=&quot;accordion__heading&quot;&gt;
+      &lt;button class=&quot;accordion__trigger&quot; data-stisla-accordion-trigger aria-expanded=&quot;false&quot; aria-controls=&quot;acc-disabled-2&quot; id=&quot;acc-disabled-2-trigger&quot; disabled&gt;
+        Locked section
+        &lt;i data-lucide=&quot;chevron-down&quot; class=&quot;accordion__icon&quot;&gt;&lt;/i&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class=&quot;accordion__body&quot; id=&quot;acc-disabled-2&quot; role=&quot;region&quot; aria-labelledby=&quot;acc-disabled-2-trigger&quot;&gt;
+      &lt;div class=&quot;accordion__body-inner&quot;&gt;
+        Body sits hidden; the trigger refuses interaction.
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Events</h2></header>
+  <p class="text-muted-foreground"><code>stisla:accordion:value-change</code> fires on the accordion root after a successful open or close. The <code>detail</code> object carries the freshly-changed item under <code>value</code>, the prior selection under <code>previousValue</code>, and the full set of currently-open items under <code>openItems</code>. Use it to sync URL hash state, persist the last-open item, or react to user navigation through the panels.</p>
+  
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Customization</h2></header>
+  <p class="text-muted-foreground">These variables retune the stack. Override on the root or any wrapper. Variable Use <code>--accordion-gap</code> Space between items <code>--accordion-padding-block</code> / <code>-padding-inline</code> Frame inset; also feeds the concentric item radius <code>--accordion-bg</code> Frame background <code>--accordion-border-color</code> / <code>-border-width</code> Frame rim <code>--accordion-radius</code> / <code>-shadow</code> Frame corner radius and elevation <code>--accordion-item-open-bg</code> / <code>-item-open-border-color</code> Open chip fill and rim <code>--accordion-trigger-padding-block</code> / <code>-padding-inline</code> Trigger interior padding <code>--accordion-trigger-font-size</code> / <code>-font-weight</code> Trigger label type <code>--accordion-trigger-color</code> / <code>-bg</code> / <code>-bg-hover</code> Trigger text, fill, and closed-item hover <code>--accordion-trigger-divider-color</code> Line under an open trigger <code>--accordion-ring</code> Focus outline color <code>--accordion-icon-size</code> / <code>-icon-color</code> / <code>-icon-transition-duration</code> Chevron size, color, and rotation timing <code>--accordion-body-color</code> Body text color <code>--accordion-body-padding-block</code> / <code>-padding-inline</code> Body interior padding</p>
+  
+  
+</section>
+</main>
+<footer class="site-footer">Stisla MCP · <a class="link" href="https://github.com/arifjsn/stisla-mcp">GitHub</a> · MIT</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

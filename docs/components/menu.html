@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu — Stisla MCP</title>
+<meta name="description" content="A floating list of actions anchored to a trigger.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("stisla-mcp-theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stisla/css@3/dist/stisla.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+@theme {
+  
+  --color-*: initial;
+
+  
+  --color-primary: oklch(0.573 0.1844 257.69);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-primary-emphasis: oklch(0.521 0.1844 257.69);
+  --color-success: oklch(0.536 0.1853 149.54);
+  --color-success-foreground: oklch(1 0 0);
+  --color-success-emphasis: oklch(0.484 0.1853 149.54);
+  --color-warning: oklch(0.7697 0.1645 70.61);
+  --color-warning-foreground: oklch(0.27 0 0);
+  --color-warning-emphasis: oklch(0.543 0.1645 70.61);
+  --color-danger: oklch(0.594 0.2229 26.82);
+  --color-danger-foreground: oklch(1 0 0);
+  --color-danger-emphasis: oklch(0.529 0.2229 26.82);
+  --color-info: oklch(0.55 0.148143 238.1044);
+  --color-info-foreground: oklch(1 0 0);
+  --color-info-emphasis: oklch(0.501 0.148143 238.1044);
+
+  
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.27 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-surface-2: oklch(0.98 0 0);
+  --color-surface-3: oklch(0.97 0 0);
+  --color-border: oklch(0.95 0 0);
+  --color-border-strong: oklch(0.93 0 0);
+  --color-muted-foreground: oklch(0.52 0 0);
+
+  
+  --color-overlay: oklch(0.155 0 0);
+  --color-overlay-foreground: oklch(0.98 0 0);
+
+  
+  --color-neutral: oklch(0.91 0 0);
+  --color-neutral-foreground: oklch(0.27 0 0); 
+
+  
+  --color-accent: oklch(0.96 0 0);
+  --color-accent-foreground: oklch(0.27 0 0);
+  --color-highlight: color-mix(in oklch, var(--color-primary) 12%, transparent);
+  --color-highlight-foreground: var(--color-primary-emphasis);
+
+  
+  --color-ring: var(--color-primary);
+
+  
+  
+  --radius: 1rem;
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+  --shadow-sm:
+    0 1px 2px 0 color-mix(in oklch, black 5%, transparent),
+    0 1px 3px 0 color-mix(in oklch, black 4%, transparent);
+  --shadow-md:
+    0 2px 6px -1px color-mix(in oklch, black 5%, transparent),
+    0 8px 16px -4px color-mix(in oklch, black 6%, transparent);
+  --shadow-lg:
+    0 4px 12px -2px color-mix(in oklch, black 6%, transparent),
+    0 16px 36px -8px color-mix(in oklch, black 9%, transparent);
+  --shadow-xl:
+    0 8px 24px -4px color-mix(in oklch, black 7%, transparent),
+    0 24px 56px -12px color-mix(in oklch, black 12%, transparent);
+
+  
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+
+  
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-overlay: 1030;
+  --z-index-modal: 1040;
+  --z-index-popover: 1050;
+  --z-index-toast: 1060;
+  --z-index-tooltip: 1070;
+
+  --transition-duration-fast: 120ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 320ms;
+}
+
+:root {
+  @variant dark {
+    --color-background: oklch(0.155 0 0);
+    --color-foreground: oklch(0.97 0 0);
+    --color-surface: oklch(0.18 0 0);
+    --color-surface-2: oklch(0.21 0 0);
+    --color-surface-3: oklch(0.23 0 0);
+    --color-border: oklch(0.25 0 0);
+    --color-border-strong: oklch(0.32 0 0);
+    --color-muted-foreground: oklch(0.72 0 0);
+    --color-neutral: oklch(0.27 0 0);
+    --color-neutral-foreground: oklch(0.97 0 0);
+    --color-accent: oklch(0.26 0 0);
+    --color-accent-foreground: oklch(0.97 0 0);
+    
+    --color-primary-emphasis: oklch(0.625 0.1844 257.69);
+    --color-success-emphasis: oklch(0.594 0.1853 149.54);
+    --color-warning-emphasis: oklch(0.663 0.1645 70.61);
+    --color-danger-emphasis: oklch(0.641 0.2229 26.82);
+    --color-info-emphasis: oklch(0.609 0.148143 238.1044);
+  }
+}
+
+
+:root {
+  --st-border-width: 1px;
+}
+
+
+@layer base {
+  body {
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+</style>
+<script src="https://unpkg.com/lucide@1.21.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stisla/vanilla@3/dist/stisla.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="min-h-screen">
+<header class="site-header">
+  <nav class="navbar navbar--block navbar--expand max-w-6xl mx-auto px-4 sm:px-6" aria-label="Main">
+    <a class="navbar__brand" href="../index.html"><i data-lucide="hexagon"></i><span>Stisla MCP</span></a>
+    <div class="navbar__menu flex items-center gap-1">
+      <ul class="navbar__nav">
+        <li><a class="navbar__button" href="../index.html#install">Install</a></li>
+        <li><a class="navbar__button" href="../index.html#tools">Tools</a></li>
+        <li><a class="navbar__button" href="../index.html#recipes">Recipes</a></li>
+        <li><a class="navbar__button" href="../components/index.html" data-state="active">Components</a></li>
+      </ul>
+      <button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-theme-toggle aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="button button--sm button--outline button--neutral" href="https://github.com/arifjsn/stisla-mcp" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+    </div>
+  </nav>
+</header>
+<main class="page max-w-4xl mx-auto p-4 sm:p-6">
+  <nav class="text-sm text-muted-foreground mb-4"><a class="link" href="index.html">← All components</a></nav>
+  <header class="page__header">
+    <div class="page__headline">
+      <h1 class="page__title">Menu</h1>
+      <p class="page__description">A floating list of actions anchored to a trigger.</p>
+    </div>
+    <div class="page__action"><a class="button button--outline button--neutral button--sm" href="https://stisla.dev/docs/vanilla/menu" target="_blank" rel="noopener">Official docs <i data-lucide="external-link"></i></a></div>
+  </header>
+  <section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Basic</h2></header>
+  <p class="text-muted-foreground">The <code>.menu</code> wrapper holds a trigger and a <code>.menu__popup</code> surface of <code>.menu__item</code> rows. Give the popup an <code>id</code> + <code>data-stisla-menu</code>, point a <code>data-stisla-menu-trigger=&quot;id&quot;</code> button at it, and the <code>@stisla/vanilla</code> layer positions it with Floating UI and wires arrow-key navigation, typeahead, and outside-click / ESC dismiss. Navigable rows are matched by <code>role</code>, the keyboard cursor is <code>data-highlighted</code>, and a checkable row flips <code>data-state=&quot;checked&quot;</code>. The demos below are live. Rows take a leading icon and an optional trailing <code>.menu__shortcut</code>. A <code>.menu__separator</code> splits groups, and <code>.menu__item--danger</code> marks a destructive action.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/menu-0-0.html" title="Menu — Basic 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;menu&quot;&gt;
+  &lt;button class=&quot;button button--neutral&quot; data-stisla-menu-trigger=&quot;menu-basic&quot; aria-haspopup=&quot;menu&quot; aria-expanded=&quot;false&quot;&gt;Actions&lt;/button&gt;
+  &lt;div class=&quot;menu__popup&quot; id=&quot;menu-basic&quot; data-stisla-menu role=&quot;menu&quot; data-state=&quot;closed&quot;&gt;
+    &lt;button class=&quot;menu__item&quot; role=&quot;menuitem&quot;&gt;&lt;i data-lucide=&quot;pencil&quot;&gt;&lt;/i&gt; Edit &lt;span class=&quot;menu__shortcut&quot;&gt;⌘E&lt;/span&gt;&lt;/button&gt;
+    &lt;button class=&quot;menu__item&quot; role=&quot;menuitem&quot;&gt;&lt;i data-lucide=&quot;copy&quot;&gt;&lt;/i&gt; Duplicate &lt;span class=&quot;menu__shortcut&quot;&gt;⌘D&lt;/span&gt;&lt;/button&gt;
+    &lt;button class=&quot;menu__item&quot; role=&quot;menuitem&quot;&gt;&lt;i data-lucide=&quot;share-2&quot;&gt;&lt;/i&gt; Share&lt;/button&gt;
+    &lt;hr class=&quot;menu__separator&quot; role=&quot;separator&quot; /&gt;
+    &lt;button class=&quot;menu__item menu__item--danger&quot; role=&quot;menuitem&quot;&gt;&lt;i data-lucide=&quot;trash-2&quot;&gt;&lt;/i&gt; Delete &lt;span class=&quot;menu__shortcut&quot;&gt;⌫&lt;/span&gt;&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Keyboard</h2></header>
+  <p class="text-muted-foreground">The trigger behaves like a menu button. Open it with Enter , Space , or ArrowDown ; the first enabled item takes focus. ArrowDown / ArrowUp : move focus through enabled items (wraps at the ends) Home / End : focus the first / last enabled item Enter / Space : activate the focused item Escape : close the menu and return focus to the trigger Tab : close the menu and move focus to the next element on the page</p>
+  
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">With icons</h2></header>
+  <p class="text-muted-foreground">Drop an <code>&lt;i data-lucide&gt;</code> as the first child of an item. The icon pins to 1rem and inherits the row color on hover so it tracks the surface naturally.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/menu-2-0.html" title="Menu — With icons 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;menu&quot;&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-menu-trigger=&quot;menu-icons&quot; aria-haspopup=&quot;menu&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;menu-icons&quot;&gt;Account&lt;/button&gt;
+  &lt;div class=&quot;menu__popup&quot; id=&quot;menu-icons&quot; data-stisla-menu role=&quot;menu&quot; data-state=&quot;closed&quot;&gt;
+    &lt;a href=&quot;#&quot; class=&quot;menu__item&quot; role=&quot;menuitem&quot;&gt;&lt;i data-lucide=&quot;user&quot;&gt;&lt;/i&gt;&lt;span&gt;Profile&lt;/span&gt;&lt;/a&gt;
+    &lt;a href=&quot;#&quot; class=&quot;menu__item&quot; role=&quot;menuitem&quot;&gt;&lt;i data-lucide=&quot;settings&quot;&gt;&lt;/i&gt;&lt;span&gt;Settings&lt;/span&gt;&lt;/a&gt;
+    &lt;a href=&quot;#&quot; class=&quot;menu__item&quot; role=&quot;menuitem&quot;&gt;&lt;i data-lucide=&quot;bell&quot;&gt;&lt;/i&gt;&lt;span&gt;Notifications&lt;/span&gt;&lt;/a&gt;
+    &lt;hr class=&quot;menu__separator&quot; role=&quot;separator&quot; /&gt;
+    &lt;a href=&quot;#&quot; class=&quot;menu__item&quot; role=&quot;menuitem&quot;&gt;&lt;i data-lucide=&quot;log-out&quot;&gt;&lt;/i&gt;&lt;span&gt;Sign out&lt;/span&gt;&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Headers and dividers</h2></header>
+  <p class="text-muted-foreground">Use <code>.menu__group-label</code> to label a section and <code>.menu__separator</code> to separate groups. Wrap rows in a <code>role=&quot;group&quot;</code> with <code>aria-labelledby</code> pointing at the header so screen readers announce the grouping.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/menu-3-0.html" title="Menu — Headers and dividers 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;menu&quot;&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-menu-trigger=&quot;menu-groups&quot; aria-haspopup=&quot;menu&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;menu-groups&quot;&gt;Workspace&lt;/button&gt;
+  &lt;div class=&quot;menu__popup&quot; id=&quot;menu-groups&quot; data-stisla-menu role=&quot;menu&quot; data-state=&quot;closed&quot;&gt;
+    &lt;div class=&quot;menu__group&quot; role=&quot;group&quot; aria-labelledby=&quot;menu-groups-account&quot;&gt;
+      &lt;h3 class=&quot;menu__group-label&quot; id=&quot;menu-groups-account&quot;&gt;Account&lt;/h3&gt;
+      &lt;a href=&quot;#&quot; class=&quot;menu__item&quot; role=&quot;menuitem&quot;&gt;Profile&lt;/a&gt;
+      &lt;a href=&quot;#&quot; class=&quot;menu__item&quot; role=&quot;menuitem&quot;&gt;Billing&lt;/a&gt;
+    &lt;/div&gt;
+    &lt;hr class=&quot;menu__separator&quot; role=&quot;separator&quot; /&gt;
+    &lt;div class=&quot;menu__group&quot; role=&quot;group&quot; aria-labelledby=&quot;menu-groups-workspace&quot;&gt;
+      &lt;h3 class=&quot;menu__group-label&quot; id=&quot;menu-groups-workspace&quot;&gt;Workspace&lt;/h3&gt;
+      &lt;a href=&quot;#&quot; class=&quot;menu__item&quot; role=&quot;menuitem&quot;&gt;Members&lt;/a&gt;
+      &lt;a href=&quot;#&quot; class=&quot;menu__item&quot; role=&quot;menuitem&quot;&gt;Settings&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Active and disabled</h2></header>
+  <p class="text-muted-foreground">Mark the user&#39;s currently-applied choice with <code>aria-current=&quot;true&quot;</code> or <code>data-state=&quot;active&quot;</code>. Both paint the persistent selected fill. Disabled rows take <code>aria-disabled=&quot;true&quot;</code> on anchors or the native <code>disabled</code> attribute on buttons.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/menu-4-0.html" title="Menu — Active and disabled 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;menu&quot;&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-menu-trigger=&quot;menu-sort&quot; aria-haspopup=&quot;menu&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;menu-sort&quot;&gt;Sort by&lt;/button&gt;
+  &lt;div class=&quot;menu__popup&quot; id=&quot;menu-sort&quot; data-stisla-menu role=&quot;menu&quot; data-state=&quot;closed&quot;&gt;
+    &lt;button class=&quot;menu__item&quot; role=&quot;menuitem&quot; aria-current=&quot;true&quot;&gt;Newest first&lt;/button&gt;
+    &lt;button class=&quot;menu__item&quot; role=&quot;menuitem&quot;&gt;Oldest first&lt;/button&gt;
+    &lt;button class=&quot;menu__item&quot; role=&quot;menuitem&quot;&gt;Alphabetical&lt;/button&gt;
+    &lt;button class=&quot;menu__item&quot; role=&quot;menuitem&quot; disabled&gt;By owner (Pro)&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Destructive items</h2></header>
+  <p class="text-muted-foreground">Add <code>.menu__item--danger</code> for actions that delete data or sign the user out. The color flips to the danger token and hover paints a soft danger tint instead of the standard accent fill so the row never reads like a routine choice.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/menu-5-0.html" title="Menu — Destructive items 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;menu&quot;&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-menu-trigger=&quot;menu-danger&quot; aria-haspopup=&quot;menu&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;menu-danger&quot;&gt;Manage project&lt;/button&gt;
+  &lt;div class=&quot;menu__popup&quot; id=&quot;menu-danger&quot; data-stisla-menu role=&quot;menu&quot; data-state=&quot;closed&quot;&gt;
+    &lt;button class=&quot;menu__item&quot; role=&quot;menuitem&quot;&gt;&lt;i data-lucide=&quot;pencil&quot;&gt;&lt;/i&gt;&lt;span&gt;Rename&lt;/span&gt;&lt;/button&gt;
+    &lt;button class=&quot;menu__item&quot; role=&quot;menuitem&quot;&gt;&lt;i data-lucide=&quot;copy&quot;&gt;&lt;/i&gt;&lt;span&gt;Duplicate&lt;/span&gt;&lt;/button&gt;
+    &lt;button class=&quot;menu__item&quot; role=&quot;menuitem&quot;&gt;&lt;i data-lucide=&quot;archive&quot;&gt;&lt;/i&gt;&lt;span&gt;Archive&lt;/span&gt;&lt;/button&gt;
+    &lt;hr class=&quot;menu__separator&quot; role=&quot;separator&quot; /&gt;
+    &lt;button class=&quot;menu__item menu__item--danger&quot; role=&quot;menuitem&quot;&gt;&lt;i data-lucide=&quot;trash-2&quot;&gt;&lt;/i&gt;&lt;span&gt;Delete project&lt;/span&gt;&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Checkbox items</h2></header>
+  <p class="text-muted-foreground">Items with <code>role=&quot;menuitemcheckbox&quot;</code> toggle between checked and unchecked on click. The framework flips <code>data-state</code> and <code>aria-checked</code>; the leading <code>.menu__indicator</code> slot paints the check glyph when checked. The menu stays open between toggles via <code>data-stisla-menu-auto-close=&quot;outside&quot;</code>.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/menu-6-0.html" title="Menu — Checkbox items 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;menu&quot;&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-menu-trigger=&quot;menu-check&quot; aria-haspopup=&quot;menu&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;menu-check&quot;&gt;View&lt;/button&gt;
+  &lt;div class=&quot;menu__popup&quot; id=&quot;menu-check&quot; data-stisla-menu data-stisla-menu-auto-close=&quot;outside&quot; role=&quot;menu&quot; data-state=&quot;closed&quot;&gt;
+    &lt;button class=&quot;menu__item&quot; role=&quot;menuitemcheckbox&quot; data-state=&quot;checked&quot; aria-checked=&quot;true&quot;&gt;&lt;span class=&quot;menu__indicator&quot;&gt;&lt;i data-lucide=&quot;check&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span&gt;Show grid&lt;/span&gt;&lt;/button&gt;
+    &lt;button class=&quot;menu__item&quot; role=&quot;menuitemcheckbox&quot; data-state=&quot;unchecked&quot; aria-checked=&quot;false&quot;&gt;&lt;span class=&quot;menu__indicator&quot;&gt;&lt;i data-lucide=&quot;check&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span&gt;Show ruler&lt;/span&gt;&lt;/button&gt;
+    &lt;button class=&quot;menu__item&quot; role=&quot;menuitemcheckbox&quot; data-state=&quot;checked&quot; aria-checked=&quot;true&quot;&gt;&lt;span class=&quot;menu__indicator&quot;&gt;&lt;i data-lucide=&quot;check&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span&gt;Snap to pixels&lt;/span&gt;&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Radio items</h2></header>
+  <p class="text-muted-foreground">Items with <code>role=&quot;menuitemradio&quot;</code> inside a <code>role=&quot;group&quot;</code> behave like a radio group. Clicking one item checks it and unchecks every sibling in the same group. They use the same indicator slot as checkbox items.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/menu-7-0.html" title="Menu — Radio items 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;menu&quot;&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-menu-trigger=&quot;menu-radio&quot; aria-haspopup=&quot;menu&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;menu-radio&quot;&gt;Theme&lt;/button&gt;
+  &lt;div class=&quot;menu__popup&quot; id=&quot;menu-radio&quot; data-stisla-menu data-stisla-menu-auto-close=&quot;outside&quot; role=&quot;menu&quot; data-state=&quot;closed&quot;&gt;
+    &lt;div role=&quot;group&quot; aria-labelledby=&quot;menu-radio-header&quot; class=&quot;flex flex-col gap-0.5&quot;&gt;
+      &lt;h3 class=&quot;menu__group-label&quot; id=&quot;menu-radio-header&quot;&gt;Appearance&lt;/h3&gt;
+      &lt;button class=&quot;menu__item&quot; role=&quot;menuitemradio&quot; data-state=&quot;checked&quot; aria-checked=&quot;true&quot;&gt;&lt;span class=&quot;menu__indicator&quot;&gt;&lt;i data-lucide=&quot;check&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span&gt;Light&lt;/span&gt;&lt;/button&gt;
+      &lt;button class=&quot;menu__item&quot; role=&quot;menuitemradio&quot; data-state=&quot;unchecked&quot; aria-checked=&quot;false&quot;&gt;&lt;span class=&quot;menu__indicator&quot;&gt;&lt;i data-lucide=&quot;check&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span&gt;Dark&lt;/span&gt;&lt;/button&gt;
+      &lt;button class=&quot;menu__item&quot; role=&quot;menuitemradio&quot; data-state=&quot;unchecked&quot; aria-checked=&quot;false&quot;&gt;&lt;span class=&quot;menu__indicator&quot;&gt;&lt;i data-lucide=&quot;check&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span&gt;System&lt;/span&gt;&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Item shortcuts</h2></header>
+  <p class="text-muted-foreground">Append a <code>.menu__shortcut</code> chip after the label and auto-margin pushes it to the trailing edge of the row. Pair with <code>&lt;kbd&gt;</code> for the keystroke glyphs. The chip color inherits in hover and active paint so it stays readable on the highlight surface.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/menu-8-0.html" title="Menu — Item shortcuts 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;menu&quot;&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-menu-trigger=&quot;menu-shortcut&quot; aria-haspopup=&quot;menu&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;menu-shortcut&quot;&gt;File&lt;/button&gt;
+  &lt;div class=&quot;menu__popup max-w-56&quot; id=&quot;menu-shortcut&quot; data-stisla-menu role=&quot;menu&quot; data-state=&quot;closed&quot;&gt;
+    &lt;button class=&quot;menu__item&quot; role=&quot;menuitem&quot;&gt;&lt;span&gt;New file&lt;/span&gt;&lt;span class=&quot;menu__shortcut&quot;&gt;&lt;kbd&gt;⌘&lt;/kbd&gt;&lt;kbd&gt;N&lt;/kbd&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;button class=&quot;menu__item&quot; role=&quot;menuitem&quot;&gt;&lt;span&gt;Open…&lt;/span&gt;&lt;span class=&quot;menu__shortcut&quot;&gt;&lt;kbd&gt;⌘&lt;/kbd&gt;&lt;kbd&gt;O&lt;/kbd&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;button class=&quot;menu__item&quot; role=&quot;menuitem&quot;&gt;&lt;span&gt;Save&lt;/span&gt;&lt;span class=&quot;menu__shortcut&quot;&gt;&lt;kbd&gt;⌘&lt;/kbd&gt;&lt;kbd&gt;S&lt;/kbd&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;hr class=&quot;menu__separator&quot; role=&quot;separator&quot; /&gt;
+    &lt;button class=&quot;menu__item&quot; role=&quot;menuitem&quot;&gt;&lt;span&gt;Print&lt;/span&gt;&lt;span class=&quot;menu__shortcut&quot;&gt;&lt;kbd&gt;⌘&lt;/kbd&gt;&lt;kbd&gt;P&lt;/kbd&gt;&lt;/span&gt;&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Media rows</h2></header>
+  <p class="text-muted-foreground">Borrow the <code>.media</code> row for notification or message menus that pair an avatar or icon with a title and supporting lines. Give each row <code>role=&quot;menuitem&quot;</code> and the menu folds it into keyboard navigation. The menu matches items by their role, so hover and arrow-key highlight paint the same as a plain item and round to the same row corners.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/menu-9-0.html" title="Menu — Media rows 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;menu&quot;&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-menu-trigger=&quot;menu-media&quot; aria-haspopup=&quot;menu&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;menu-media&quot;&gt;Notifications&lt;/button&gt;
+  &lt;div class=&quot;menu__popup w-80&quot; id=&quot;menu-media&quot; data-stisla-menu role=&quot;menu&quot; data-state=&quot;closed&quot;&gt;
+    &lt;a href=&quot;#&quot; class=&quot;media media--seamless items-start&quot; role=&quot;menuitem&quot;&gt;
+      &lt;div class=&quot;media__figure mt-1&quot;&gt;&lt;span class=&quot;icon-box icon-box--primary&quot;&gt;&lt;i data-lucide=&quot;shopping-bag&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;media__content&quot;&gt;
+        &lt;div class=&quot;media__title&quot;&gt;New order #10428&lt;/div&gt;
+        &lt;div class=&quot;media__description&quot;&gt;Acme Corp placed an order for 12 items.&lt;/div&gt;
+        &lt;div class=&quot;media__meta&quot;&gt;2 minutes ago&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/a&gt;
+    &lt;a href=&quot;#&quot; class=&quot;media media--seamless items-start&quot; role=&quot;menuitem&quot;&gt;
+      &lt;div class=&quot;media__figure mt-1&quot;&gt;&lt;span class=&quot;icon-box icon-box--warning&quot;&gt;&lt;i data-lucide=&quot;triangle-alert&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;media__content&quot;&gt;
+        &lt;div class=&quot;media__title&quot;&gt;Low stock&lt;/div&gt;
+        &lt;div class=&quot;media__description&quot;&gt;Headphone Blitz is down to 4 units.&lt;/div&gt;
+        &lt;div class=&quot;media__meta&quot;&gt;1 hour ago&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/a&gt;
+    &lt;a href=&quot;#&quot; class=&quot;media media--seamless items-start&quot; role=&quot;menuitem&quot;&gt;
+      &lt;div class=&quot;media__figure mt-1&quot;&gt;&lt;span class=&quot;icon-box icon-box--success&quot;&gt;&lt;i data-lucide=&quot;user-plus&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;media__content&quot;&gt;
+        &lt;div class=&quot;media__title&quot;&gt;12 new customers&lt;/div&gt;
+        &lt;div class=&quot;media__description&quot;&gt;Sign-ups climbed this week.&lt;/div&gt;
+        &lt;div class=&quot;media__meta&quot;&gt;Today&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/a&gt;
+    &lt;hr class=&quot;menu__separator&quot; role=&quot;separator&quot; /&gt;
+    &lt;a href=&quot;#&quot; class=&quot;menu__item justify-center&quot; role=&quot;menuitem&quot;&gt;View all notifications&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Placement</h2></header>
+  <p class="text-muted-foreground">Set <code>data-stisla-menu-placement</code> on the menu to override the default <code>bottom-start</code>. Floating UI flips the menu automatically when it would overflow the viewport, so the value is a preference.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/menu-10-0.html" title="Menu — Placement 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;menu&quot;&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-menu-trigger=&quot;menu-top&quot; aria-haspopup=&quot;menu&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;menu-top&quot;&gt;Top&lt;/button&gt;
+  &lt;div class=&quot;menu__popup&quot; id=&quot;menu-top&quot; data-stisla-menu data-stisla-menu-placement=&quot;top&quot; role=&quot;menu&quot; data-state=&quot;closed&quot;&gt;
+    &lt;button class=&quot;menu__item&quot; role=&quot;menuitem&quot;&gt;Action&lt;/button&gt;
+    &lt;button class=&quot;menu__item&quot; role=&quot;menuitem&quot;&gt;Another action&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;menu&quot;&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-menu-trigger=&quot;menu-right&quot; aria-haspopup=&quot;menu&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;menu-right&quot;&gt;Right&lt;/button&gt;
+  &lt;div class=&quot;menu__popup&quot; id=&quot;menu-right&quot; data-stisla-menu data-stisla-menu-placement=&quot;right-start&quot; role=&quot;menu&quot; data-state=&quot;closed&quot;&gt;
+    &lt;button class=&quot;menu__item&quot; role=&quot;menuitem&quot;&gt;Action&lt;/button&gt;
+    &lt;button class=&quot;menu__item&quot; role=&quot;menuitem&quot;&gt;Another action&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;menu&quot;&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-menu-trigger=&quot;menu-left&quot; aria-haspopup=&quot;menu&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;menu-left&quot;&gt;Left&lt;/button&gt;
+  &lt;div class=&quot;menu__popup&quot; id=&quot;menu-left&quot; data-stisla-menu data-stisla-menu-placement=&quot;left-start&quot; role=&quot;menu&quot; data-state=&quot;closed&quot;&gt;
+    &lt;button class=&quot;menu__item&quot; role=&quot;menuitem&quot;&gt;Action&lt;/button&gt;
+    &lt;button class=&quot;menu__item&quot; role=&quot;menuitem&quot;&gt;Another action&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;menu&quot;&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-menu-trigger=&quot;menu-bottom-end&quot; aria-haspopup=&quot;menu&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;menu-bottom-end&quot;&gt;Bottom-end&lt;/button&gt;
+  &lt;div class=&quot;menu__popup&quot; id=&quot;menu-bottom-end&quot; data-stisla-menu data-stisla-menu-placement=&quot;bottom-end&quot; role=&quot;menu&quot; data-state=&quot;closed&quot;&gt;
+    &lt;button class=&quot;menu__item&quot; role=&quot;menuitem&quot;&gt;Action&lt;/button&gt;
+    &lt;button class=&quot;menu__item&quot; role=&quot;menuitem&quot;&gt;Another action&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Events</h2></header>
+  <p class="text-muted-foreground">Four events fire on the <code>.menu</code> root. The <code>opening</code> and <code>closing</code> events are cancelable. <code>stisla:menu:opening</code> fires before the menu mounts. Call <code>preventDefault()</code> to abort. <code>stisla:menu:opened</code> fires once the menu is positioned and focus has moved to the first item. <code>stisla:menu:closing</code> fires before the menu dismisses. Call <code>preventDefault()</code> to keep it open. <code>stisla:menu:closed</code> fires once the menu is hidden and focus has returned to the trigger.</p>
+  
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Customization</h2></header>
+  <p class="text-muted-foreground">These variables retune the menu. Override on the root or any wrapper. Variable Use <code>--menu-z-index</code> Overlay stacking order <code>--menu-min-width</code> Popup minimum width <code>--menu-gap</code> Gap between rows <code>--menu-padding-block</code> / <code>-padding-inline</code> Popup interior padding; the inline value also feeds the concentric item radius <code>--menu-bg</code> / <code>-color</code> / <code>-border-color</code> Popup fill, text, and rim <code>--menu-radius</code> / <code>-shadow</code> Popup corner radius and elevation <code>--menu-item-gap</code> / <code>-item-min-height</code> / <code>-item-padding-block</code> / <code>-item-padding-inline</code> Row layout <code>--menu-item-bg-hover</code> / <code>-item-color-hover</code> Hover and keyboard-highlight paint (accent) <code>--menu-item-bg-active</code> / <code>-item-color-active</code> Selected-row paint (highlight) <code>--menu-item-color-disabled</code> Disabled row text <code>--menu-item-color-danger</code> / <code>-item-bg-danger-hover</code> Destructive row text and hover tint <code>--menu-item-icon-size</code> / <code>-item-icon-color</code> Leading icon size and color (tracks row text by default) <code>--menu-shortcut-font-size</code> / <code>-shortcut-color</code> Trailing shortcut chip type <code>--menu-group-label-*</code> Section label padding, type, and color <code>--menu-separator-color</code> / <code>-separator-margin-block</code> Divider stroke and spacing <code>--menu-transition-duration</code> Open fade timing; zeroed under reduced-motion</p>
+  
+  
+</section>
+</main>
+<footer class="site-footer">Stisla MCP · <a class="link" href="https://github.com/arifjsn/stisla-mcp">GitHub</a> · MIT</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

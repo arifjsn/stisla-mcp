@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collapsible — Stisla MCP</title>
+<meta name="description" content="A region that opens and closes from a trigger.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("stisla-mcp-theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stisla/css@3/dist/stisla.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+@theme {
+  
+  --color-*: initial;
+
+  
+  --color-primary: oklch(0.573 0.1844 257.69);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-primary-emphasis: oklch(0.521 0.1844 257.69);
+  --color-success: oklch(0.536 0.1853 149.54);
+  --color-success-foreground: oklch(1 0 0);
+  --color-success-emphasis: oklch(0.484 0.1853 149.54);
+  --color-warning: oklch(0.7697 0.1645 70.61);
+  --color-warning-foreground: oklch(0.27 0 0);
+  --color-warning-emphasis: oklch(0.543 0.1645 70.61);
+  --color-danger: oklch(0.594 0.2229 26.82);
+  --color-danger-foreground: oklch(1 0 0);
+  --color-danger-emphasis: oklch(0.529 0.2229 26.82);
+  --color-info: oklch(0.55 0.148143 238.1044);
+  --color-info-foreground: oklch(1 0 0);
+  --color-info-emphasis: oklch(0.501 0.148143 238.1044);
+
+  
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.27 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-surface-2: oklch(0.98 0 0);
+  --color-surface-3: oklch(0.97 0 0);
+  --color-border: oklch(0.95 0 0);
+  --color-border-strong: oklch(0.93 0 0);
+  --color-muted-foreground: oklch(0.52 0 0);
+
+  
+  --color-overlay: oklch(0.155 0 0);
+  --color-overlay-foreground: oklch(0.98 0 0);
+
+  
+  --color-neutral: oklch(0.91 0 0);
+  --color-neutral-foreground: oklch(0.27 0 0); 
+
+  
+  --color-accent: oklch(0.96 0 0);
+  --color-accent-foreground: oklch(0.27 0 0);
+  --color-highlight: color-mix(in oklch, var(--color-primary) 12%, transparent);
+  --color-highlight-foreground: var(--color-primary-emphasis);
+
+  
+  --color-ring: var(--color-primary);
+
+  
+  
+  --radius: 1rem;
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+  --shadow-sm:
+    0 1px 2px 0 color-mix(in oklch, black 5%, transparent),
+    0 1px 3px 0 color-mix(in oklch, black 4%, transparent);
+  --shadow-md:
+    0 2px 6px -1px color-mix(in oklch, black 5%, transparent),
+    0 8px 16px -4px color-mix(in oklch, black 6%, transparent);
+  --shadow-lg:
+    0 4px 12px -2px color-mix(in oklch, black 6%, transparent),
+    0 16px 36px -8px color-mix(in oklch, black 9%, transparent);
+  --shadow-xl:
+    0 8px 24px -4px color-mix(in oklch, black 7%, transparent),
+    0 24px 56px -12px color-mix(in oklch, black 12%, transparent);
+
+  
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+
+  
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-overlay: 1030;
+  --z-index-modal: 1040;
+  --z-index-popover: 1050;
+  --z-index-toast: 1060;
+  --z-index-tooltip: 1070;
+
+  --transition-duration-fast: 120ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 320ms;
+}
+
+:root {
+  @variant dark {
+    --color-background: oklch(0.155 0 0);
+    --color-foreground: oklch(0.97 0 0);
+    --color-surface: oklch(0.18 0 0);
+    --color-surface-2: oklch(0.21 0 0);
+    --color-surface-3: oklch(0.23 0 0);
+    --color-border: oklch(0.25 0 0);
+    --color-border-strong: oklch(0.32 0 0);
+    --color-muted-foreground: oklch(0.72 0 0);
+    --color-neutral: oklch(0.27 0 0);
+    --color-neutral-foreground: oklch(0.97 0 0);
+    --color-accent: oklch(0.26 0 0);
+    --color-accent-foreground: oklch(0.97 0 0);
+    
+    --color-primary-emphasis: oklch(0.625 0.1844 257.69);
+    --color-success-emphasis: oklch(0.594 0.1853 149.54);
+    --color-warning-emphasis: oklch(0.663 0.1645 70.61);
+    --color-danger-emphasis: oklch(0.641 0.2229 26.82);
+    --color-info-emphasis: oklch(0.609 0.148143 238.1044);
+  }
+}
+
+
+:root {
+  --st-border-width: 1px;
+}
+
+
+@layer base {
+  body {
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+</style>
+<script src="https://unpkg.com/lucide@1.21.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stisla/vanilla@3/dist/stisla.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="min-h-screen">
+<header class="site-header">
+  <nav class="navbar navbar--block navbar--expand max-w-6xl mx-auto px-4 sm:px-6" aria-label="Main">
+    <a class="navbar__brand" href="../index.html"><i data-lucide="hexagon"></i><span>Stisla MCP</span></a>
+    <div class="navbar__menu flex items-center gap-1">
+      <ul class="navbar__nav">
+        <li><a class="navbar__button" href="../index.html#install">Install</a></li>
+        <li><a class="navbar__button" href="../index.html#tools">Tools</a></li>
+        <li><a class="navbar__button" href="../index.html#recipes">Recipes</a></li>
+        <li><a class="navbar__button" href="../components/index.html" data-state="active">Components</a></li>
+      </ul>
+      <button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-theme-toggle aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="button button--sm button--outline button--neutral" href="https://github.com/arifjsn/stisla-mcp" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+    </div>
+  </nav>
+</header>
+<main class="page max-w-4xl mx-auto p-4 sm:p-6">
+  <nav class="text-sm text-muted-foreground mb-4"><a class="link" href="index.html">← All components</a></nav>
+  <header class="page__header">
+    <div class="page__headline">
+      <h1 class="page__title">Collapsible</h1>
+      <p class="page__description">A region that opens and closes from a trigger.</p>
+    </div>
+    <div class="page__action"><a class="button button--outline button--neutral button--sm" href="https://stisla.dev/docs/vanilla/collapsible" target="_blank" rel="noopener">Official docs <i data-lucide="external-link"></i></a></div>
+  </header>
+  <section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Basic</h2></header>
+  <p class="text-muted-foreground">The primitive that <code>.accordion</code>, <code>.sidebar</code> submenus, and <code>.navbar</code> mobile menu compose for their own collapse behavior. A trigger button and a content region tied by id. The trigger points at the region via <code>data-stisla-collapsible-trigger</code>; the region carries <code>data-stisla-collapsible</code> and <code>data-state=&quot;open&quot;</code> or <code>&quot;closed&quot;</code> driving the paint. The height transition runs around every state flip.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/collapsible-0-0.html" title="Collapsible — Basic 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col items-center&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;button button--neutral&quot; data-stisla-collapsible-trigger=&quot;collapsible-basic&quot; aria-controls=&quot;collapsible-basic&quot; aria-expanded=&quot;false&quot;&gt;Toggle details&lt;/button&gt;
+  &lt;div id=&quot;collapsible-basic&quot; class=&quot;collapsible&quot; data-stisla-collapsible data-state=&quot;closed&quot; role=&quot;region&quot;&gt;
+    &lt;div class=&quot;rounded-md border border-border bg-(--color-surface) p-4 mt-2&quot;&gt;A collapsible is a region whose visibility flips between open and closed. The state lives on the element itself; the height transition runs around the flip so the panel does not jump.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Keyboard</h2></header>
+  <p class="text-muted-foreground">The trigger is whatever element you wire to the region. The collapsible itself adds no key bindings beyond the trigger&#39;s native ones. When the trigger is a native <code>&lt;button&gt;</code>, the browser handles focus and activation. Tab : focus the trigger Enter / Space : toggle the panel</p>
+  
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Open by default</h2></header>
+  <p class="text-muted-foreground">Render the region with <code>data-state=&quot;open&quot;</code> to start open. The trigger&#39;s <code>aria-expanded</code> follows on construction.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/collapsible-2-0.html" title="Collapsible — Open by default 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col items-center&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;button button--neutral&quot; data-stisla-collapsible-trigger=&quot;collapsible-open&quot; aria-controls=&quot;collapsible-open&quot; aria-expanded=&quot;true&quot;&gt;Toggle details&lt;/button&gt;
+  &lt;div id=&quot;collapsible-open&quot; class=&quot;collapsible&quot; data-stisla-collapsible data-state=&quot;open&quot; role=&quot;region&quot;&gt;
+    &lt;div class=&quot;rounded-md border border-border bg-(--color-surface) p-4 mt-2&quot;&gt;This region started open. Click the trigger to close it. The opening transition is the same one the trigger fires.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Inside a card</h2></header>
+  <p class="text-muted-foreground">A common shape: a card with extra detail hidden behind a trigger. The region&#39;s content owns its own surface so the card body doesn&#39;t paint inside the collapsed footprint.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/collapsible-3-0.html" title="Collapsible — Inside a card 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;card max-w-96&quot;&gt;
+  &lt;div class=&quot;card__body&quot;&gt;
+    &lt;h4 class=&quot;card__title&quot;&gt;API token&lt;/h4&gt;
+    &lt;p class=&quot;card__text text-muted-foreground&quot;&gt;Created two weeks ago. Last used yesterday.&lt;/p&gt;
+    &lt;div class=&quot;mt-3 flex flex-wrap items-center gap-2&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button button--sm button--ghost button--neutral button--flush-start&quot; data-stisla-collapsible-trigger=&quot;collapsible-card&quot; aria-controls=&quot;collapsible-card&quot; aria-expanded=&quot;false&quot;&gt;Show permissions&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div id=&quot;collapsible-card&quot; class=&quot;collapsible&quot; data-stisla-collapsible data-state=&quot;closed&quot; role=&quot;region&quot;&gt;
+      &lt;ul class=&quot;m-0 text-muted-foreground&quot;&gt;
+        &lt;li&gt;read:repo&lt;/li&gt;
+        &lt;li&gt;write:issues&lt;/li&gt;
+        &lt;li&gt;read:user&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Programmatic control</h2></header>
+  <p class="text-muted-foreground">Build a <code>Stisla.Collapsible</code> directly to drive a region from code. The buttons below call <code>open()</code>, <code>close()</code>, and <code>toggle()</code> on an instance from <code>Stisla.Collapsible.getOrCreate(el)</code>.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/collapsible-4-0.html" title="Collapsible — Programmatic control 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col items-center&quot;&gt;
+  &lt;div class=&quot;flex flex-wrap items-center gap-2&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;button button--sm button--neutral&quot; data-demo-collapsible=&quot;open&quot;&gt;Open&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;button button--sm button--neutral&quot; data-demo-collapsible=&quot;close&quot;&gt;Close&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;button button--sm button--neutral&quot; data-demo-collapsible=&quot;toggle&quot;&gt;Toggle&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div id=&quot;collapsible-programmatic&quot; class=&quot;collapsible&quot; data-stisla-collapsible data-state=&quot;closed&quot; role=&quot;region&quot;&gt;
+    &lt;div class=&quot;rounded-md border border-border bg-(--color-surface) p-4 mt-2&quot;&gt;This region is opened and closed by the buttons above through the imperative API.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+  document.addEventListener(&#39;DOMContentLoaded&#39;, function () {
+    var el = document.getElementById(&#39;collapsible-programmatic&#39;);
+    if (!el || !window.Stisla) return;
+    var inst = window.Stisla.Collapsible.getOrCreate(el);
+    document.addEventListener(&#39;click&#39;, function (e) {
+      var btn = e.target.closest(&#39;[data-demo-collapsible]&#39;);
+      if (!btn) return;
+      var action = btn.dataset.demoCollapsible;
+      if (action === &#39;open&#39;) inst.open();
+      else if (action === &#39;close&#39;) inst.close();
+      else if (action === &#39;toggle&#39;) inst.toggle();
+    });
+  });
+&lt;/script&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Events</h2></header>
+  <p class="text-muted-foreground">Four events bubble from the region element. The <code>opening</code> and <code>closing</code> events are cancelable. <code>stisla:collapsible:opening</code> fires before the open transition starts. Call <code>preventDefault()</code> to abort. <code>stisla:collapsible:opened</code> fires after the open transition ends. <code>stisla:collapsible:closing</code> fires before the close transition starts. Call <code>preventDefault()</code> to keep it open. <code>stisla:collapsible:closed</code> fires after the close transition ends.</p>
+  
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Customization</h2></header>
+  <p class="text-muted-foreground">One variable retunes the animation. Override on the root, a wrapper, or a single region. Variable Use <code>--collapsible-transition-duration</code> Height tween timing; zeroed under reduced-motion</p>
+  
+  
+</section>
+</main>
+<footer class="site-footer">Stisla MCP · <a class="link" href="https://github.com/arifjsn/stisla-mcp">GitHub</a> · MIT</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

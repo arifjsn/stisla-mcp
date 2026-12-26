@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sidebar — Stisla MCP</title>
+<meta name="description" content="Vertical navigation panel for app layouts. No fixed positioning, width, or background by default; the layout decides where it sits.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("stisla-mcp-theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stisla/css@3/dist/stisla.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+@theme {
+  
+  --color-*: initial;
+
+  
+  --color-primary: oklch(0.573 0.1844 257.69);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-primary-emphasis: oklch(0.521 0.1844 257.69);
+  --color-success: oklch(0.536 0.1853 149.54);
+  --color-success-foreground: oklch(1 0 0);
+  --color-success-emphasis: oklch(0.484 0.1853 149.54);
+  --color-warning: oklch(0.7697 0.1645 70.61);
+  --color-warning-foreground: oklch(0.27 0 0);
+  --color-warning-emphasis: oklch(0.543 0.1645 70.61);
+  --color-danger: oklch(0.594 0.2229 26.82);
+  --color-danger-foreground: oklch(1 0 0);
+  --color-danger-emphasis: oklch(0.529 0.2229 26.82);
+  --color-info: oklch(0.55 0.148143 238.1044);
+  --color-info-foreground: oklch(1 0 0);
+  --color-info-emphasis: oklch(0.501 0.148143 238.1044);
+
+  
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.27 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-surface-2: oklch(0.98 0 0);
+  --color-surface-3: oklch(0.97 0 0);
+  --color-border: oklch(0.95 0 0);
+  --color-border-strong: oklch(0.93 0 0);
+  --color-muted-foreground: oklch(0.52 0 0);
+
+  
+  --color-overlay: oklch(0.155 0 0);
+  --color-overlay-foreground: oklch(0.98 0 0);
+
+  
+  --color-neutral: oklch(0.91 0 0);
+  --color-neutral-foreground: oklch(0.27 0 0); 
+
+  
+  --color-accent: oklch(0.96 0 0);
+  --color-accent-foreground: oklch(0.27 0 0);
+  --color-highlight: color-mix(in oklch, var(--color-primary) 12%, transparent);
+  --color-highlight-foreground: var(--color-primary-emphasis);
+
+  
+  --color-ring: var(--color-primary);
+
+  
+  
+  --radius: 1rem;
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+  --shadow-sm:
+    0 1px 2px 0 color-mix(in oklch, black 5%, transparent),
+    0 1px 3px 0 color-mix(in oklch, black 4%, transparent);
+  --shadow-md:
+    0 2px 6px -1px color-mix(in oklch, black 5%, transparent),
+    0 8px 16px -4px color-mix(in oklch, black 6%, transparent);
+  --shadow-lg:
+    0 4px 12px -2px color-mix(in oklch, black 6%, transparent),
+    0 16px 36px -8px color-mix(in oklch, black 9%, transparent);
+  --shadow-xl:
+    0 8px 24px -4px color-mix(in oklch, black 7%, transparent),
+    0 24px 56px -12px color-mix(in oklch, black 12%, transparent);
+
+  
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+
+  
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-overlay: 1030;
+  --z-index-modal: 1040;
+  --z-index-popover: 1050;
+  --z-index-toast: 1060;
+  --z-index-tooltip: 1070;
+
+  --transition-duration-fast: 120ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 320ms;
+}
+
+:root {
+  @variant dark {
+    --color-background: oklch(0.155 0 0);
+    --color-foreground: oklch(0.97 0 0);
+    --color-surface: oklch(0.18 0 0);
+    --color-surface-2: oklch(0.21 0 0);
+    --color-surface-3: oklch(0.23 0 0);
+    --color-border: oklch(0.25 0 0);
+    --color-border-strong: oklch(0.32 0 0);
+    --color-muted-foreground: oklch(0.72 0 0);
+    --color-neutral: oklch(0.27 0 0);
+    --color-neutral-foreground: oklch(0.97 0 0);
+    --color-accent: oklch(0.26 0 0);
+    --color-accent-foreground: oklch(0.97 0 0);
+    
+    --color-primary-emphasis: oklch(0.625 0.1844 257.69);
+    --color-success-emphasis: oklch(0.594 0.1853 149.54);
+    --color-warning-emphasis: oklch(0.663 0.1645 70.61);
+    --color-danger-emphasis: oklch(0.641 0.2229 26.82);
+    --color-info-emphasis: oklch(0.609 0.148143 238.1044);
+  }
+}
+
+
+:root {
+  --st-border-width: 1px;
+}
+
+
+@layer base {
+  body {
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+</style>
+<script src="https://unpkg.com/lucide@1.21.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stisla/vanilla@3/dist/stisla.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="min-h-screen">
+<header class="site-header">
+  <nav class="navbar navbar--block navbar--expand max-w-6xl mx-auto px-4 sm:px-6" aria-label="Main">
+    <a class="navbar__brand" href="../index.html"><i data-lucide="hexagon"></i><span>Stisla MCP</span></a>
+    <div class="navbar__menu flex items-center gap-1">
+      <ul class="navbar__nav">
+        <li><a class="navbar__button" href="../index.html#install">Install</a></li>
+        <li><a class="navbar__button" href="../index.html#tools">Tools</a></li>
+        <li><a class="navbar__button" href="../index.html#recipes">Recipes</a></li>
+        <li><a class="navbar__button" href="../components/index.html" data-state="active">Components</a></li>
+      </ul>
+      <button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-theme-toggle aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="button button--sm button--outline button--neutral" href="https://github.com/arifjsn/stisla-mcp" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+    </div>
+  </nav>
+</header>
+<main class="page max-w-4xl mx-auto p-4 sm:p-6">
+  <nav class="text-sm text-muted-foreground mb-4"><a class="link" href="index.html">← All components</a></nav>
+  <header class="page__header">
+    <div class="page__headline">
+      <h1 class="page__title">Sidebar</h1>
+      <p class="page__description">Vertical navigation panel for app layouts. No fixed positioning, width, or background by default; the layout decides where it sits.</p>
+    </div>
+    <div class="page__action"><a class="button button--outline button--neutral button--sm" href="https://stisla.dev/docs/vanilla/sidebar" target="_blank" rel="noopener">Official docs <i data-lucide="external-link"></i></a></div>
+  </header>
+  <section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Basic</h2></header>
+  <p class="text-muted-foreground">One content slot, one group, one list. The current page is marked with <code>aria-current=&quot;page&quot;</code> on the matching button.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/sidebar-0-0.html" title="Sidebar — Basic 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;aside class=&quot;sidebar w-64&quot;&gt;
+  &lt;div class=&quot;sidebar__content&quot;&gt;
+    &lt;nav class=&quot;sidebar__menu&quot;&gt;
+      &lt;div class=&quot;sidebar__group&quot;&gt;
+        &lt;ul class=&quot;sidebar__list&quot;&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot; aria-current=&quot;page&quot;&gt;&lt;i data-lucide=&quot;home&quot;&gt;&lt;/i&gt;Dashboard&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;shopping-bag&quot;&gt;&lt;/i&gt;Products&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;tags&quot;&gt;&lt;/i&gt;Categories&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;users&quot;&gt;&lt;/i&gt;Customers&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/aside&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">With header and footer</h2></header>
+  <p class="text-muted-foreground">Use <code>.sidebar__header</code> for the brand mark; <code>.sidebar__brand</code> lines up an icon and a wordmark. <code>.sidebar__footer</code> pins to the bottom via <code>margin-block-start: auto</code>.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/sidebar-1-0.html" title="Sidebar — With header and footer 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;aside class=&quot;sidebar w-64 h-88&quot;&gt;
+  &lt;header class=&quot;sidebar__header&quot;&gt;
+    &lt;a class=&quot;sidebar__brand&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;hexagon&quot;&gt;&lt;/i&gt;&lt;span&gt;Stisla&lt;/span&gt;&lt;/a&gt;
+  &lt;/header&gt;
+  &lt;div class=&quot;sidebar__content&quot;&gt;
+    &lt;nav class=&quot;sidebar__menu&quot;&gt;
+      &lt;div class=&quot;sidebar__group&quot;&gt;
+        &lt;ul class=&quot;sidebar__list&quot;&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot; aria-current=&quot;page&quot;&gt;&lt;i data-lucide=&quot;home&quot;&gt;&lt;/i&gt;Dashboard&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;bar-chart-3&quot;&gt;&lt;/i&gt;Analytics&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;inbox&quot;&gt;&lt;/i&gt;Inbox&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+  &lt;footer class=&quot;sidebar__footer&quot;&gt;
+    &lt;ul class=&quot;sidebar__list&quot;&gt;
+      &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;settings&quot;&gt;&lt;/i&gt;Settings&lt;/a&gt;&lt;/li&gt;
+      &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;log-out&quot;&gt;&lt;/i&gt;Log out&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/footer&gt;
+&lt;/aside&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Sizes</h2></header>
+  <p class="text-muted-foreground">Three sizes: <code>.sidebar--sm</code>, the default, and <code>.sidebar--lg</code>. The modifier retunes button height, padding, and group gap. Outer panel padding stays the same so gutters read identically across sizes.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/sidebar-2-0.html" title="Sidebar — Sizes 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;aside class=&quot;sidebar sidebar--sm w-56&quot;&gt;
+  &lt;div class=&quot;sidebar__content&quot;&gt;
+    &lt;nav class=&quot;sidebar__menu&quot;&gt;
+      &lt;div class=&quot;sidebar__group&quot;&gt;
+        &lt;span class=&quot;sidebar__group-title&quot;&gt;Small&lt;/span&gt;
+        &lt;ul class=&quot;sidebar__list&quot;&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot; aria-current=&quot;page&quot;&gt;&lt;i data-lucide=&quot;home&quot;&gt;&lt;/i&gt;Dashboard&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;inbox&quot;&gt;&lt;/i&gt;Inbox&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;users&quot;&gt;&lt;/i&gt;Customers&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/aside&gt;
+&lt;aside class=&quot;sidebar w-56&quot;&gt;
+  &lt;div class=&quot;sidebar__content&quot;&gt;
+    &lt;nav class=&quot;sidebar__menu&quot;&gt;
+      &lt;div class=&quot;sidebar__group&quot;&gt;
+        &lt;span class=&quot;sidebar__group-title&quot;&gt;Default&lt;/span&gt;
+        &lt;ul class=&quot;sidebar__list&quot;&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot; aria-current=&quot;page&quot;&gt;&lt;i data-lucide=&quot;home&quot;&gt;&lt;/i&gt;Dashboard&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;inbox&quot;&gt;&lt;/i&gt;Inbox&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;users&quot;&gt;&lt;/i&gt;Customers&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/aside&gt;
+&lt;aside class=&quot;sidebar sidebar--lg w-56&quot;&gt;
+  &lt;div class=&quot;sidebar__content&quot;&gt;
+    &lt;nav class=&quot;sidebar__menu&quot;&gt;
+      &lt;div class=&quot;sidebar__group&quot;&gt;
+        &lt;span class=&quot;sidebar__group-title&quot;&gt;Large&lt;/span&gt;
+        &lt;ul class=&quot;sidebar__list&quot;&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot; aria-current=&quot;page&quot;&gt;&lt;i data-lucide=&quot;home&quot;&gt;&lt;/i&gt;Dashboard&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;inbox&quot;&gt;&lt;/i&gt;Inbox&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;users&quot;&gt;&lt;/i&gt;Customers&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/aside&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Groups and group action</h2></header>
+  <p class="text-muted-foreground"><code>.sidebar__group-title</code> labels each list. An optional <code>.sidebar__group-action</code> sits to the right of the title, useful for an add or filter button. Its contents collapse to a uniform square regardless of the button modifiers passed in. Pick a tone via <code>.button--ghost.button--neutral</code> and the slot handles the chrome.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/sidebar-3-0.html" title="Sidebar — Groups and group action 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;aside class=&quot;sidebar w-68&quot;&gt;
+  &lt;div class=&quot;sidebar__content&quot;&gt;
+    &lt;nav class=&quot;sidebar__menu&quot;&gt;
+      &lt;div class=&quot;sidebar__group&quot;&gt;
+        &lt;span class=&quot;sidebar__group-title&quot;&gt;Workspaces&lt;/span&gt;
+        &lt;div class=&quot;sidebar__group-action&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;button button--ghost button--neutral button--icon-only&quot; aria-label=&quot;Add workspace&quot;&gt;&lt;i data-lucide=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;ul class=&quot;sidebar__list&quot;&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot; aria-current=&quot;page&quot;&gt;&lt;i data-lucide=&quot;briefcase&quot;&gt;&lt;/i&gt;Acme Co.&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;briefcase&quot;&gt;&lt;/i&gt;Side Project&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;sidebar__group&quot;&gt;
+        &lt;span class=&quot;sidebar__group-title&quot;&gt;Settings&lt;/span&gt;
+        &lt;ul class=&quot;sidebar__list&quot;&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;settings&quot;&gt;&lt;/i&gt;General&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;user&quot;&gt;&lt;/i&gt;Profile&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;credit-card&quot;&gt;&lt;/i&gt;Billing&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/aside&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Active state</h2></header>
+  <p class="text-muted-foreground">Two hooks. <code>aria-current=&quot;page&quot;</code> marks the current page on a navigation link; <code>data-state=&quot;active&quot;</code> covers non-link rows (a button toggling a panel, say). Both paint the highlight chip. The difference is semantic; it looks the same.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/sidebar-4-0.html" title="Sidebar — Active state 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;aside class=&quot;sidebar w-64&quot;&gt;
+  &lt;div class=&quot;sidebar__content&quot;&gt;
+    &lt;nav class=&quot;sidebar__menu&quot;&gt;
+      &lt;div class=&quot;sidebar__group&quot;&gt;
+        &lt;ul class=&quot;sidebar__list&quot;&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;home&quot;&gt;&lt;/i&gt;Dashboard&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot; aria-current=&quot;page&quot;&gt;&lt;i data-lucide=&quot;inbox&quot;&gt;&lt;/i&gt;Inbox&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;sidebar__button&quot; data-state=&quot;active&quot;&gt;&lt;i data-lucide=&quot;filter&quot;&gt;&lt;/i&gt;Filters open&lt;/button&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;users&quot;&gt;&lt;/i&gt;Customers&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/aside&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Item actions</h2></header>
+  <p class="text-muted-foreground">Place a <code>.sidebar__item-action</code> after the button to drop a badge or quiet button into the right edge of the row. The button keeps its full click area; the action overlays only its own pixels. Add the <code>--reveal</code> modifier to show the action only on row hover or keyboard focus, for dense lists where always-visible actions feel noisy.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/sidebar-5-0.html" title="Sidebar — Item actions 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;aside class=&quot;sidebar w-72&quot; data-stisla-sidebar&gt;
+  &lt;div class=&quot;sidebar__content&quot;&gt;
+    &lt;nav class=&quot;sidebar__menu&quot;&gt;
+      &lt;div class=&quot;sidebar__group&quot;&gt;
+        &lt;span class=&quot;sidebar__group-title&quot;&gt;Always visible&lt;/span&gt;
+        &lt;ul class=&quot;sidebar__list&quot;&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;
+            &lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;bell&quot;&gt;&lt;/i&gt;Notifications&lt;/a&gt;
+            &lt;span class=&quot;sidebar__item-action&quot;&gt;&lt;span class=&quot;badge badge--primary&quot;&gt;3&lt;/span&gt;&lt;/span&gt;
+          &lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;
+            &lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;inbox&quot;&gt;&lt;/i&gt;Inbox&lt;/a&gt;
+            &lt;span class=&quot;sidebar__item-action&quot;&gt;&lt;span class=&quot;badge&quot;&gt;12&lt;/span&gt;&lt;/span&gt;
+          &lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;sidebar__group&quot;&gt;
+        &lt;span class=&quot;sidebar__group-title&quot;&gt;Hover-reveal&lt;/span&gt;
+        &lt;ul class=&quot;sidebar__list&quot;&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;
+            &lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;folder&quot;&gt;&lt;/i&gt;Documents&lt;/a&gt;
+            &lt;span class=&quot;sidebar__item-action sidebar__item-action--reveal&quot;&gt;
+              &lt;button type=&quot;button&quot; class=&quot;button button--ghost button--neutral button--icon-only&quot; aria-label=&quot;More&quot;&gt;&lt;i data-lucide=&quot;more-horizontal&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+            &lt;/span&gt;
+          &lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;
+            &lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;folder&quot;&gt;&lt;/i&gt;Projects&lt;/a&gt;
+            &lt;span class=&quot;sidebar__item-action sidebar__item-action--reveal&quot;&gt;
+              &lt;button type=&quot;button&quot; class=&quot;button button--ghost button--neutral button--icon-only&quot; aria-label=&quot;More&quot;&gt;&lt;i data-lucide=&quot;more-horizontal&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+            &lt;/span&gt;
+          &lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/aside&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Nested submenu</h2></header>
+  <p class="text-muted-foreground">Wrap a child <code>.sidebar__list</code> in a <code>.sidebar__submenu</code> inside the same <code>.sidebar__item</code>. The item carries <code>data-state=&quot;open&quot;</code> or <code>data-state=&quot;closed&quot;</code>; an empty <code>&lt;span class=&quot;sidebar__caret&quot;&gt;</code> inside the trigger renders a chevron that rotates when the parent reports <code>aria-expanded=&quot;true&quot;</code>. The first item starts open, the second closed. Toggling is wired by <code>@stisla/vanilla</code> via <code>data-stisla-sidebar-submenu-toggle</code> — click a parent to expand it.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/sidebar-6-0.html" title="Sidebar — Nested submenu 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;aside class=&quot;sidebar w-72&quot; data-stisla-sidebar&gt;
+  &lt;div class=&quot;sidebar__content&quot;&gt;
+    &lt;nav class=&quot;sidebar__menu&quot;&gt;
+      &lt;div class=&quot;sidebar__group&quot;&gt;
+        &lt;ul class=&quot;sidebar__list&quot;&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot; aria-current=&quot;page&quot;&gt;&lt;i data-lucide=&quot;home&quot;&gt;&lt;/i&gt;Dashboard&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot; data-state=&quot;open&quot;&gt;
+            &lt;button type=&quot;button&quot; class=&quot;sidebar__button&quot; data-stisla-sidebar-submenu-toggle aria-expanded=&quot;true&quot; aria-controls=&quot;reports&quot;&gt;
+              &lt;i data-lucide=&quot;bar-chart-3&quot;&gt;&lt;/i&gt;Reports&lt;span class=&quot;sidebar__caret&quot;&gt;&lt;/span&gt;
+            &lt;/button&gt;
+            &lt;div class=&quot;sidebar__submenu&quot; id=&quot;reports&quot;&gt;
+              &lt;ul class=&quot;sidebar__list&quot;&gt;
+                &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;Sales&lt;/a&gt;&lt;/li&gt;
+                &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;Traffic&lt;/a&gt;&lt;/li&gt;
+                &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;Conversion&lt;/a&gt;&lt;/li&gt;
+              &lt;/ul&gt;
+            &lt;/div&gt;
+          &lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot; data-state=&quot;closed&quot;&gt;
+            &lt;button type=&quot;button&quot; class=&quot;sidebar__button&quot; data-stisla-sidebar-submenu-toggle aria-expanded=&quot;false&quot; aria-controls=&quot;billing&quot;&gt;
+              &lt;i data-lucide=&quot;credit-card&quot;&gt;&lt;/i&gt;Billing&lt;span class=&quot;sidebar__caret&quot;&gt;&lt;/span&gt;
+            &lt;/button&gt;
+            &lt;div class=&quot;sidebar__submenu&quot; id=&quot;billing&quot;&gt;
+              &lt;ul class=&quot;sidebar__list&quot;&gt;
+                &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;Invoices&lt;/a&gt;&lt;/li&gt;
+                &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;Payment methods&lt;/a&gt;&lt;/li&gt;
+              &lt;/ul&gt;
+            &lt;/div&gt;
+          &lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/aside&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Link parent with submenu</h2></header>
+  <p class="text-muted-foreground">When the parent also maps to a real page, split the two: keep the label as an <code>&lt;a&gt;</code> and move the disclosure into a caret button in the <code>.sidebar__item-action</code> slot. The label navigates, the caret opens the tree, and each is the right element for assistive tech.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/sidebar-7-0.html" title="Sidebar — Link parent with submenu 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;aside class=&quot;sidebar w-72&quot; data-stisla-sidebar&gt;
+  &lt;div class=&quot;sidebar__content&quot;&gt;
+    &lt;nav class=&quot;sidebar__menu&quot;&gt;
+      &lt;div class=&quot;sidebar__group&quot;&gt;
+        &lt;ul class=&quot;sidebar__list&quot;&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot; aria-current=&quot;page&quot;&gt;&lt;i data-lucide=&quot;home&quot;&gt;&lt;/i&gt;Dashboard&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot; data-state=&quot;open&quot;&gt;
+            &lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;bar-chart-3&quot;&gt;&lt;/i&gt;Reports&lt;/a&gt;
+            &lt;button type=&quot;button&quot; class=&quot;sidebar__item-action&quot; data-stisla-sidebar-submenu-toggle aria-expanded=&quot;true&quot; aria-controls=&quot;link-reports&quot; aria-label=&quot;Toggle Reports submenu&quot;&gt;&lt;span class=&quot;sidebar__caret&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+            &lt;div class=&quot;sidebar__submenu&quot; id=&quot;link-reports&quot;&gt;
+              &lt;ul class=&quot;sidebar__list&quot;&gt;
+                &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;Sales&lt;/a&gt;&lt;/li&gt;
+                &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;Traffic&lt;/a&gt;&lt;/li&gt;
+                &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;Conversion&lt;/a&gt;&lt;/li&gt;
+              &lt;/ul&gt;
+            &lt;/div&gt;
+          &lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot; data-state=&quot;closed&quot;&gt;
+            &lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;credit-card&quot;&gt;&lt;/i&gt;Billing&lt;/a&gt;
+            &lt;button type=&quot;button&quot; class=&quot;sidebar__item-action&quot; data-stisla-sidebar-submenu-toggle aria-expanded=&quot;false&quot; aria-controls=&quot;link-billing&quot; aria-label=&quot;Toggle Billing submenu&quot;&gt;&lt;span class=&quot;sidebar__caret&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+            &lt;div class=&quot;sidebar__submenu&quot; id=&quot;link-billing&quot;&gt;
+              &lt;ul class=&quot;sidebar__list&quot;&gt;
+                &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;Invoices&lt;/a&gt;&lt;/li&gt;
+                &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;Payment methods&lt;/a&gt;&lt;/li&gt;
+              &lt;/ul&gt;
+            &lt;/div&gt;
+          &lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/aside&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">As a panel</h2></header>
+  <p class="text-muted-foreground">The sidebar background is transparent by default. To frame it as a standalone panel, set <code>--sidebar-bg</code> to a surface token, add a border, and round the corners.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/sidebar-8-0.html" title="Sidebar — As a panel 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;aside class=&quot;sidebar w-68 border border-border rounded-lg&quot; style=&quot;--sidebar-bg: var(--color-surface);&quot;&gt;
+  &lt;header class=&quot;sidebar__header&quot;&gt;
+    &lt;a class=&quot;sidebar__brand&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;hexagon&quot;&gt;&lt;/i&gt;&lt;span&gt;Stisla&lt;/span&gt;&lt;/a&gt;
+  &lt;/header&gt;
+  &lt;div class=&quot;sidebar__content&quot;&gt;
+    &lt;nav class=&quot;sidebar__menu&quot;&gt;
+      &lt;div class=&quot;sidebar__group&quot;&gt;
+        &lt;span class=&quot;sidebar__group-title&quot;&gt;Prologue&lt;/span&gt;
+        &lt;ul class=&quot;sidebar__list&quot;&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot; aria-current=&quot;page&quot;&gt;Introduction&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;Installation&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;Customization&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;Upgrade guide&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;sidebar__group&quot;&gt;
+        &lt;span class=&quot;sidebar__group-title&quot;&gt;Components&lt;/span&gt;
+        &lt;ul class=&quot;sidebar__list&quot;&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;Button&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;Card&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;Input&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;Sidebar&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;Table&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/aside&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Recolor</h2></header>
+  <p class="text-muted-foreground">Every visible part wires to a <code>--sidebar-*</code> variable. Override on the panel itself, on a scoped class, or on <code>:root</code>. The example tints the sidebar with the primary brand color, paired with <code>--color-primary-foreground</code> for the chip text.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/sidebar-9-0.html" title="Sidebar — Recolor 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;aside class=&quot;sidebar w-68 rounded-lg&quot; data-stisla-sidebar style=&quot;
+  --sidebar-bg: var(--color-primary);
+  --sidebar-color: var(--color-primary-foreground);
+  --sidebar-button-bg-hover: color-mix(in oklch, var(--color-primary-foreground) 12%, transparent);
+  --sidebar-button-color-hover: var(--color-primary-foreground);
+  --sidebar-button-bg-active: color-mix(in oklch, var(--color-primary-foreground) 20%, transparent);
+  --sidebar-button-color-active: var(--color-primary-foreground);
+  --sidebar-button-icon-color: color-mix(in oklch, var(--color-primary-foreground) 75%, transparent);
+  --sidebar-group-title-color: color-mix(in oklch, var(--color-primary-foreground) 70%, transparent);
+  --sidebar-submenu-border-color: color-mix(in oklch, var(--color-primary-foreground) 25%, transparent);
+&quot;&gt;
+  &lt;header class=&quot;sidebar__header&quot;&gt;
+    &lt;a class=&quot;sidebar__brand&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;hexagon&quot;&gt;&lt;/i&gt;&lt;span&gt;Stisla&lt;/span&gt;&lt;/a&gt;
+  &lt;/header&gt;
+  &lt;div class=&quot;sidebar__content&quot;&gt;
+    &lt;nav class=&quot;sidebar__menu&quot;&gt;
+      &lt;div class=&quot;sidebar__group&quot;&gt;
+        &lt;span class=&quot;sidebar__group-title&quot;&gt;Navigation&lt;/span&gt;
+        &lt;ul class=&quot;sidebar__list&quot;&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot; aria-current=&quot;page&quot;&gt;&lt;i data-lucide=&quot;home&quot;&gt;&lt;/i&gt;Dashboard&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;inbox&quot;&gt;&lt;/i&gt;Inbox&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot; data-state=&quot;open&quot;&gt;
+            &lt;button type=&quot;button&quot; class=&quot;sidebar__button&quot; data-stisla-sidebar-submenu-toggle aria-expanded=&quot;true&quot; aria-controls=&quot;recolor-reports&quot;&gt;
+              &lt;i data-lucide=&quot;bar-chart-3&quot;&gt;&lt;/i&gt;Reports&lt;span class=&quot;sidebar__caret&quot;&gt;&lt;/span&gt;
+            &lt;/button&gt;
+            &lt;div class=&quot;sidebar__submenu&quot; id=&quot;recolor-reports&quot;&gt;
+              &lt;ul class=&quot;sidebar__list&quot;&gt;
+                &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;Sales&lt;/a&gt;&lt;/li&gt;
+                &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;Traffic&lt;/a&gt;&lt;/li&gt;
+              &lt;/ul&gt;
+            &lt;/div&gt;
+          &lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;sidebar__group&quot;&gt;
+        &lt;span class=&quot;sidebar__group-title&quot;&gt;Settings&lt;/span&gt;
+        &lt;ul class=&quot;sidebar__list&quot;&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;settings&quot;&gt;&lt;/i&gt;General&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;user&quot;&gt;&lt;/i&gt;Profile&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/aside&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Rail / mini mode</h2></header>
+  <p class="text-muted-foreground">Add <code>data-collapsed</code> to the panel to shrink it to icons only. Each button becomes a square with its icon centered; labels, submenus, and chevrons fade out coordinated with whatever width transition the layout runs. Wrap label text in a <code>&lt;span&gt;</code> so it can be hidden cleanly. The button size follows <code>.sidebar--sm</code> / <code>.sidebar--lg</code>; the collapsed panel hugs the icon column on its own. A <code>data-stisla-sidebar-toggle=&quot;collapse&quot;</code> button flips the state; the panel animates between its full and rail width over <code>--sidebar-transition-duration</code>. Click Collapse below. Statically collapsed at each size, for reference:</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/sidebar-10-0.html" title="Sidebar — Rail / mini mode 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;aside class=&quot;sidebar border border-border rounded-lg&quot; data-stisla-sidebar style=&quot;--sidebar-bg: var(--color-surface);&quot;&gt;
+  &lt;header class=&quot;sidebar__header&quot;&gt;
+    &lt;a class=&quot;sidebar__brand&quot; href=&quot;#&quot; aria-label=&quot;Stisla&quot;&gt;&lt;i data-lucide=&quot;hexagon&quot;&gt;&lt;/i&gt;&lt;span&gt;Stisla&lt;/span&gt;&lt;/a&gt;
+  &lt;/header&gt;
+  &lt;div class=&quot;sidebar__content&quot;&gt;
+    &lt;nav class=&quot;sidebar__menu&quot;&gt;
+      &lt;div class=&quot;sidebar__group&quot;&gt;
+        &lt;ul class=&quot;sidebar__list&quot;&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot; aria-current=&quot;page&quot;&gt;&lt;i data-lucide=&quot;home&quot;&gt;&lt;/i&gt;&lt;span&gt;Dashboard&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;inbox&quot;&gt;&lt;/i&gt;&lt;span&gt;Inbox&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;users&quot;&gt;&lt;/i&gt;&lt;span&gt;Customers&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+  &lt;footer class=&quot;sidebar__footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;sidebar__button&quot; data-stisla-sidebar-toggle=&quot;collapse&quot; aria-expanded=&quot;true&quot;&gt;&lt;i data-lucide=&quot;panel-left&quot;&gt;&lt;/i&gt;&lt;span&gt;Collapse&lt;/span&gt;&lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/aside&gt;</code></pre></details>
+</div>
+<div class="demo-block">
+  <iframe class="demo-frame" src="../demos/sidebar-10-1.html" title="Sidebar — Rail / mini mode 2" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;aside class=&quot;sidebar sidebar--sm border border-border rounded-lg&quot; data-collapsed style=&quot;--sidebar-bg: var(--color-surface);&quot;&gt;
+  &lt;header class=&quot;sidebar__header&quot;&gt;
+    &lt;a class=&quot;sidebar__brand&quot; href=&quot;#&quot; aria-label=&quot;Stisla&quot;&gt;&lt;i data-lucide=&quot;hexagon&quot;&gt;&lt;/i&gt;&lt;span&gt;Stisla&lt;/span&gt;&lt;/a&gt;
+  &lt;/header&gt;
+  &lt;div class=&quot;sidebar__content&quot;&gt;
+    &lt;nav class=&quot;sidebar__menu&quot;&gt;
+      &lt;div class=&quot;sidebar__group&quot;&gt;
+        &lt;ul class=&quot;sidebar__list&quot;&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot; aria-current=&quot;page&quot;&gt;&lt;i data-lucide=&quot;home&quot;&gt;&lt;/i&gt;&lt;span&gt;Dashboard&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;inbox&quot;&gt;&lt;/i&gt;&lt;span&gt;Inbox&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;users&quot;&gt;&lt;/i&gt;&lt;span&gt;Customers&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;settings&quot;&gt;&lt;/i&gt;&lt;span&gt;Settings&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/aside&gt;
+&lt;aside class=&quot;sidebar border border-border rounded-lg&quot; data-collapsed style=&quot;--sidebar-bg: var(--color-surface);&quot;&gt;
+  &lt;header class=&quot;sidebar__header&quot;&gt;
+    &lt;a class=&quot;sidebar__brand&quot; href=&quot;#&quot; aria-label=&quot;Stisla&quot;&gt;&lt;i data-lucide=&quot;hexagon&quot;&gt;&lt;/i&gt;&lt;span&gt;Stisla&lt;/span&gt;&lt;/a&gt;
+  &lt;/header&gt;
+  &lt;div class=&quot;sidebar__content&quot;&gt;
+    &lt;nav class=&quot;sidebar__menu&quot;&gt;
+      &lt;div class=&quot;sidebar__group&quot;&gt;
+        &lt;ul class=&quot;sidebar__list&quot;&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot; aria-current=&quot;page&quot;&gt;&lt;i data-lucide=&quot;home&quot;&gt;&lt;/i&gt;&lt;span&gt;Dashboard&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;inbox&quot;&gt;&lt;/i&gt;&lt;span&gt;Inbox&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;users&quot;&gt;&lt;/i&gt;&lt;span&gt;Customers&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;settings&quot;&gt;&lt;/i&gt;&lt;span&gt;Settings&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/aside&gt;
+&lt;aside class=&quot;sidebar sidebar--lg border border-border rounded-lg&quot; data-collapsed style=&quot;--sidebar-bg: var(--color-surface);&quot;&gt;
+  &lt;header class=&quot;sidebar__header&quot;&gt;
+    &lt;a class=&quot;sidebar__brand&quot; href=&quot;#&quot; aria-label=&quot;Stisla&quot;&gt;&lt;i data-lucide=&quot;hexagon&quot;&gt;&lt;/i&gt;&lt;span&gt;Stisla&lt;/span&gt;&lt;/a&gt;
+  &lt;/header&gt;
+  &lt;div class=&quot;sidebar__content&quot;&gt;
+    &lt;nav class=&quot;sidebar__menu&quot;&gt;
+      &lt;div class=&quot;sidebar__group&quot;&gt;
+        &lt;ul class=&quot;sidebar__list&quot;&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot; aria-current=&quot;page&quot;&gt;&lt;i data-lucide=&quot;home&quot;&gt;&lt;/i&gt;&lt;span&gt;Dashboard&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;inbox&quot;&gt;&lt;/i&gt;&lt;span&gt;Inbox&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;users&quot;&gt;&lt;/i&gt;&lt;span&gt;Customers&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;settings&quot;&gt;&lt;/i&gt;&lt;span&gt;Settings&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/aside&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Collapse toggle</h2></header>
+  <p class="text-muted-foreground">Add <code>data-stisla-sidebar-toggle=&quot;collapse&quot;</code> to any element to flip the panel between expanded and rail. <code>@stisla/vanilla</code> toggles <code>[data-collapsed]</code> on the closest <code>[data-stisla-sidebar]</code>, or, when the trigger lives outside the sidebar, on the panel referenced by <code>aria-controls</code>. The trigger&#39;s <code>aria-expanded</code> stays in sync, and a <code>stisla:sidebar:collapse-change</code> event bubbles up so you can react to the state in your own code. The width animates pure-CSS on its own (no inline width changes, no script). The panel is <code>16rem</code> expanded and the collapsed rail derives from the icon cell, so both ends are real lengths the transition can interpolate over <code>--sidebar-transition-duration</code>. Set <code>--sidebar-width</code> / <code>--sidebar-width-collapsed</code> only to override those defaults. Any open submenus close in sync with the width transition: the framework calls <code>closeAllSubmenus()</code> as part of the collapse so each height animation runs alongside the rail shrink. Expanding back doesn&#39;t reopen them; the user clicks back into whichever menu they want. To drive the toggle from outside the sidebar (a topbar button, a keyboard shortcut), point at it with <code>aria-controls</code> set to the sidebar&#39;s <code>id</code>. Or call the API directly with <code>Stisla.get(sidebarEl).toggleCollapsed()</code>, <code>.collapse()</code>, <code>.expand()</code>, or <code>.isCollapsed()</code>. Persist the state to <code>localStorage</code> by listening for <code>stisla:sidebar:collapse-change</code>.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/sidebar-11-0.html" title="Sidebar — Collapse toggle 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;aside class=&quot;sidebar fixed left-0 top-0 h-full border-r border-border&quot; data-stisla-sidebar style=&quot;--sidebar-bg: var(--color-surface);&quot;&gt;
+  &lt;header class=&quot;sidebar__header&quot;&gt;
+    &lt;a class=&quot;sidebar__brand&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;hexagon&quot;&gt;&lt;/i&gt;&lt;span&gt;Acme&lt;/span&gt;&lt;/a&gt;
+  &lt;/header&gt;
+  &lt;div class=&quot;sidebar__content&quot;&gt;
+    &lt;nav class=&quot;sidebar__menu&quot;&gt;
+      &lt;div class=&quot;sidebar__group&quot;&gt;
+        &lt;span class=&quot;sidebar__group-title&quot;&gt;Workspace&lt;/span&gt;
+        &lt;div class=&quot;sidebar__group-action&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;button button--ghost button--neutral button--icon-only&quot; aria-label=&quot;Add workspace&quot;&gt;&lt;i data-lucide=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;ul class=&quot;sidebar__list&quot;&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot; aria-current=&quot;page&quot;&gt;&lt;i data-lucide=&quot;home&quot;&gt;&lt;/i&gt;&lt;span&gt;Dashboard&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot; data-state=&quot;open&quot;&gt;
+            &lt;button type=&quot;button&quot; class=&quot;sidebar__button&quot; data-stisla-sidebar-submenu-toggle aria-expanded=&quot;true&quot; aria-controls=&quot;toggleable-analytics&quot;&gt;
+              &lt;i data-lucide=&quot;bar-chart-3&quot;&gt;&lt;/i&gt;&lt;span&gt;Analytics&lt;/span&gt;&lt;span class=&quot;sidebar__caret&quot;&gt;&lt;/span&gt;
+            &lt;/button&gt;
+            &lt;div class=&quot;sidebar__submenu&quot; id=&quot;toggleable-analytics&quot;&gt;
+              &lt;ul class=&quot;sidebar__list&quot;&gt;
+                &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;span&gt;Sales&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+                &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;span&gt;Traffic&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+                &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;span&gt;Conversion&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+              &lt;/ul&gt;
+            &lt;/div&gt;
+          &lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;
+            &lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;inbox&quot;&gt;&lt;/i&gt;&lt;span&gt;Inbox&lt;/span&gt;&lt;/a&gt;
+            &lt;span class=&quot;sidebar__item-action&quot;&gt;&lt;span class=&quot;badge badge--primary&quot;&gt;12&lt;/span&gt;&lt;/span&gt;
+          &lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;sidebar__group&quot;&gt;
+        &lt;span class=&quot;sidebar__group-title&quot;&gt;Library&lt;/span&gt;
+        &lt;ul class=&quot;sidebar__list&quot;&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;folder&quot;&gt;&lt;/i&gt;&lt;span&gt;Documents&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;
+            &lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;folder-open&quot;&gt;&lt;/i&gt;&lt;span&gt;Projects&lt;/span&gt;&lt;/a&gt;
+            &lt;span class=&quot;sidebar__item-action sidebar__item-action--reveal&quot;&gt;
+              &lt;button type=&quot;button&quot; class=&quot;button button--ghost button--neutral button--icon-only&quot; aria-label=&quot;More&quot;&gt;&lt;i data-lucide=&quot;more-horizontal&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+            &lt;/span&gt;
+          &lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;layout-template&quot;&gt;&lt;/i&gt;&lt;span&gt;Templates&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;sidebar__group&quot;&gt;
+        &lt;span class=&quot;sidebar__group-title&quot;&gt;Team&lt;/span&gt;
+        &lt;ul class=&quot;sidebar__list&quot;&gt;
+          &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;users&quot;&gt;&lt;/i&gt;&lt;span&gt;Members&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;sidebar__item&quot; data-state=&quot;closed&quot;&gt;
+            &lt;button type=&quot;button&quot; class=&quot;sidebar__button&quot; data-stisla-sidebar-submenu-toggle aria-expanded=&quot;false&quot; aria-controls=&quot;toggleable-settings&quot;&gt;
+              &lt;i data-lucide=&quot;settings&quot;&gt;&lt;/i&gt;&lt;span&gt;Settings&lt;/span&gt;&lt;span class=&quot;sidebar__caret&quot;&gt;&lt;/span&gt;
+            &lt;/button&gt;
+            &lt;div class=&quot;sidebar__submenu&quot; id=&quot;toggleable-settings&quot;&gt;
+              &lt;ul class=&quot;sidebar__list&quot;&gt;
+                &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;span&gt;General&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+                &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;span&gt;Profile&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+                &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;span&gt;Billing&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+              &lt;/ul&gt;
+            &lt;/div&gt;
+          &lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+  &lt;footer class=&quot;sidebar__footer&quot;&gt;
+    &lt;ul class=&quot;sidebar__list&quot;&gt;
+      &lt;li class=&quot;sidebar__item&quot;&gt;&lt;a class=&quot;sidebar__button&quot; href=&quot;#&quot;&gt;&lt;i data-lucide=&quot;life-buoy&quot;&gt;&lt;/i&gt;&lt;span&gt;Help &amp;amp; support&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li class=&quot;sidebar__item&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;sidebar__button&quot; data-stisla-sidebar-toggle=&quot;collapse&quot; aria-expanded=&quot;true&quot;&gt;
+          &lt;i data-lucide=&quot;panel-left-close&quot;&gt;&lt;/i&gt;&lt;span&gt;Collapse&lt;/span&gt;
+        &lt;/button&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/footer&gt;
+&lt;/aside&gt;</code></pre></details>
+</div>
+  <details class="code-details mt-2" open><summary>Sidebar Toggle</summary><pre class="code-pre"><code>&lt;button data-stisla-sidebar-toggle=&quot;collapse&quot;
+        aria-controls=&quot;my-sidebar&quot;
+        aria-expanded=&quot;true&quot;&gt;Toggle sidebar&lt;/button&gt;
+
+&lt;aside id=&quot;my-sidebar&quot; class=&quot;sidebar&quot; data-stisla-sidebar&gt;...&lt;/aside&gt;</code></pre></details>
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Customization</h2></header>
+  <p class="text-muted-foreground">These variables retune <code>.sidebar</code> without touching component CSS. Override on the panel, a parent scope, or <code>:root</code>. Shell Variable Use <code>--sidebar-bg</code> Panel background <code>--sidebar-color</code> Panel foreground (brand and buttons inherit) <code>--sidebar-padding-block</code> Top and bottom padding on header / footer <code>--sidebar-padding-inline</code> Panel outer gutter; feeds the rail-width recipe <code>--sidebar-gap</code> Space between header, content, footer <code>--sidebar-width</code> Expanded panel width. Opt-in; set it to let the sidebar own its width and animate the collapse. Loses to inline <code>width</code> or a parent that sizes the panel. <code>--sidebar-width-collapsed</code> Rail width applied under <code>[data-collapsed]</code>. Pair with <code>--sidebar-width</code> and the flip animates via <code>--sidebar-transition-duration</code>. Brand Variable Use <code>--sidebar-brand-color</code> Brand text color <code>--sidebar-brand-icon-size</code> Brand icon dimensions; load-bearing for rail re-center math <code>--sidebar-brand-gap</code> Space between brand icon and wordmark Button (item) Variable Use <code>--sidebar-button-height</code> Hard height <code>--sidebar-button-padding-inline</code> Horizontal inset. Load-bearing for rail symmetry: <code>padding + icon-size + padding</code> equals <code>button-height</code> so the icon centers at rail width with no <code>justify-content</code> override. <code>--sidebar-button-padding-block</code> Vertical padding; defaults to <code>0</code> since the row height owns the rhythm <code>--sidebar-button-radius</code> Corner radius <code>--sidebar-button-gap</code> Space between icon and label <code>--sidebar-button-font-weight</code> Label weight <code>--sidebar-button-color</code> Rest text color <code>--sidebar-button-bg-hover</code> Hover chip fill <code>--sidebar-button-color-hover</code> Hover text color <code>--sidebar-button-bg-active</code> Active chip fill (<code>aria-current=&quot;page&quot;</code> or <code>data-state=&quot;active&quot;</code>) <code>--sidebar-button-color-active</code> Active text color <code>--sidebar-button-icon-size</code> Icon dimensions; load-bearing for the rail recipe and the chevron <code>--sidebar-button-icon-color</code> Icon color at rest and hover. Active rows flip the icon to <code>--sidebar-button-color-active</code> so the row reads unified. Item action Variable Use <code>--sidebar-item-action-size</code> Right-edge slot reserved size (matches button height so the slot fills the row vertically). A <code>.button</code> inside still collapses to a fixed square via an internal override. Group Variable Use <code>--sidebar-group-gap</code> Space between groups in the menu <code>--sidebar-group-title-font-size</code> Caption text size <code>--sidebar-group-title-font-weight</code> Caption weight <code>--sidebar-group-title-color</code> Caption color (also tints <code>.sidebar__group-action</code>) Submenu Variable Use <code>--sidebar-submenu-border-color</code> Guide-line color <code>--sidebar-submenu-padding-inline-start</code> Space between the guide line and submenu rows <code>--sidebar-submenu-margin-inline-start</code> Inset from the panel edge; aligns the guide line on the parent icon&#39;s center axis Motion Variable Use <code>--sidebar-transition-duration</code> Rail-mode soft-hide and width transition. Zeroed under <code>prefers-reduced-motion</code>.</p>
+  
+  
+</section>
+</main>
+<footer class="site-footer">Stisla MCP · <a class="link" href="https://github.com/arifjsn/stisla-mcp">GitHub</a> · MIT</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

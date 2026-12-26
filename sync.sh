@@ -10,3 +10,5 @@ else
 fi
 node build-data.mjs
 node build-recipes.mjs
+
+node build-site.mjs

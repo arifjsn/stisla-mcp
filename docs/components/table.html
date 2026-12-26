@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table — Stisla MCP</title>
+<meta name="description" content="A flat data grid for rows of structured records.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("stisla-mcp-theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stisla/css@3/dist/stisla.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+@theme {
+  
+  --color-*: initial;
+
+  
+  --color-primary: oklch(0.573 0.1844 257.69);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-primary-emphasis: oklch(0.521 0.1844 257.69);
+  --color-success: oklch(0.536 0.1853 149.54);
+  --color-success-foreground: oklch(1 0 0);
+  --color-success-emphasis: oklch(0.484 0.1853 149.54);
+  --color-warning: oklch(0.7697 0.1645 70.61);
+  --color-warning-foreground: oklch(0.27 0 0);
+  --color-warning-emphasis: oklch(0.543 0.1645 70.61);
+  --color-danger: oklch(0.594 0.2229 26.82);
+  --color-danger-foreground: oklch(1 0 0);
+  --color-danger-emphasis: oklch(0.529 0.2229 26.82);
+  --color-info: oklch(0.55 0.148143 238.1044);
+  --color-info-foreground: oklch(1 0 0);
+  --color-info-emphasis: oklch(0.501 0.148143 238.1044);
+
+  
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.27 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-surface-2: oklch(0.98 0 0);
+  --color-surface-3: oklch(0.97 0 0);
+  --color-border: oklch(0.95 0 0);
+  --color-border-strong: oklch(0.93 0 0);
+  --color-muted-foreground: oklch(0.52 0 0);
+
+  
+  --color-overlay: oklch(0.155 0 0);
+  --color-overlay-foreground: oklch(0.98 0 0);
+
+  
+  --color-neutral: oklch(0.91 0 0);
+  --color-neutral-foreground: oklch(0.27 0 0); 
+
+  
+  --color-accent: oklch(0.96 0 0);
+  --color-accent-foreground: oklch(0.27 0 0);
+  --color-highlight: color-mix(in oklch, var(--color-primary) 12%, transparent);
+  --color-highlight-foreground: var(--color-primary-emphasis);
+
+  
+  --color-ring: var(--color-primary);
+
+  
+  
+  --radius: 1rem;
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+  --shadow-sm:
+    0 1px 2px 0 color-mix(in oklch, black 5%, transparent),
+    0 1px 3px 0 color-mix(in oklch, black 4%, transparent);
+  --shadow-md:
+    0 2px 6px -1px color-mix(in oklch, black 5%, transparent),
+    0 8px 16px -4px color-mix(in oklch, black 6%, transparent);
+  --shadow-lg:
+    0 4px 12px -2px color-mix(in oklch, black 6%, transparent),
+    0 16px 36px -8px color-mix(in oklch, black 9%, transparent);
+  --shadow-xl:
+    0 8px 24px -4px color-mix(in oklch, black 7%, transparent),
+    0 24px 56px -12px color-mix(in oklch, black 12%, transparent);
+
+  
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+
+  
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-overlay: 1030;
+  --z-index-modal: 1040;
+  --z-index-popover: 1050;
+  --z-index-toast: 1060;
+  --z-index-tooltip: 1070;
+
+  --transition-duration-fast: 120ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 320ms;
+}
+
+:root {
+  @variant dark {
+    --color-background: oklch(0.155 0 0);
+    --color-foreground: oklch(0.97 0 0);
+    --color-surface: oklch(0.18 0 0);
+    --color-surface-2: oklch(0.21 0 0);
+    --color-surface-3: oklch(0.23 0 0);
+    --color-border: oklch(0.25 0 0);
+    --color-border-strong: oklch(0.32 0 0);
+    --color-muted-foreground: oklch(0.72 0 0);
+    --color-neutral: oklch(0.27 0 0);
+    --color-neutral-foreground: oklch(0.97 0 0);
+    --color-accent: oklch(0.26 0 0);
+    --color-accent-foreground: oklch(0.97 0 0);
+    
+    --color-primary-emphasis: oklch(0.625 0.1844 257.69);
+    --color-success-emphasis: oklch(0.594 0.1853 149.54);
+    --color-warning-emphasis: oklch(0.663 0.1645 70.61);
+    --color-danger-emphasis: oklch(0.641 0.2229 26.82);
+    --color-info-emphasis: oklch(0.609 0.148143 238.1044);
+  }
+}
+
+
+:root {
+  --st-border-width: 1px;
+}
+
+
+@layer base {
+  body {
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+</style>
+<script src="https://unpkg.com/lucide@1.21.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stisla/vanilla@3/dist/stisla.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="min-h-screen">
+<header class="site-header">
+  <nav class="navbar navbar--block navbar--expand max-w-6xl mx-auto px-4 sm:px-6" aria-label="Main">
+    <a class="navbar__brand" href="../index.html"><i data-lucide="hexagon"></i><span>Stisla MCP</span></a>
+    <div class="navbar__menu flex items-center gap-1">
+      <ul class="navbar__nav">
+        <li><a class="navbar__button" href="../index.html#install">Install</a></li>
+        <li><a class="navbar__button" href="../index.html#tools">Tools</a></li>
+        <li><a class="navbar__button" href="../index.html#recipes">Recipes</a></li>
+        <li><a class="navbar__button" href="../components/index.html" data-state="active">Components</a></li>
+      </ul>
+      <button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-theme-toggle aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="button button--sm button--outline button--neutral" href="https://github.com/arifjsn/stisla-mcp" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+    </div>
+  </nav>
+</header>
+<main class="page max-w-4xl mx-auto p-4 sm:p-6">
+  <nav class="text-sm text-muted-foreground mb-4"><a class="link" href="index.html">← All components</a></nav>
+  <header class="page__header">
+    <div class="page__headline">
+      <h1 class="page__title">Table</h1>
+      <p class="page__description">A flat data grid for rows of structured records.</p>
+    </div>
+    <div class="page__action"><a class="button button--outline button--neutral button--sm" href="https://stisla.dev/docs/vanilla/table" target="_blank" rel="noopener">Official docs <i data-lucide="external-link"></i></a></div>
+  </header>
+  <section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Basic</h2></header>
+  <p class="text-muted-foreground">Wrap your data in <code>.table</code>. The first and last column cells line up with the card body gutter so a table drops into a <code>.card</code> flush. (Trailing columns use the <code>text-end</code> utility.)</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/table-0-0.html" title="Table — Basic 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;table class=&quot;table&quot;&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Plan&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Seats&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Storage&lt;/th&gt;&lt;th scope=&quot;col&quot; class=&quot;text-end&quot;&gt;Price&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Starter&lt;/th&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;10 GB&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;$0/mo&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Team&lt;/th&gt;&lt;td&gt;15&lt;/td&gt;&lt;td&gt;100 GB&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;$29/mo&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Business&lt;/th&gt;&lt;td&gt;50&lt;/td&gt;&lt;td&gt;1 TB&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;$99/mo&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Row variants</h2></header>
+  <p class="text-muted-foreground">Add <code>.table__row-- </code>}<code> to a </code>&lt;tr&gt;<code> (primary, success, info, warning, danger) or </code>--neutral` for a quiet emphasis.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/table-1-0.html" title="Table — Row variants 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;table class=&quot;table table--align-middle&quot;&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Job&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Schedule&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Last run&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;nightly-backup&lt;/td&gt;&lt;td&gt;Daily 02:00 UTC&lt;/td&gt;&lt;td&gt;4 hours ago&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr class=&quot;table__row--warning&quot;&gt;&lt;td&gt;events-rollup&lt;/td&gt;&lt;td&gt;Hourly :00&lt;/td&gt;&lt;td&gt;Retrying (2 of 5)&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr class=&quot;table__row--danger&quot;&gt;&lt;td&gt;webhook-replay&lt;/td&gt;&lt;td&gt;Every 15 min&lt;/td&gt;&lt;td&gt;Failed · 12 min ago&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr class=&quot;table__row--neutral&quot;&gt;&lt;td&gt;metrics-aggregate&lt;/td&gt;&lt;td&gt;Every 5 min&lt;/td&gt;&lt;td&gt;2 min ago&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Striped rows</h2></header>
+  <p class="text-muted-foreground">Add <code>.table--striped</code> to zebra-stripe every other row in the body.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/table-2-0.html" title="Table — Striped rows 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;table class=&quot;table table--striped&quot;&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Region&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Latency p50&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Latency p99&lt;/th&gt;&lt;th scope=&quot;col&quot; class=&quot;text-end&quot;&gt;Requests / min&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;us-east-1&lt;/td&gt;&lt;td&gt;42 ms&lt;/td&gt;&lt;td&gt;180 ms&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;12,840&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;us-west-2&lt;/td&gt;&lt;td&gt;58 ms&lt;/td&gt;&lt;td&gt;220 ms&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;9,210&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;eu-west-1&lt;/td&gt;&lt;td&gt;61 ms&lt;/td&gt;&lt;td&gt;240 ms&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;7,455&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;ap-southeast-1&lt;/td&gt;&lt;td&gt;74 ms&lt;/td&gt;&lt;td&gt;310 ms&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;3,902&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;sa-east-1&lt;/td&gt;&lt;td&gt;110 ms&lt;/td&gt;&lt;td&gt;420 ms&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;1,288&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Striped columns</h2></header>
+  <p class="text-muted-foreground">Use <code>.table--striped-cols</code> when the table reads column-first.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/table-3-0.html" title="Table — Striped columns 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;table class=&quot;table table--striped-cols&quot;&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Quarter&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Q1&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Q2&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Q3&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Q4&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;New accounts&lt;/th&gt;&lt;td&gt;418&lt;/td&gt;&lt;td&gt;502&lt;/td&gt;&lt;td&gt;611&lt;/td&gt;&lt;td&gt;730&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Churned&lt;/th&gt;&lt;td&gt;62&lt;/td&gt;&lt;td&gt;71&lt;/td&gt;&lt;td&gt;54&lt;/td&gt;&lt;td&gt;48&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Net new ARR&lt;/th&gt;&lt;td&gt;$182k&lt;/td&gt;&lt;td&gt;$214k&lt;/td&gt;&lt;td&gt;$273k&lt;/td&gt;&lt;td&gt;$331k&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Hoverable and active row</h2></header>
+  <p class="text-muted-foreground"><code>.table--hover</code> highlights the row under the cursor; flag a persistent selection with <code>data-state=&quot;active&quot;</code> on the <code>&lt;tr&gt;</code> (highlight tier, like sidebar / list-group). Hover composes over stripes and variants without erasing them.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/table-4-0.html" title="Table — Hoverable and active row 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;table class=&quot;table table--hover&quot;&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Branch&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Last commit&lt;/th&gt;&lt;th scope=&quot;col&quot; class=&quot;text-end&quot;&gt;Behind / Ahead&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;main&lt;/td&gt;&lt;td&gt;Bump axios to 1.7.4&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;0 / 0&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr data-state=&quot;active&quot;&gt;&lt;td&gt;feat/billing-v2&lt;/td&gt;&lt;td&gt;Add proration preview&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;0 / 14&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;fix/race-on-replay&lt;/td&gt;&lt;td&gt;Drain queue before close&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;3 / 2&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Grid</h2></header>
+  <p class="text-muted-foreground"><code>.table--grid</code> draws a border on every side of every cell.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/table-5-0.html" title="Table — Grid 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;table class=&quot;table table--grid&quot;&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Cluster&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Nodes&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;CPU&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Memory&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;prod-edge&lt;/td&gt;&lt;td&gt;24&lt;/td&gt;&lt;td&gt;62%&lt;/td&gt;&lt;td&gt;71%&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;prod-core&lt;/td&gt;&lt;td&gt;48&lt;/td&gt;&lt;td&gt;54%&lt;/td&gt;&lt;td&gt;68%&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;staging&lt;/td&gt;&lt;td&gt;6&lt;/td&gt;&lt;td&gt;18%&lt;/td&gt;&lt;td&gt;22%&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Seamless</h2></header>
+  <p class="text-muted-foreground"><code>.table--seamless</code> strips every row and cell border for a soft list look.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/table-6-0.html" title="Table — Seamless 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;table class=&quot;table table--seamless&quot;&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Project&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Owner&lt;/th&gt;&lt;th scope=&quot;col&quot; class=&quot;text-end&quot;&gt;Open issues&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;billing-service&lt;/td&gt;&lt;td&gt;Maya Singh&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;12&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;auth-gateway&lt;/td&gt;&lt;td&gt;Mateo Reyes&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;4&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;events-pipeline&lt;/td&gt;&lt;td&gt;Sara Lin&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;7&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;web-dashboard&lt;/td&gt;&lt;td&gt;Theo Wright&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;23&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Small</h2></header>
+  <p class="text-muted-foreground"><code>.table--sm</code> shrinks inner cell padding for denser rows. The edge padding stays so the flush-in-card alignment holds.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/table-7-0.html" title="Table — Small 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;table class=&quot;table table--sm&quot;&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Key&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Value&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Last edited&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;&lt;code&gt;SMTP_HOST&lt;/code&gt;&lt;/td&gt;&lt;td&gt;smtp.postmark.io&lt;/td&gt;&lt;td&gt;Maya · 3 days ago&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;&lt;code&gt;SMTP_PORT&lt;/code&gt;&lt;/td&gt;&lt;td&gt;587&lt;/td&gt;&lt;td&gt;Maya · 3 days ago&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;&lt;code&gt;FEATURE_BILLING_V2&lt;/code&gt;&lt;/td&gt;&lt;td&gt;true&lt;/td&gt;&lt;td&gt;Mateo · 1 hour ago&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Vertical alignment</h2></header>
+  <p class="text-muted-foreground">Cell content sits at the top by default. Add <code>.table--align-middle</code> when rows mix multi-line text with shorter values.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/table-8-0.html" title="Table — Vertical alignment 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;table class=&quot;table table--align-middle&quot;&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Document&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Summary&lt;/th&gt;&lt;th scope=&quot;col&quot; class=&quot;text-end&quot;&gt;Pages&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Onboarding handbook&lt;/td&gt;
+      &lt;td&gt;Day-1 setup, IT accounts, payroll forms, and the company-wide reading list new hires work through in their first week.&lt;/td&gt;
+      &lt;td class=&quot;text-end&quot;&gt;42&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Security policy&lt;/td&gt;
+      &lt;td&gt;Device requirements, password rules, incident reporting, and the quarterly review schedule.&lt;/td&gt;
+      &lt;td class=&quot;text-end&quot;&gt;18&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Engineering RFCs&lt;/td&gt;
+      &lt;td&gt;Active proposals up for review this cycle. Each row links to the long-form doc.&lt;/td&gt;
+      &lt;td class=&quot;text-end&quot;&gt;7&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Header alt and sortable</h2></header>
+  <p class="text-muted-foreground"><code>.table__head--alt</code> opts the header onto the alt surface. Wrap a header label in <code>.table__sort</code> (a <code>&lt;button&gt;</code> or <code>&lt;a&gt;</code>) for a sort control with a CSS-drawn caret; set <code>data-state=&quot;asc|desc&quot;</code> on the active column and mirror it with <code>aria-sort</code> on the <code>&lt;th&gt;</code>.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/table-9-0.html" title="Table — Header alt and sortable 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;table class=&quot;table table--hover&quot;&gt;
+  &lt;thead class=&quot;table__head--alt&quot;&gt;
+    &lt;tr&gt;
+      &lt;th scope=&quot;col&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;table__sort&quot;&gt;Customer&lt;/button&gt;&lt;/th&gt;
+      &lt;th scope=&quot;col&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;table__sort&quot;&gt;Plan&lt;/button&gt;&lt;/th&gt;
+      &lt;th scope=&quot;col&quot; class=&quot;text-end&quot; aria-sort=&quot;descending&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;table__sort&quot; data-state=&quot;desc&quot;&gt;MRR&lt;/button&gt;&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;Northwind&lt;/td&gt;&lt;td&gt;Enterprise&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;$8,200&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Acme Corp&lt;/td&gt;&lt;td&gt;Business&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;$1,490&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Riverway Ltd&lt;/td&gt;&lt;td&gt;Team&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;$580&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Caption and group divider</h2></header>
+  <p class="text-muted-foreground">A <code>&lt;caption&gt;</code> reads like a footnote below the table. Add <code>.table__body--divider</code> to a <code>&lt;tbody&gt;</code> for a heavier rule above it.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/table-10-0.html" title="Table — Caption and group divider 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;table class=&quot;table&quot;&gt;
+  &lt;caption&gt;Last refreshed at 09:42 UTC&lt;/caption&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Item&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Qty&lt;/th&gt;&lt;th scope=&quot;col&quot; class=&quot;text-end&quot;&gt;Line total&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody class=&quot;table__body--divider&quot;&gt;
+    &lt;tr&gt;&lt;td&gt;Pro seat license&lt;/td&gt;&lt;td&gt;15&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;$435.00&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Storage add-on&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;$40.00&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Priority support&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;$199.00&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">With status badges</h2></header>
+  <p class="text-muted-foreground">Drop a <code>.badge</code> into a cell to flag state. Soft <code>.badge--soft</code> variants read cleaner inside a dense row than solid fills.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/table-11-0.html" title="Table — With status badges 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;table-responsive&quot;&gt;
+  &lt;table class=&quot;table table--hover table--align-middle&quot;&gt;
+    &lt;thead class=&quot;table__head--alt&quot;&gt;
+      &lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Invoice&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Client&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Amount&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Due&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Status&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;&lt;code&gt;INV-1042&lt;/code&gt;&lt;/td&gt;&lt;td&gt;Acme Corp&lt;/td&gt;&lt;td&gt;$4,800.00&lt;/td&gt;&lt;td&gt;Jun 15&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;badge badge--soft badge--info&quot;&gt;&lt;i data-lucide=&quot;send&quot;&gt;&lt;/i&gt; Sent&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;&lt;code&gt;INV-1041&lt;/code&gt;&lt;/td&gt;&lt;td&gt;Riverway Ltd&lt;/td&gt;&lt;td&gt;$1,250.00&lt;/td&gt;&lt;td&gt;Jun 10&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;badge badge--soft badge--success&quot;&gt;&lt;i data-lucide=&quot;check&quot;&gt;&lt;/i&gt; Paid&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;&lt;code&gt;INV-1040&lt;/code&gt;&lt;/td&gt;&lt;td&gt;Northwind&lt;/td&gt;&lt;td&gt;$9,310.00&lt;/td&gt;&lt;td&gt;May 28&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;badge badge--soft badge--danger&quot;&gt;&lt;i data-lucide=&quot;triangle-alert&quot;&gt;&lt;/i&gt; Overdue&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;&lt;code&gt;INV-1039&lt;/code&gt;&lt;/td&gt;&lt;td&gt;Globex&lt;/td&gt;&lt;td&gt;$2,140.00&lt;/td&gt;&lt;td&gt;Jun 22&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;badge badge--soft badge--warning&quot;&gt;&lt;i data-lucide=&quot;clock&quot;&gt;&lt;/i&gt; Draft&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;&lt;code&gt;INV-1038&lt;/code&gt;&lt;/td&gt;&lt;td&gt;Initech&lt;/td&gt;&lt;td&gt;$680.00&lt;/td&gt;&lt;td&gt;Jun 30&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;badge badge--soft&quot;&gt;Scheduled&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">With user avatars</h2></header>
+  <p class="text-muted-foreground">Stack an <code>&lt;img&gt;</code> and a <code>&lt;div&gt;</code> in a flex cell to pair an avatar with a name and a secondary line. Pair with <code>.table--align-middle</code> so single-line cells center against the taller avatar rows.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/table-12-0.html" title="Table — With user avatars 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;table-responsive&quot;&gt;
+  &lt;table class=&quot;table table--align-middle&quot;&gt;
+    &lt;thead class=&quot;table__head--alt&quot;&gt;
+      &lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Member&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Role&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Joined&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Status&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;td&gt;
+          &lt;div class=&quot;flex flex-wrap items-center gap-2&quot;&gt;
+            &lt;img src=&quot;${AV}12&quot; alt=&quot;&quot; width=&quot;32&quot; height=&quot;32&quot; class=&quot;rounded-full&quot; /&gt;
+            &lt;div&gt;&lt;div&gt;Maya Singh&lt;/div&gt;&lt;div class=&quot;text-muted-foreground&quot;&gt;maya@acme.co&lt;/div&gt;&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/td&gt;
+        &lt;td&gt;Admin&lt;/td&gt;
+        &lt;td&gt;Jan 2024&lt;/td&gt;
+        &lt;td&gt;&lt;span class=&quot;badge badge--soft badge--success&quot;&gt;Active&lt;/span&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;
+          &lt;div class=&quot;flex flex-wrap items-center gap-2&quot;&gt;
+            &lt;img src=&quot;${AV}13&quot; alt=&quot;&quot; width=&quot;32&quot; height=&quot;32&quot; class=&quot;rounded-full&quot; /&gt;
+            &lt;div&gt;&lt;div&gt;Mateo Reyes&lt;/div&gt;&lt;div class=&quot;text-muted-foreground&quot;&gt;mateo@acme.co&lt;/div&gt;&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/td&gt;
+        &lt;td&gt;Editor&lt;/td&gt;
+        &lt;td&gt;Mar 2024&lt;/td&gt;
+        &lt;td&gt;&lt;span class=&quot;badge badge--soft badge--success&quot;&gt;Active&lt;/span&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;
+          &lt;div class=&quot;flex flex-wrap items-center gap-2&quot;&gt;
+            &lt;img src=&quot;${AV}5&quot; alt=&quot;&quot; width=&quot;32&quot; height=&quot;32&quot; class=&quot;rounded-full&quot; /&gt;
+            &lt;div&gt;&lt;div&gt;Sara Lin&lt;/div&gt;&lt;div class=&quot;text-muted-foreground&quot;&gt;sara@acme.co&lt;/div&gt;&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/td&gt;
+        &lt;td&gt;Viewer&lt;/td&gt;
+        &lt;td&gt;May 2024&lt;/td&gt;
+        &lt;td&gt;&lt;span class=&quot;badge badge--soft badge--warning&quot;&gt;Invite pending&lt;/span&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;
+          &lt;div class=&quot;flex flex-wrap items-center gap-2&quot;&gt;
+            &lt;img src=&quot;${AV}33&quot; alt=&quot;&quot; width=&quot;32&quot; height=&quot;32&quot; class=&quot;rounded-full&quot; /&gt;
+            &lt;div&gt;&lt;div&gt;Theo Wright&lt;/div&gt;&lt;div class=&quot;text-muted-foreground&quot;&gt;theo@acme.co&lt;/div&gt;&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/td&gt;
+        &lt;td&gt;Editor&lt;/td&gt;
+        &lt;td&gt;Jun 2023&lt;/td&gt;
+        &lt;td&gt;&lt;span class=&quot;badge badge--soft badge--danger&quot;&gt;Suspended&lt;/span&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Row actions</h2></header>
+  <p class="text-muted-foreground">Trailing buttons go in the last cell with <code>text-end</code>. Ghost icon buttons sit quiet until the row is hovered.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/table-13-0.html" title="Table — Row actions 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;table class=&quot;table table--hover table--align-middle&quot;&gt;
+  &lt;thead class=&quot;table__head--alt&quot;&gt;
+    &lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;API key&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Scope&lt;/th&gt;&lt;th scope=&quot;col&quot; class=&quot;text-end&quot;&gt;Actions&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;code&gt;sk_live_•••••8a1c&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;&lt;span class=&quot;badge badge--soft badge--primary&quot;&gt;Live&lt;/span&gt;&lt;/td&gt;
+      &lt;td class=&quot;text-end&quot;&gt;
+        &lt;div class=&quot;flex flex-wrap items-center justify-end gap-1&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;button button--sm button--ghost button--neutral button--icon-only&quot; aria-label=&quot;Copy&quot;&gt;&lt;i data-lucide=&quot;copy&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;button button--sm button--ghost button--neutral button--icon-only&quot; aria-label=&quot;Revoke&quot;&gt;&lt;i data-lucide=&quot;trash-2&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;code&gt;sk_test_•••••3f02&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;&lt;span class=&quot;badge badge--soft&quot;&gt;Test&lt;/span&gt;&lt;/td&gt;
+      &lt;td class=&quot;text-end&quot;&gt;
+        &lt;div class=&quot;flex flex-wrap items-center justify-end gap-1&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;button button--sm button--ghost button--neutral button--icon-only&quot; aria-label=&quot;Copy&quot;&gt;&lt;i data-lucide=&quot;copy&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;button button--sm button--ghost button--neutral button--icon-only&quot; aria-label=&quot;Revoke&quot;&gt;&lt;i data-lucide=&quot;trash-2&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Selectable rows</h2></header>
+  <p class="text-muted-foreground">Put a <code>.checkbox</code> in the first column. Flag selected rows with <code>data-state=&quot;active&quot;</code>. (The bulk select-all wiring is the deferred JS layer; the checked + active states are shown statically.) Pair with a header that surfaces the bulk count and actions once a row is checked. (The live count and select-all wiring is the deferred JS layer; the checked + active states are shown statically.)</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/table-14-0.html" title="Table — Selectable rows 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;table class=&quot;table table--hover table--align-middle&quot;&gt;
+  &lt;thead class=&quot;table__head--alt&quot;&gt;
+    &lt;tr&gt;
+      &lt;th scope=&quot;col&quot; class=&quot;w-4&quot;&gt;&lt;input class=&quot;checkbox&quot; type=&quot;checkbox&quot; aria-label=&quot;Select all&quot; /&gt;&lt;/th&gt;
+      &lt;th scope=&quot;col&quot;&gt;Email&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Source&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Status&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;&lt;input class=&quot;checkbox&quot; type=&quot;checkbox&quot; aria-label=&quot;Select maya@acme.co&quot; /&gt;&lt;/td&gt;&lt;td&gt;maya@acme.co&lt;/td&gt;&lt;td&gt;Landing page&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;badge badge--soft badge--success&quot;&gt;Confirmed&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr data-state=&quot;active&quot;&gt;&lt;td&gt;&lt;input class=&quot;checkbox&quot; type=&quot;checkbox&quot; aria-label=&quot;Select mateo@acme.co&quot; checked /&gt;&lt;/td&gt;&lt;td&gt;mateo@acme.co&lt;/td&gt;&lt;td&gt;Referral · Sara&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;badge badge--soft badge--success&quot;&gt;Confirmed&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr data-state=&quot;active&quot;&gt;&lt;td&gt;&lt;input class=&quot;checkbox&quot; type=&quot;checkbox&quot; aria-label=&quot;Select sara@acme.co&quot; checked /&gt;&lt;/td&gt;&lt;td&gt;sara@acme.co&lt;/td&gt;&lt;td&gt;Webinar · Q2&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;badge badge--soft badge--warning&quot;&gt;Pending&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre></details>
+</div>
+<div class="demo-block">
+  <iframe class="demo-frame" src="../demos/table-14-1.html" title="Table — Selectable rows 2" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;card w-full&quot;&gt;
+  &lt;div class=&quot;card__header card__header--alt&quot;&gt;
+    &lt;span&gt;&lt;strong&gt;2&lt;/strong&gt; of 4 selected&lt;/span&gt;
+    &lt;div class=&quot;card__action&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button button--sm button--danger&quot;&gt;&lt;i data-lucide=&quot;trash-2&quot;&gt;&lt;/i&gt; Delete&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;table class=&quot;table table--hover table--align-middle&quot;&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;col&quot; class=&quot;w-4&quot;&gt;&lt;input class=&quot;checkbox&quot; type=&quot;checkbox&quot; aria-label=&quot;Select all messages&quot; /&gt;&lt;/th&gt;
+        &lt;th scope=&quot;col&quot;&gt;From&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Subject&lt;/th&gt;&lt;th scope=&quot;col&quot; class=&quot;text-end&quot;&gt;Received&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr data-state=&quot;active&quot;&gt;&lt;td&gt;&lt;input class=&quot;checkbox&quot; type=&quot;checkbox&quot; aria-label=&quot;Select message from Maya Singh&quot; checked /&gt;&lt;/td&gt;&lt;td&gt;Maya Singh&lt;/td&gt;&lt;td&gt;Re: Q3 roadmap draft&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;9:42 AM&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr data-state=&quot;active&quot;&gt;&lt;td&gt;&lt;input class=&quot;checkbox&quot; type=&quot;checkbox&quot; aria-label=&quot;Select message from Mateo Reyes&quot; checked /&gt;&lt;/td&gt;&lt;td&gt;Mateo Reyes&lt;/td&gt;&lt;td&gt;Auth migration status&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;8:18 AM&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;&lt;input class=&quot;checkbox&quot; type=&quot;checkbox&quot; aria-label=&quot;Select message from Sara Lin&quot; /&gt;&lt;/td&gt;&lt;td&gt;Sara Lin&lt;/td&gt;&lt;td&gt;Pipeline retry logic&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;Yesterday&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;&lt;input class=&quot;checkbox&quot; type=&quot;checkbox&quot; aria-label=&quot;Select message from Theo Wright&quot; /&gt;&lt;/td&gt;&lt;td&gt;Theo Wright&lt;/td&gt;&lt;td&gt;Vendor renewal · Jun 30&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;Yesterday&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Inside a card</h2></header>
+  <p class="text-muted-foreground">Drop the table straight into a <code>.card</code> and it sits flush on its own: the corner cells round to the card and the doubled border falls away. Edge cells line up with the card header&#39;s gutter.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/table-15-0.html" title="Table — Inside a card 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;card w-full&quot;&gt;
+  &lt;div class=&quot;card__header card__header--alt&quot;&gt;
+    Deployments
+    &lt;button type=&quot;button&quot; class=&quot;button button--sm button--primary ms-auto&quot;&gt;Deploy&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;table-responsive&quot;&gt;
+    &lt;table class=&quot;table table--hover table--align-middle&quot;&gt;
+      &lt;thead&gt;
+        &lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Service&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Environment&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Version&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Status&lt;/th&gt;&lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;&lt;td&gt;api&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;badge badge--soft&quot;&gt;production&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;v2.14.0&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;badge badge--soft badge--success&quot;&gt;&lt;i data-lucide=&quot;circle-check&quot;&gt;&lt;/i&gt; Healthy&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;web&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;badge badge--soft&quot;&gt;production&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;v3.41.2&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;badge badge--soft badge--warning&quot;&gt;&lt;i data-lucide=&quot;triangle-alert&quot;&gt;&lt;/i&gt; Degraded&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;api&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;badge badge--soft&quot;&gt;staging&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;v2.15.0-rc1&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;badge badge--soft badge--info&quot;&gt;&lt;span class=&quot;spinner spinner--sm&quot; role=&quot;status&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt; Deploying&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Grid, inside a card</h2></header>
+  <p class="text-muted-foreground">A <code>.table--grid</code> dropped straight into a <code>.card</code> drops its outer perimeter so it doesn&#39;t double the card border, and rounds the corner cells to the card. With no card header above, the top corners round too.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/table-16-0.html" title="Table — Grid, inside a card 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;card w-full&quot;&gt;
+  &lt;table class=&quot;table table--grid&quot;&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Region&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Orders&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Revenue&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;North&lt;/td&gt;&lt;td&gt;1,284&lt;/td&gt;&lt;td&gt;$48,200&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;South&lt;/td&gt;&lt;td&gt;967&lt;/td&gt;&lt;td&gt;$31,540&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;West&lt;/td&gt;&lt;td&gt;1,102&lt;/td&gt;&lt;td&gt;$40,910&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Full dashboard table</h2></header>
+  <p class="text-muted-foreground">Composes everything above. Alt-surface header, avatars in the first cell, badges for status, row actions trailing.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/table-17-0.html" title="Table — Full dashboard table 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;card w-full&quot;&gt;
+  &lt;div class=&quot;card__header card__header--alt&quot;&gt;
+    Team members
+    &lt;span class=&quot;badge badge--soft ms-2&quot;&gt;5 of 15 seats&lt;/span&gt;
+    &lt;button type=&quot;button&quot; class=&quot;button button--sm button--primary ms-auto&quot;&gt;&lt;i data-lucide=&quot;user-plus&quot;&gt;&lt;/i&gt; Invite&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;table-responsive&quot;&gt;
+    &lt;table class=&quot;table table--hover table--align-middle&quot;&gt;
+      &lt;thead&gt;
+        &lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Member&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Role&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Last active&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Status&lt;/th&gt;&lt;th scope=&quot;col&quot; class=&quot;text-end&quot;&gt;Actions&lt;/th&gt;&lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;
+          &lt;td&gt;&lt;div class=&quot;flex flex-wrap items-center gap-2&quot;&gt;&lt;img src=&quot;${AV}68&quot; alt=&quot;&quot; width=&quot;32&quot; height=&quot;32&quot; class=&quot;rounded-full&quot; /&gt;&lt;div&gt;&lt;div&gt;Alex Park&lt;/div&gt;&lt;div class=&quot;text-muted-foreground&quot;&gt;alex@acme.co&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;span class=&quot;badge badge--soft badge--primary&quot;&gt;Owner&lt;/span&gt;&lt;/td&gt;
+          &lt;td&gt;just now&lt;/td&gt;
+          &lt;td&gt;&lt;span class=&quot;badge badge--soft badge--success&quot;&gt;Active&lt;/span&gt;&lt;/td&gt;
+          &lt;td class=&quot;text-end&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;button button--sm button--ghost button--neutral button--icon-only&quot; aria-label=&quot;More&quot;&gt;&lt;i data-lucide=&quot;more-horizontal&quot;&gt;&lt;/i&gt;&lt;/button&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;td&gt;&lt;div class=&quot;flex flex-wrap items-center gap-2&quot;&gt;&lt;img src=&quot;${AV}12&quot; alt=&quot;&quot; width=&quot;32&quot; height=&quot;32&quot; class=&quot;rounded-full&quot; /&gt;&lt;div&gt;&lt;div&gt;Maya Singh&lt;/div&gt;&lt;div class=&quot;text-muted-foreground&quot;&gt;maya@acme.co&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;span class=&quot;badge badge--soft badge--info&quot;&gt;Admin&lt;/span&gt;&lt;/td&gt;
+          &lt;td&gt;12 min ago&lt;/td&gt;
+          &lt;td&gt;&lt;span class=&quot;badge badge--soft badge--success&quot;&gt;Active&lt;/span&gt;&lt;/td&gt;
+          &lt;td class=&quot;text-end&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;button button--sm button--ghost button--neutral button--icon-only&quot; aria-label=&quot;More&quot;&gt;&lt;i data-lucide=&quot;more-horizontal&quot;&gt;&lt;/i&gt;&lt;/button&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;td&gt;&lt;div class=&quot;flex flex-wrap items-center gap-2&quot;&gt;&lt;img src=&quot;${AV}13&quot; alt=&quot;&quot; width=&quot;32&quot; height=&quot;32&quot; class=&quot;rounded-full&quot; /&gt;&lt;div&gt;&lt;div&gt;Mateo Reyes&lt;/div&gt;&lt;div class=&quot;text-muted-foreground&quot;&gt;mateo@acme.co&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;span class=&quot;badge badge--soft&quot;&gt;Editor&lt;/span&gt;&lt;/td&gt;
+          &lt;td&gt;2 hours ago&lt;/td&gt;
+          &lt;td&gt;&lt;span class=&quot;badge badge--soft badge--success&quot;&gt;Active&lt;/span&gt;&lt;/td&gt;
+          &lt;td class=&quot;text-end&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;button button--sm button--ghost button--neutral button--icon-only&quot; aria-label=&quot;More&quot;&gt;&lt;i data-lucide=&quot;more-horizontal&quot;&gt;&lt;/i&gt;&lt;/button&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;td&gt;&lt;div class=&quot;flex flex-wrap items-center gap-2&quot;&gt;&lt;img src=&quot;${AV}5&quot; alt=&quot;&quot; width=&quot;32&quot; height=&quot;32&quot; class=&quot;rounded-full&quot; /&gt;&lt;div&gt;&lt;div&gt;Sara Lin&lt;/div&gt;&lt;div class=&quot;text-muted-foreground&quot;&gt;sara@acme.co&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;span class=&quot;badge badge--soft&quot;&gt;Viewer&lt;/span&gt;&lt;/td&gt;
+          &lt;td&gt;never&lt;/td&gt;
+          &lt;td&gt;&lt;span class=&quot;badge badge--soft badge--warning&quot;&gt;Invite pending&lt;/span&gt;&lt;/td&gt;
+          &lt;td class=&quot;text-end&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;button button--sm button--ghost button--neutral button--icon-only&quot; aria-label=&quot;More&quot;&gt;&lt;i data-lucide=&quot;more-horizontal&quot;&gt;&lt;/i&gt;&lt;/button&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;td&gt;&lt;div class=&quot;flex flex-wrap items-center gap-2&quot;&gt;&lt;img src=&quot;${AV}33&quot; alt=&quot;&quot; width=&quot;32&quot; height=&quot;32&quot; class=&quot;rounded-full&quot; /&gt;&lt;div&gt;&lt;div&gt;Theo Wright&lt;/div&gt;&lt;div class=&quot;text-muted-foreground&quot;&gt;theo@acme.co&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;span class=&quot;badge badge--soft&quot;&gt;Editor&lt;/span&gt;&lt;/td&gt;
+          &lt;td&gt;1 week ago&lt;/td&gt;
+          &lt;td&gt;&lt;span class=&quot;badge badge--soft badge--danger&quot;&gt;Suspended&lt;/span&gt;&lt;/td&gt;
+          &lt;td class=&quot;text-end&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;button button--sm button--ghost button--neutral button--icon-only&quot; aria-label=&quot;More&quot;&gt;&lt;i data-lucide=&quot;more-horizontal&quot;&gt;&lt;/i&gt;&lt;/button&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Responsive</h2></header>
+  <p class="text-muted-foreground">Wrap the table in <code>.table-responsive</code> when it might overflow narrow viewports — the wrapper scrolls horizontally; the table stays unchanged. For breakpoint-scoped scrolling, use <code>.table-responsive- </code>}`.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/table-18-0.html" title="Table — Responsive 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;table-responsive&quot;&gt;
+  &lt;table class=&quot;table&quot;&gt;
+    &lt;thead class=&quot;table__head--alt&quot;&gt;
+      &lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Customer&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Plan&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Seats&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;MRR&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Started&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Renews&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Owner&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Status&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;Acme Corp&lt;/td&gt;&lt;td&gt;Business&lt;/td&gt;&lt;td&gt;48&lt;/td&gt;&lt;td&gt;$1,490&lt;/td&gt;&lt;td&gt;Feb 02, 2024&lt;/td&gt;&lt;td&gt;Aug 12&lt;/td&gt;&lt;td&gt;Maya Singh&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;badge badge--soft badge--success&quot;&gt;Active&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Northwind&lt;/td&gt;&lt;td&gt;Enterprise&lt;/td&gt;&lt;td&gt;112&lt;/td&gt;&lt;td&gt;$8,200&lt;/td&gt;&lt;td&gt;Aug 30, 2022&lt;/td&gt;&lt;td&gt;Oct 22&lt;/td&gt;&lt;td&gt;Alex Park&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;badge badge--soft badge--success&quot;&gt;Active&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Globex&lt;/td&gt;&lt;td&gt;Team&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;td&gt;$580&lt;/td&gt;&lt;td&gt;Jun 01, 2024&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;Sara Lin&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;badge badge--soft badge--warning&quot;&gt;Trialing&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Customization</h2></header>
+  <p class="text-muted-foreground">These variables retune <code>.table</code>. Override on the table, a parent scope, or <code>:root</code>. The cell paint chain reads <code>--table-bg-state</code> (hover/active) over <code>--table-bg-type</code> (variant/striped) over <code>--table-bg</code>, so hover lights a striped row without erasing the stripe. Geometry Variable Use <code>--table-cell-padding-block</code> Vertical cell padding <code>--table-cell-padding-inline</code> Horizontal cell padding <code>--table-cell-padding-sm</code> Cell padding under <code>.table--sm</code> <code>--table-edge-padding</code> First/last column inset (lines up with the card gutter) <code>--table-group-divider-width</code> Rule above <code>.table__body--divider</code> Head and surface Variable Use <code>--table-head-font-size</code> / <code>-font-weight</code> / <code>-color</code> Header label size / weight / color <code>--table-head-bg-alt</code> Fill applied by <code>.table__head--alt</code> <code>--table-color</code> Body text color <code>--table-bg</code> Cell background (rest layer) <code>--table-border-color</code> Row and cell border color Row states Variable Use <code>--table-striped-bg</code> / <code>-color</code> Odd-row / even-column tint + text <code>--table-bg-hover</code> / <code>-color-hover</code> Row hover fill / text under <code>.table--hover</code> <code>--table-bg-active</code> / <code>-color-active</code> Selected-row fill / text for <code>data-state=&quot;active&quot;</code></p>
+  
+  
+</section>
+</main>
+<footer class="site-footer">Stisla MCP · <a class="link" href="https://github.com/arifjsn/stisla-mcp">GitHub</a> · MIT</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

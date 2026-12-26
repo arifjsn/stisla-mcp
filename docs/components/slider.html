@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slider — Stisla MCP</title>
+<meta name="description" content="A filled-track input for picking a value from a continuous span.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("stisla-mcp-theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stisla/css@3/dist/stisla.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+@theme {
+  
+  --color-*: initial;
+
+  
+  --color-primary: oklch(0.573 0.1844 257.69);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-primary-emphasis: oklch(0.521 0.1844 257.69);
+  --color-success: oklch(0.536 0.1853 149.54);
+  --color-success-foreground: oklch(1 0 0);
+  --color-success-emphasis: oklch(0.484 0.1853 149.54);
+  --color-warning: oklch(0.7697 0.1645 70.61);
+  --color-warning-foreground: oklch(0.27 0 0);
+  --color-warning-emphasis: oklch(0.543 0.1645 70.61);
+  --color-danger: oklch(0.594 0.2229 26.82);
+  --color-danger-foreground: oklch(1 0 0);
+  --color-danger-emphasis: oklch(0.529 0.2229 26.82);
+  --color-info: oklch(0.55 0.148143 238.1044);
+  --color-info-foreground: oklch(1 0 0);
+  --color-info-emphasis: oklch(0.501 0.148143 238.1044);
+
+  
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.27 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-surface-2: oklch(0.98 0 0);
+  --color-surface-3: oklch(0.97 0 0);
+  --color-border: oklch(0.95 0 0);
+  --color-border-strong: oklch(0.93 0 0);
+  --color-muted-foreground: oklch(0.52 0 0);
+
+  
+  --color-overlay: oklch(0.155 0 0);
+  --color-overlay-foreground: oklch(0.98 0 0);
+
+  
+  --color-neutral: oklch(0.91 0 0);
+  --color-neutral-foreground: oklch(0.27 0 0); 
+
+  
+  --color-accent: oklch(0.96 0 0);
+  --color-accent-foreground: oklch(0.27 0 0);
+  --color-highlight: color-mix(in oklch, var(--color-primary) 12%, transparent);
+  --color-highlight-foreground: var(--color-primary-emphasis);
+
+  
+  --color-ring: var(--color-primary);
+
+  
+  
+  --radius: 1rem;
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+  --shadow-sm:
+    0 1px 2px 0 color-mix(in oklch, black 5%, transparent),
+    0 1px 3px 0 color-mix(in oklch, black 4%, transparent);
+  --shadow-md:
+    0 2px 6px -1px color-mix(in oklch, black 5%, transparent),
+    0 8px 16px -4px color-mix(in oklch, black 6%, transparent);
+  --shadow-lg:
+    0 4px 12px -2px color-mix(in oklch, black 6%, transparent),
+    0 16px 36px -8px color-mix(in oklch, black 9%, transparent);
+  --shadow-xl:
+    0 8px 24px -4px color-mix(in oklch, black 7%, transparent),
+    0 24px 56px -12px color-mix(in oklch, black 12%, transparent);
+
+  
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+
+  
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-overlay: 1030;
+  --z-index-modal: 1040;
+  --z-index-popover: 1050;
+  --z-index-toast: 1060;
+  --z-index-tooltip: 1070;
+
+  --transition-duration-fast: 120ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 320ms;
+}
+
+:root {
+  @variant dark {
+    --color-background: oklch(0.155 0 0);
+    --color-foreground: oklch(0.97 0 0);
+    --color-surface: oklch(0.18 0 0);
+    --color-surface-2: oklch(0.21 0 0);
+    --color-surface-3: oklch(0.23 0 0);
+    --color-border: oklch(0.25 0 0);
+    --color-border-strong: oklch(0.32 0 0);
+    --color-muted-foreground: oklch(0.72 0 0);
+    --color-neutral: oklch(0.27 0 0);
+    --color-neutral-foreground: oklch(0.97 0 0);
+    --color-accent: oklch(0.26 0 0);
+    --color-accent-foreground: oklch(0.97 0 0);
+    
+    --color-primary-emphasis: oklch(0.625 0.1844 257.69);
+    --color-success-emphasis: oklch(0.594 0.1853 149.54);
+    --color-warning-emphasis: oklch(0.663 0.1645 70.61);
+    --color-danger-emphasis: oklch(0.641 0.2229 26.82);
+    --color-info-emphasis: oklch(0.609 0.148143 238.1044);
+  }
+}
+
+
+:root {
+  --st-border-width: 1px;
+}
+
+
+@layer base {
+  body {
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+</style>
+<script src="https://unpkg.com/lucide@1.21.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stisla/vanilla@3/dist/stisla.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="min-h-screen">
+<header class="site-header">
+  <nav class="navbar navbar--block navbar--expand max-w-6xl mx-auto px-4 sm:px-6" aria-label="Main">
+    <a class="navbar__brand" href="../index.html"><i data-lucide="hexagon"></i><span>Stisla MCP</span></a>
+    <div class="navbar__menu flex items-center gap-1">
+      <ul class="navbar__nav">
+        <li><a class="navbar__button" href="../index.html#install">Install</a></li>
+        <li><a class="navbar__button" href="../index.html#tools">Tools</a></li>
+        <li><a class="navbar__button" href="../index.html#recipes">Recipes</a></li>
+        <li><a class="navbar__button" href="../components/index.html" data-state="active">Components</a></li>
+      </ul>
+      <button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-theme-toggle aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="button button--sm button--outline button--neutral" href="https://github.com/arifjsn/stisla-mcp" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+    </div>
+  </nav>
+</header>
+<main class="page max-w-4xl mx-auto p-4 sm:p-6">
+  <nav class="text-sm text-muted-foreground mb-4"><a class="link" href="index.html">← All components</a></nav>
+  <header class="page__header">
+    <div class="page__headline">
+      <h1 class="page__title">Slider</h1>
+      <p class="page__description">A filled-track input for picking a value from a continuous span.</p>
+    </div>
+    <div class="page__action"><a class="button button--outline button--neutral button--sm" href="https://stisla.dev/docs/vanilla/slider" target="_blank" rel="noopener">Official docs <i data-lucide="external-link"></i></a></div>
+  </header>
+  <section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Basic</h2></header>
+  <p class="text-muted-foreground">A slider is real DOM — <code>.slider__track</code> wraps <code>.slider__range</code>, plus a <code>.slider__thumb</code> and a hidden <code>.slider__input</code> for form participation. Compose the four parts under <code>.slider</code> and tag the root with <code>data-stisla-slider</code>, and the behavior layer owns pointer, keyboard, and ARIA, writing <code>--slider-fraction</code> on the host as the value moves. The filled portion paints in primary; the thumb sits as a narrow vertical pill at the value&#39;s position.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/slider-0-0.html" title="Slider — Basic 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-xl&quot;&gt;
+  &lt;label for=&quot;basicSlider&quot; class=&quot;field__label&quot;&gt;Brightness&lt;/label&gt;
+  &lt;div class=&quot;slider&quot; id=&quot;basicSlider&quot; data-stisla-slider data-value=&quot;40&quot; data-value-text=&quot;{value}%&quot;&gt;
+    &lt;div class=&quot;slider__track&quot;&gt;&lt;div class=&quot;slider__range&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;slider__thumb&quot;&gt;&lt;/div&gt;
+    &lt;input type=&quot;hidden&quot; class=&quot;slider__input&quot; name=&quot;brightness&quot;&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Keyboard</h2></header>
+  <p class="text-muted-foreground">The slider mirrors a native <code>&lt;input type=&quot;range&quot;&gt;</code>. Focus the thumb with Tab , then step the value with the keys below. ArrowLeft / ArrowDown : step down by <code>data-step</code> (default 1) ArrowRight / ArrowUp : step up Shift + arrow: jump by ten steps PageDown / PageUp : also jump by ten steps Home / End : jump to <code>data-min</code> / <code>data-max</code></p>
+  
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Announced value</h2></header>
+  <p class="text-muted-foreground">On each change a screen reader re-reads the raw number. Add <code>data-value-text</code> to have it announce a value with context instead. The <code> &quot;}</code>, <code> &quot;}</code>, and <code> &quot;}</code> placeholders fill in on every step, so <code> %&quot;</code>}<code> reads &quot;56%&quot; and </code> of &quot;<code>}</code> reads &quot;56 of 100&quot;. The Brightness slider above uses the percent form.</p>
+  
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Value display</h2></header>
+  <p class="text-muted-foreground">Listen for <code>stisla:slider:input</code> to read the current value as the user drags or steps. The event&#39;s <code>detail.value</code> already reflects step snapping and bounds.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/slider-3-0.html" title="Slider — Value display 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-xl&quot;&gt;
+  &lt;div class=&quot;flex flex-wrap justify-between items-baseline&quot;&gt;
+    &lt;label for=&quot;outputSlider&quot; class=&quot;field__label&quot;&gt;Opacity&lt;/label&gt;
+    &lt;output for=&quot;outputSlider&quot; class=&quot;text-muted-foreground&quot;&gt;30&lt;/output&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;slider&quot; id=&quot;outputSlider&quot; data-stisla-slider data-value=&quot;30&quot;&gt;
+    &lt;div class=&quot;slider__track&quot;&gt;&lt;div class=&quot;slider__range&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;slider__thumb&quot;&gt;&lt;/div&gt;
+    &lt;input type=&quot;hidden&quot; class=&quot;slider__input&quot; name=&quot;opacity&quot;&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+  (function () {
+    var el = document.getElementById(&#39;outputSlider&#39;);
+    var out = el.parentElement.querySelector(&#39;output&#39;);
+    el.addEventListener(&#39;stisla:slider:input&#39;, function (e) { out.value = e.detail.value; });
+  })();
+&lt;/script&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Min and max</h2></header>
+  <p class="text-muted-foreground">Set <code>data-min</code> and <code>data-max</code> on the host to bound the slider. Defaults to <code>0</code> through <code>100</code>.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/slider-4-0.html" title="Slider — Min and max 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-xl&quot;&gt;
+  &lt;label for=&quot;minMaxSlider&quot; class=&quot;field__label&quot;&gt;Year&lt;/label&gt;
+  &lt;div class=&quot;slider&quot; id=&quot;minMaxSlider&quot; data-stisla-slider data-min=&quot;2000&quot; data-max=&quot;2030&quot; data-value=&quot;2026&quot;&gt;
+    &lt;div class=&quot;slider__track&quot;&gt;&lt;div class=&quot;slider__range&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;slider__thumb&quot;&gt;&lt;/div&gt;
+    &lt;input type=&quot;hidden&quot; class=&quot;slider__input&quot; name=&quot;year&quot;&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Steps</h2></header>
+  <p class="text-muted-foreground">Add <code>data-step</code> to snap the thumb to fixed increments. Arrow keys step by this amount; Shift + arrow and the Page keys jump by ten steps at a time.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/slider-5-0.html" title="Slider — Steps 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-xl&quot;&gt;
+  &lt;label for=&quot;stepSlider&quot; class=&quot;field__label&quot;&gt;Rating&lt;/label&gt;
+  &lt;div class=&quot;slider&quot; id=&quot;stepSlider&quot; data-stisla-slider data-min=&quot;0&quot; data-max=&quot;5&quot; data-step=&quot;0.5&quot; data-value=&quot;3&quot;&gt;
+    &lt;div class=&quot;slider__track&quot;&gt;&lt;div class=&quot;slider__range&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;slider__thumb&quot;&gt;&lt;/div&gt;
+    &lt;input type=&quot;hidden&quot; class=&quot;slider__input&quot; name=&quot;rating&quot;&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Sizes</h2></header>
+  <p class="text-muted-foreground">Three sizes match the <code>.input</code> family: <code>.slider--sm</code>, default, and <code>.slider--lg</code>. The thumb is shorter than the track so it reads as a vertical pill, and every dimension rides the spacing scale.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/slider-6-0.html" title="Slider — Sizes 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field&quot;&gt;
+  &lt;label for=&quot;smSlider&quot; class=&quot;field__label&quot;&gt;Small&lt;/label&gt;
+  &lt;div class=&quot;slider slider--sm&quot; id=&quot;smSlider&quot; data-stisla-slider data-value=&quot;40&quot;&gt;
+    &lt;div class=&quot;slider__track&quot;&gt;&lt;div class=&quot;slider__range&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;slider__thumb&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;field&quot;&gt;
+  &lt;label for=&quot;defaultSlider&quot; class=&quot;field__label&quot;&gt;Default&lt;/label&gt;
+  &lt;div class=&quot;slider&quot; id=&quot;defaultSlider&quot; data-stisla-slider data-value=&quot;60&quot;&gt;
+    &lt;div class=&quot;slider__track&quot;&gt;&lt;div class=&quot;slider__range&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;slider__thumb&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;field&quot;&gt;
+  &lt;label for=&quot;lgSlider&quot; class=&quot;field__label&quot;&gt;Large&lt;/label&gt;
+  &lt;div class=&quot;slider slider--lg&quot; id=&quot;lgSlider&quot; data-stisla-slider data-value=&quot;80&quot;&gt;
+    &lt;div class=&quot;slider__track&quot;&gt;&lt;div class=&quot;slider__range&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;slider__thumb&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Disabled</h2></header>
+  <p class="text-muted-foreground">Add <code>data-disabled=&quot;true&quot;</code> on the host to dim the track and thumb and block pointer and keyboard interaction.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/slider-7-0.html" title="Slider — Disabled 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-xl&quot;&gt;
+  &lt;label for=&quot;disabledSlider&quot; class=&quot;field__label&quot;&gt;Playback speed&lt;/label&gt;
+  &lt;div class=&quot;slider&quot; id=&quot;disabledSlider&quot; data-stisla-slider data-value=&quot;40&quot; data-disabled=&quot;true&quot;&gt;
+    &lt;div class=&quot;slider__track&quot;&gt;&lt;div class=&quot;slider__range&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;slider__thumb&quot;&gt;&lt;/div&gt;
+    &lt;input type=&quot;hidden&quot; class=&quot;slider__input&quot; name=&quot;speed&quot; disabled&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Invalid</h2></header>
+  <p class="text-muted-foreground">Set <code>aria-invalid=&quot;true&quot;</code> on the host from your form library. A danger border paints around the track and the focus halo on the thumb flips to danger.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/slider-8-0.html" title="Slider — Invalid 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-xl&quot;&gt;
+  &lt;label for=&quot;srvSlider&quot; class=&quot;field__label&quot;&gt;Threshold&lt;/label&gt;
+  &lt;div class=&quot;slider&quot; id=&quot;srvSlider&quot; data-stisla-slider data-value=&quot;60&quot; aria-invalid=&quot;true&quot;&gt;
+    &lt;div class=&quot;slider__track&quot;&gt;&lt;div class=&quot;slider__range&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;slider__thumb&quot;&gt;&lt;/div&gt;
+    &lt;input type=&quot;hidden&quot; class=&quot;slider__input&quot; name=&quot;threshold&quot;&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Events</h2></header>
+  <p class="text-muted-foreground">Two events fire on the host. Both carry the current value in <code>detail.value</code>, already snapped to <code>data-step</code> and clamped to the min/max bounds. <code>stisla:slider:input</code> fires on every value change during a drag or key step. Use it for live previews like color or brightness, or to mirror the value into an <code>&lt;output&gt;</code>. <code>stisla:slider:change</code> fires on commit (pointerup at the end of a drag, or after each key step). It mirrors the native <code>change</code> event on <code>&lt;input type=&quot;range&quot;&gt;</code>. Use it for save or submit triggers.</p>
+  
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Customization</h2></header>
+  <p class="text-muted-foreground">These variables retune <code>.slider</code> without touching component CSS. Override on the element, a parent scope, or <code>:root</code>. Variable Use <code>--slider-height</code> Track and shell height (matches <code>.input</code>) <code>--slider-thumb-width</code> Thumb width (narrow vertical pill) <code>--slider-thumb-height</code> Thumb height (centered inside the track) <code>--slider-thumb-gap</code> Padding around the thumb; sets the gap to the unfilled track and the inset from the slider&#39;s edges so the thumb never kisses the pill curve <code>--slider-radius</code> Track and thumb corner radius; pilled by default, override to flatten <code>--slider-track-bg</code> Unfilled segment <code>--slider-fill</code> Filled segment <code>--slider-thumb-bg</code> Thumb fill <code>--slider-thumb-shadow</code> Thumb edge definition <code>--slider-ring</code> Focus halo color The track and thumb opt out of the global radius by default; the pill shape carries meaning, so it stays fixed. Set <code>--slider-radius</code> at the scope you want softened.</p>
+  
+  
+</section>
+</main>
+<footer class="site-footer">Stisla MCP · <a class="link" href="https://github.com/arifjsn/stisla-mcp">GitHub</a> · MIT</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

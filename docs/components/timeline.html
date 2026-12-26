@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timeline — Stisla MCP</title>
+<meta name="description" content="A sequence of events laid along a rail.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("stisla-mcp-theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stisla/css@3/dist/stisla.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+@theme {
+  
+  --color-*: initial;
+
+  
+  --color-primary: oklch(0.573 0.1844 257.69);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-primary-emphasis: oklch(0.521 0.1844 257.69);
+  --color-success: oklch(0.536 0.1853 149.54);
+  --color-success-foreground: oklch(1 0 0);
+  --color-success-emphasis: oklch(0.484 0.1853 149.54);
+  --color-warning: oklch(0.7697 0.1645 70.61);
+  --color-warning-foreground: oklch(0.27 0 0);
+  --color-warning-emphasis: oklch(0.543 0.1645 70.61);
+  --color-danger: oklch(0.594 0.2229 26.82);
+  --color-danger-foreground: oklch(1 0 0);
+  --color-danger-emphasis: oklch(0.529 0.2229 26.82);
+  --color-info: oklch(0.55 0.148143 238.1044);
+  --color-info-foreground: oklch(1 0 0);
+  --color-info-emphasis: oklch(0.501 0.148143 238.1044);
+
+  
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.27 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-surface-2: oklch(0.98 0 0);
+  --color-surface-3: oklch(0.97 0 0);
+  --color-border: oklch(0.95 0 0);
+  --color-border-strong: oklch(0.93 0 0);
+  --color-muted-foreground: oklch(0.52 0 0);
+
+  
+  --color-overlay: oklch(0.155 0 0);
+  --color-overlay-foreground: oklch(0.98 0 0);
+
+  
+  --color-neutral: oklch(0.91 0 0);
+  --color-neutral-foreground: oklch(0.27 0 0); 
+
+  
+  --color-accent: oklch(0.96 0 0);
+  --color-accent-foreground: oklch(0.27 0 0);
+  --color-highlight: color-mix(in oklch, var(--color-primary) 12%, transparent);
+  --color-highlight-foreground: var(--color-primary-emphasis);
+
+  
+  --color-ring: var(--color-primary);
+
+  
+  
+  --radius: 1rem;
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+  --shadow-sm:
+    0 1px 2px 0 color-mix(in oklch, black 5%, transparent),
+    0 1px 3px 0 color-mix(in oklch, black 4%, transparent);
+  --shadow-md:
+    0 2px 6px -1px color-mix(in oklch, black 5%, transparent),
+    0 8px 16px -4px color-mix(in oklch, black 6%, transparent);
+  --shadow-lg:
+    0 4px 12px -2px color-mix(in oklch, black 6%, transparent),
+    0 16px 36px -8px color-mix(in oklch, black 9%, transparent);
+  --shadow-xl:
+    0 8px 24px -4px color-mix(in oklch, black 7%, transparent),
+    0 24px 56px -12px color-mix(in oklch, black 12%, transparent);
+
+  
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+
+  
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-overlay: 1030;
+  --z-index-modal: 1040;
+  --z-index-popover: 1050;
+  --z-index-toast: 1060;
+  --z-index-tooltip: 1070;
+
+  --transition-duration-fast: 120ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 320ms;
+}
+
+:root {
+  @variant dark {
+    --color-background: oklch(0.155 0 0);
+    --color-foreground: oklch(0.97 0 0);
+    --color-surface: oklch(0.18 0 0);
+    --color-surface-2: oklch(0.21 0 0);
+    --color-surface-3: oklch(0.23 0 0);
+    --color-border: oklch(0.25 0 0);
+    --color-border-strong: oklch(0.32 0 0);
+    --color-muted-foreground: oklch(0.72 0 0);
+    --color-neutral: oklch(0.27 0 0);
+    --color-neutral-foreground: oklch(0.97 0 0);
+    --color-accent: oklch(0.26 0 0);
+    --color-accent-foreground: oklch(0.97 0 0);
+    
+    --color-primary-emphasis: oklch(0.625 0.1844 257.69);
+    --color-success-emphasis: oklch(0.594 0.1853 149.54);
+    --color-warning-emphasis: oklch(0.663 0.1645 70.61);
+    --color-danger-emphasis: oklch(0.641 0.2229 26.82);
+    --color-info-emphasis: oklch(0.609 0.148143 238.1044);
+  }
+}
+
+
+:root {
+  --st-border-width: 1px;
+}
+
+
+@layer base {
+  body {
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+</style>
+<script src="https://unpkg.com/lucide@1.21.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stisla/vanilla@3/dist/stisla.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="min-h-screen">
+<header class="site-header">
+  <nav class="navbar navbar--block navbar--expand max-w-6xl mx-auto px-4 sm:px-6" aria-label="Main">
+    <a class="navbar__brand" href="../index.html"><i data-lucide="hexagon"></i><span>Stisla MCP</span></a>
+    <div class="navbar__menu flex items-center gap-1">
+      <ul class="navbar__nav">
+        <li><a class="navbar__button" href="../index.html#install">Install</a></li>
+        <li><a class="navbar__button" href="../index.html#tools">Tools</a></li>
+        <li><a class="navbar__button" href="../index.html#recipes">Recipes</a></li>
+        <li><a class="navbar__button" href="../components/index.html" data-state="active">Components</a></li>
+      </ul>
+      <button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-theme-toggle aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="button button--sm button--outline button--neutral" href="https://github.com/arifjsn/stisla-mcp" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+    </div>
+  </nav>
+</header>
+<main class="page max-w-4xl mx-auto p-4 sm:p-6">
+  <nav class="text-sm text-muted-foreground mb-4"><a class="link" href="index.html">← All components</a></nav>
+  <header class="page__header">
+    <div class="page__headline">
+      <h1 class="page__title">Timeline</h1>
+      <p class="page__description">A sequence of events laid along a rail.</p>
+    </div>
+    <div class="page__action"><a class="button button--outline button--neutral button--sm" href="https://stisla.dev/docs/vanilla/timeline" target="_blank" rel="noopener">Official docs <i data-lucide="external-link"></i></a></div>
+  </header>
+  <section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Basic</h2></header>
+  <p class="text-muted-foreground">Each event is a <code>.timeline__item</code> holding a <code>.timeline__marker</code> on the rail and a <code>.timeline__body</code> beside it. The rail line draws itself between markers and stops at the last one. It is pure layout with no JS; status rides an author-set <code>data-state</code> and intent rides a <code>.timeline__marker--*</code> modifier. An empty marker paints a dot on the rail. Use an <code>&lt;ol&gt;</code> for the root so the order carries to screen readers.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/timeline-0-0.html" title="Timeline — Basic 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;ol class=&quot;timeline max-w-lg&quot;&gt;
+  &lt;li class=&quot;timeline__item&quot;&gt;
+    &lt;span class=&quot;timeline__marker&quot;&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline__body&quot;&gt;
+      &lt;div class=&quot;timeline__time&quot;&gt;Today, 09:24&lt;/div&gt;
+      &lt;div class=&quot;timeline__title&quot;&gt;Signed in&lt;/div&gt;
+      &lt;div class=&quot;timeline__text&quot;&gt;Chrome on macOS from Jakarta, Indonesia.&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;timeline__item&quot;&gt;
+    &lt;span class=&quot;timeline__marker&quot;&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline__body&quot;&gt;
+      &lt;div class=&quot;timeline__time&quot;&gt;Yesterday, 18:02&lt;/div&gt;
+      &lt;div class=&quot;timeline__title&quot;&gt;Password changed&lt;/div&gt;
+      &lt;div class=&quot;timeline__text&quot;&gt;Updated from the security settings page.&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;timeline__item&quot;&gt;
+    &lt;span class=&quot;timeline__marker&quot;&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline__body&quot;&gt;
+      &lt;div class=&quot;timeline__time&quot;&gt;Jun 19, 2026&lt;/div&gt;
+      &lt;div class=&quot;timeline__title&quot;&gt;New device authorized&lt;/div&gt;
+      &lt;div class=&quot;timeline__text&quot;&gt;iPhone 15 added to your trusted devices.&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;timeline__item&quot;&gt;
+    &lt;span class=&quot;timeline__marker&quot;&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline__body&quot;&gt;
+      &lt;div class=&quot;timeline__time&quot;&gt;Jun 16, 2026&lt;/div&gt;
+      &lt;div class=&quot;timeline__title&quot;&gt;Two-factor authentication enabled&lt;/div&gt;
+      &lt;div class=&quot;timeline__text&quot;&gt;Authenticator app linked to your account.&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Icon and avatar markers</h2></header>
+  <p class="text-muted-foreground">Drop an icon inside a marker for a system event or an avatar for a person. Every marker is the same size, so they line up however you mix them; bump <code>--timeline-marker-size</code> on the root to scale them together. Avatars and images sit on the rail directly, without the tinted ring an icon marker gets.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/timeline-1-0.html" title="Timeline — Icon and avatar markers 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;ol class=&quot;timeline max-w-lg&quot; style=&quot;--timeline-marker-size: 2.5rem;&quot;&gt;
+  &lt;li class=&quot;timeline__item&quot;&gt;
+    &lt;span class=&quot;timeline__marker&quot;&gt;
+      &lt;span class=&quot;avatar avatar--circle&quot; data-stisla-avatar&gt;
+        &lt;img class=&quot;avatar__image&quot; src=&quot;https://i.pravatar.cc/96?img=47&quot; alt=&quot;&quot;&gt;
+        &lt;span class=&quot;avatar__fallback&quot;&gt;MT&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/span&gt;
+    &lt;div class=&quot;timeline__body&quot;&gt;
+      &lt;div class=&quot;timeline__time&quot;&gt;11:40&lt;/div&gt;
+      &lt;div class=&quot;timeline__title&quot;&gt;Maya opened this pull request&lt;/div&gt;
+      &lt;div class=&quot;timeline__text&quot;&gt;Add a Google OAuth provider for sign-in. #482&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;timeline__item&quot;&gt;
+    &lt;span class=&quot;timeline__marker&quot;&gt;&lt;i data-lucide=&quot;git-commit-horizontal&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline__body&quot;&gt;
+      &lt;div class=&quot;timeline__time&quot;&gt;12:15&lt;/div&gt;
+      &lt;div class=&quot;timeline__title&quot;&gt;3 commits pushed&lt;/div&gt;
+      &lt;div class=&quot;timeline__text&quot;&gt;Rebased onto main and resolved the merge conflicts.&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;timeline__item&quot;&gt;
+    &lt;span class=&quot;timeline__marker timeline__marker--success&quot;&gt;&lt;i data-lucide=&quot;check&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline__body&quot;&gt;
+      &lt;div class=&quot;timeline__time&quot;&gt;12:41&lt;/div&gt;
+      &lt;div class=&quot;timeline__title&quot;&gt;All checks passed&lt;/div&gt;
+      &lt;div class=&quot;timeline__text&quot;&gt;Lint, unit, and end-to-end suites are green.&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;timeline__item&quot;&gt;
+    &lt;span class=&quot;timeline__marker&quot;&gt;
+      &lt;span class=&quot;avatar avatar--circle&quot; data-stisla-avatar&gt;
+        &lt;img class=&quot;avatar__image&quot; src=&quot;https://i.pravatar.cc/96?img=32&quot; alt=&quot;&quot;&gt;
+        &lt;span class=&quot;avatar__fallback&quot;&gt;PR&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/span&gt;
+    &lt;div class=&quot;timeline__body&quot;&gt;
+      &lt;div class=&quot;timeline__time&quot;&gt;13:08&lt;/div&gt;
+      &lt;div class=&quot;timeline__title&quot;&gt;Priya merged into main&lt;/div&gt;
+      &lt;div class=&quot;timeline__text&quot;&gt;Squashed 3 commits and closed the pull request.&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Status</h2></header>
+  <p class="text-muted-foreground">Set <code>data-state</code> on an item to show where it sits in a process. A <code>complete</code> step fills its marker and keeps the rail solid, <code>current</code> rings the marker and dashes the rail leaving it, and <code>pending</code> mutes the marker and dashes the rest.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/timeline-2-0.html" title="Timeline — Status 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;ol class=&quot;timeline max-w-lg&quot;&gt;
+  &lt;li class=&quot;timeline__item&quot; data-state=&quot;complete&quot;&gt;
+    &lt;span class=&quot;timeline__marker&quot;&gt;&lt;i data-lucide=&quot;check&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline__body&quot;&gt;
+      &lt;div class=&quot;timeline__time&quot;&gt;Jun 20, 09:12&lt;/div&gt;
+      &lt;div class=&quot;timeline__title&quot;&gt;Order placed&lt;/div&gt;
+      &lt;div class=&quot;timeline__text&quot;&gt;Order #ATL-2918 confirmed.&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;timeline__item&quot; data-state=&quot;complete&quot;&gt;
+    &lt;span class=&quot;timeline__marker&quot;&gt;&lt;i data-lucide=&quot;credit-card&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline__body&quot;&gt;
+      &lt;div class=&quot;timeline__time&quot;&gt;Jun 20, 09:13&lt;/div&gt;
+      &lt;div class=&quot;timeline__title&quot;&gt;Payment received&lt;/div&gt;
+      &lt;div class=&quot;timeline__text&quot;&gt;Visa ending in 4242.&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;timeline__item&quot; data-state=&quot;complete&quot;&gt;
+    &lt;span class=&quot;timeline__marker&quot;&gt;&lt;i data-lucide=&quot;package&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline__body&quot;&gt;
+      &lt;div class=&quot;timeline__time&quot;&gt;Jun 21, 14:30&lt;/div&gt;
+      &lt;div class=&quot;timeline__title&quot;&gt;Packed at the warehouse&lt;/div&gt;
+      &lt;div class=&quot;timeline__text&quot;&gt;Handed to the courier in Bekasi.&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;timeline__item&quot; data-state=&quot;current&quot;&gt;
+    &lt;span class=&quot;timeline__marker&quot;&gt;&lt;i data-lucide=&quot;truck&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline__body&quot;&gt;
+      &lt;div class=&quot;timeline__time&quot;&gt;Today, 08:05&lt;/div&gt;
+      &lt;div class=&quot;timeline__title&quot;&gt;Out for delivery&lt;/div&gt;
+      &lt;div class=&quot;timeline__text&quot;&gt;The courier is on the way and arrives by 6 PM.&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;timeline__item&quot; data-state=&quot;pending&quot;&gt;
+    &lt;span class=&quot;timeline__marker&quot;&gt;&lt;i data-lucide=&quot;house&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline__body&quot;&gt;
+      &lt;div class=&quot;timeline__time&quot;&gt;Estimated today&lt;/div&gt;
+      &lt;div class=&quot;timeline__title&quot;&gt;Delivered&lt;/div&gt;
+      &lt;div class=&quot;timeline__text&quot;&gt;Left at the front door with a photo.&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Time at the bottom</h2></header>
+  <p class="text-muted-foreground">The body is a plain stack, so the time sits wherever you place it. Lead with the title and drop <code>.timeline__time</code> to the last line when it reads better as a caption. The marker aligns to the first line.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/timeline-3-0.html" title="Timeline — Time at the bottom 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;ol class=&quot;timeline max-w-lg&quot;&gt;
+  &lt;li class=&quot;timeline__item&quot;&gt;
+    &lt;span class=&quot;timeline__marker&quot;&gt;&lt;i data-lucide=&quot;tag&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline__body&quot;&gt;
+      &lt;div class=&quot;timeline__title&quot;&gt;v2.4.1&lt;/div&gt;
+      &lt;div class=&quot;timeline__text&quot;&gt;Fixed a rounding error in multi-currency invoices and sped up the dashboard&#39;s first paint.&lt;/div&gt;
+      &lt;div class=&quot;timeline__time&quot;&gt;Released Jun 22, 2026&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;timeline__item&quot;&gt;
+    &lt;span class=&quot;timeline__marker&quot;&gt;&lt;i data-lucide=&quot;tag&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline__body&quot;&gt;
+      &lt;div class=&quot;timeline__title&quot;&gt;v2.4.0&lt;/div&gt;
+      &lt;div class=&quot;timeline__text&quot;&gt;Added saved views to the reports table and a dark theme for the mobile app.&lt;/div&gt;
+      &lt;div class=&quot;timeline__time&quot;&gt;Released Jun 15, 2026&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;timeline__item&quot;&gt;
+    &lt;span class=&quot;timeline__marker&quot;&gt;&lt;i data-lucide=&quot;tag&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline__body&quot;&gt;
+      &lt;div class=&quot;timeline__title&quot;&gt;v2.3.9&lt;/div&gt;
+      &lt;div class=&quot;timeline__text&quot;&gt;Security patch for the session cookie and minor copy fixes across settings.&lt;/div&gt;
+      &lt;div class=&quot;timeline__time&quot;&gt;Released Jun 8, 2026&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Marker colors</h2></header>
+  <p class="text-muted-foreground">Add a <code>.timeline__marker--*</code> modifier to color a marker for a fixed meaning. Color is separate from status, so a marker can carry an intent color whether or not the item has a <code>data-state</code>. For a one-off color, set <code>--timeline-marker-color</code> on the item instead.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/timeline-4-0.html" title="Timeline — Marker colors 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;ol class=&quot;timeline max-w-lg&quot;&gt;
+  &lt;li class=&quot;timeline__item&quot;&gt;
+    &lt;span class=&quot;timeline__marker timeline__marker--success&quot;&gt;&lt;i data-lucide=&quot;rocket&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline__body&quot;&gt;
+      &lt;div class=&quot;timeline__time&quot;&gt;Today, 10:02&lt;/div&gt;
+      &lt;div class=&quot;timeline__title&quot;&gt;Deployed v2.4.1 to production&lt;/div&gt;
+      &lt;div class=&quot;timeline__text&quot;&gt;Shipped by the pipeline. No errors in the first hour.&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;timeline__item&quot;&gt;
+    &lt;span class=&quot;timeline__marker timeline__marker--danger&quot;&gt;&lt;i data-lucide=&quot;x&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline__body&quot;&gt;
+      &lt;div class=&quot;timeline__time&quot;&gt;Today, 08:47&lt;/div&gt;
+      &lt;div class=&quot;timeline__title&quot;&gt;Build failed on v2.4.0&lt;/div&gt;
+      &lt;div class=&quot;timeline__text&quot;&gt;Unit tests broke in the billing module.&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;timeline__item&quot;&gt;
+    &lt;span class=&quot;timeline__marker timeline__marker--warning&quot;&gt;&lt;i data-lucide=&quot;rotate-ccw&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline__body&quot;&gt;
+      &lt;div class=&quot;timeline__time&quot;&gt;Yesterday, 22:15&lt;/div&gt;
+      &lt;div class=&quot;timeline__title&quot;&gt;Rolled back to v2.3.9&lt;/div&gt;
+      &lt;div class=&quot;timeline__text&quot;&gt;Reverted after a spike in 500 responses.&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;timeline__item&quot;&gt;
+    &lt;span class=&quot;timeline__marker timeline__marker--info&quot;&gt;&lt;i data-lucide=&quot;flask-conical&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline__body&quot;&gt;
+      &lt;div class=&quot;timeline__time&quot;&gt;Yesterday, 16:40&lt;/div&gt;
+      &lt;div class=&quot;timeline__title&quot;&gt;Deployed v2.4.2 to staging&lt;/div&gt;
+      &lt;div class=&quot;timeline__text&quot;&gt;Waiting on QA before the production push.&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Alternate</h2></header>
+  <p class="text-muted-foreground">Add <code>.timeline--alternate</code> to center the rail and place events on either side of it. It needs room, so on a narrow screen it folds back to the standard left rail. Status and marker content work the same way.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/timeline-5-0.html" title="Timeline — Alternate 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;ol class=&quot;timeline timeline--alternate&quot;&gt;
+  &lt;li class=&quot;timeline__item&quot; data-state=&quot;complete&quot;&gt;
+    &lt;span class=&quot;timeline__marker&quot;&gt;1&lt;/span&gt;
+    &lt;div class=&quot;timeline__body&quot;&gt;
+      &lt;div class=&quot;timeline__time&quot;&gt;Q1 2026&lt;/div&gt;
+      &lt;div class=&quot;timeline__title&quot;&gt;Private beta&lt;/div&gt;
+      &lt;div class=&quot;timeline__text&quot;&gt;Closed beta with 50 design partners.&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;timeline__item&quot; data-state=&quot;current&quot;&gt;
+    &lt;span class=&quot;timeline__marker&quot;&gt;2&lt;/span&gt;
+    &lt;div class=&quot;timeline__body&quot;&gt;
+      &lt;div class=&quot;timeline__time&quot;&gt;Q2 2026&lt;/div&gt;
+      &lt;div class=&quot;timeline__title&quot;&gt;Public launch&lt;/div&gt;
+      &lt;div class=&quot;timeline__text&quot;&gt;Open sign-ups and the v1 dashboard.&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;timeline__item&quot; data-state=&quot;pending&quot;&gt;
+    &lt;span class=&quot;timeline__marker&quot;&gt;3&lt;/span&gt;
+    &lt;div class=&quot;timeline__body&quot;&gt;
+      &lt;div class=&quot;timeline__time&quot;&gt;Q3 2026&lt;/div&gt;
+      &lt;div class=&quot;timeline__title&quot;&gt;Mobile apps&lt;/div&gt;
+      &lt;div class=&quot;timeline__text&quot;&gt;iOS and Android, built on the same API.&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;timeline__item&quot; data-state=&quot;pending&quot;&gt;
+    &lt;span class=&quot;timeline__marker&quot;&gt;4&lt;/span&gt;
+    &lt;div class=&quot;timeline__body&quot;&gt;
+      &lt;div class=&quot;timeline__time&quot;&gt;Q4 2026&lt;/div&gt;
+      &lt;div class=&quot;timeline__title&quot;&gt;Team workspaces&lt;/div&gt;
+      &lt;div class=&quot;timeline__text&quot;&gt;Shared projects and role-based access.&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Customization</h2></header>
+  <p class="text-muted-foreground">These variables retune <code>.timeline</code> without touching component CSS. Set them on the timeline, a parent scope, or <code>:root</code>. The marker color also reads on a single <code>.timeline__item</code>, which is how the intent modifiers and a one-off override work. For a neutral activity feed, set <code>--timeline-marker-color</code> to <code>var(--color-muted-foreground)</code> on the root. Geometry Variable Use <code>--timeline-marker-size</code> Marker size; every marker is a circle of this size and one value scales them all <code>--timeline-dot-size</code> Diameter of the dot shown when a marker is empty <code>--timeline-connector-width</code> Thickness of the rail line <code>--timeline-connector-gap</code> Space between a marker and the line at both ends of each segment <code>--timeline-connector-style</code> Rail line style; solid by default, the current and pending states switch it to dashed <code>--timeline-gutter</code> Space between the rail and the event body <code>--timeline-gap</code> Vertical space between events Paint Variable Use <code>--timeline-marker-color</code> Marker fill, dot, and tint; the intent modifiers set this and an item-level override wins for one row <code>--timeline-marker-color-emphasis</code> Glyph colour inside a tinted marker; intents set it from <code>--color-&lt;intent&gt;-emphasis</code> for AA contrast <code>--timeline-marker-ring</code> Ring color around a current marker <code>--timeline-marker-ring-size</code> Static halo thickness on a current marker <code>--timeline-ping-duration</code> How long one ping of a current marker takes; dropped under reduced motion <code>--timeline-connector-color</code> Rail line color</p>
+  
+  
+</section>
+</main>
+<footer class="site-footer">Stisla MCP · <a class="link" href="https://github.com/arifjsn/stisla-mcp">GitHub</a> · MIT</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

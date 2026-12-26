@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Placeholders — Stisla MCP</title>
+<meta name="description" content="Skeleton stand-ins for content that hasn&#39;t loaded yet.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("stisla-mcp-theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stisla/css@3/dist/stisla.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+@theme {
+  
+  --color-*: initial;
+
+  
+  --color-primary: oklch(0.573 0.1844 257.69);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-primary-emphasis: oklch(0.521 0.1844 257.69);
+  --color-success: oklch(0.536 0.1853 149.54);
+  --color-success-foreground: oklch(1 0 0);
+  --color-success-emphasis: oklch(0.484 0.1853 149.54);
+  --color-warning: oklch(0.7697 0.1645 70.61);
+  --color-warning-foreground: oklch(0.27 0 0);
+  --color-warning-emphasis: oklch(0.543 0.1645 70.61);
+  --color-danger: oklch(0.594 0.2229 26.82);
+  --color-danger-foreground: oklch(1 0 0);
+  --color-danger-emphasis: oklch(0.529 0.2229 26.82);
+  --color-info: oklch(0.55 0.148143 238.1044);
+  --color-info-foreground: oklch(1 0 0);
+  --color-info-emphasis: oklch(0.501 0.148143 238.1044);
+
+  
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.27 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-surface-2: oklch(0.98 0 0);
+  --color-surface-3: oklch(0.97 0 0);
+  --color-border: oklch(0.95 0 0);
+  --color-border-strong: oklch(0.93 0 0);
+  --color-muted-foreground: oklch(0.52 0 0);
+
+  
+  --color-overlay: oklch(0.155 0 0);
+  --color-overlay-foreground: oklch(0.98 0 0);
+
+  
+  --color-neutral: oklch(0.91 0 0);
+  --color-neutral-foreground: oklch(0.27 0 0); 
+
+  
+  --color-accent: oklch(0.96 0 0);
+  --color-accent-foreground: oklch(0.27 0 0);
+  --color-highlight: color-mix(in oklch, var(--color-primary) 12%, transparent);
+  --color-highlight-foreground: var(--color-primary-emphasis);
+
+  
+  --color-ring: var(--color-primary);
+
+  
+  
+  --radius: 1rem;
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+  --shadow-sm:
+    0 1px 2px 0 color-mix(in oklch, black 5%, transparent),
+    0 1px 3px 0 color-mix(in oklch, black 4%, transparent);
+  --shadow-md:
+    0 2px 6px -1px color-mix(in oklch, black 5%, transparent),
+    0 8px 16px -4px color-mix(in oklch, black 6%, transparent);
+  --shadow-lg:
+    0 4px 12px -2px color-mix(in oklch, black 6%, transparent),
+    0 16px 36px -8px color-mix(in oklch, black 9%, transparent);
+  --shadow-xl:
+    0 8px 24px -4px color-mix(in oklch, black 7%, transparent),
+    0 24px 56px -12px color-mix(in oklch, black 12%, transparent);
+
+  
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+
+  
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-overlay: 1030;
+  --z-index-modal: 1040;
+  --z-index-popover: 1050;
+  --z-index-toast: 1060;
+  --z-index-tooltip: 1070;
+
+  --transition-duration-fast: 120ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 320ms;
+}
+
+:root {
+  @variant dark {
+    --color-background: oklch(0.155 0 0);
+    --color-foreground: oklch(0.97 0 0);
+    --color-surface: oklch(0.18 0 0);
+    --color-surface-2: oklch(0.21 0 0);
+    --color-surface-3: oklch(0.23 0 0);
+    --color-border: oklch(0.25 0 0);
+    --color-border-strong: oklch(0.32 0 0);
+    --color-muted-foreground: oklch(0.72 0 0);
+    --color-neutral: oklch(0.27 0 0);
+    --color-neutral-foreground: oklch(0.97 0 0);
+    --color-accent: oklch(0.26 0 0);
+    --color-accent-foreground: oklch(0.97 0 0);
+    
+    --color-primary-emphasis: oklch(0.625 0.1844 257.69);
+    --color-success-emphasis: oklch(0.594 0.1853 149.54);
+    --color-warning-emphasis: oklch(0.663 0.1645 70.61);
+    --color-danger-emphasis: oklch(0.641 0.2229 26.82);
+    --color-info-emphasis: oklch(0.609 0.148143 238.1044);
+  }
+}
+
+
+:root {
+  --st-border-width: 1px;
+}
+
+
+@layer base {
+  body {
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+</style>
+<script src="https://unpkg.com/lucide@1.21.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stisla/vanilla@3/dist/stisla.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="min-h-screen">
+<header class="site-header">
+  <nav class="navbar navbar--block navbar--expand max-w-6xl mx-auto px-4 sm:px-6" aria-label="Main">
+    <a class="navbar__brand" href="../index.html"><i data-lucide="hexagon"></i><span>Stisla MCP</span></a>
+    <div class="navbar__menu flex items-center gap-1">
+      <ul class="navbar__nav">
+        <li><a class="navbar__button" href="../index.html#install">Install</a></li>
+        <li><a class="navbar__button" href="../index.html#tools">Tools</a></li>
+        <li><a class="navbar__button" href="../index.html#recipes">Recipes</a></li>
+        <li><a class="navbar__button" href="../components/index.html" data-state="active">Components</a></li>
+      </ul>
+      <button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-theme-toggle aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="button button--sm button--outline button--neutral" href="https://github.com/arifjsn/stisla-mcp" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+    </div>
+  </nav>
+</header>
+<main class="page max-w-4xl mx-auto p-4 sm:p-6">
+  <nav class="text-sm text-muted-foreground mb-4"><a class="link" href="index.html">← All components</a></nav>
+  <header class="page__header">
+    <div class="page__headline">
+      <h1 class="page__title">Placeholders</h1>
+      <p class="page__description">Skeleton stand-ins for content that hasn&#39;t loaded yet.</p>
+    </div>
+    <div class="page__action"><a class="button button--outline button--neutral button--sm" href="https://stisla.dev/docs/vanilla/placeholders" target="_blank" rel="noopener">Official docs <i data-lucide="external-link"></i></a></div>
+  </header>
+  <section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Basic</h2></header>
+  <p class="text-muted-foreground">Apply <code>.placeholder</code> to any inline element and size it with a width utility or inline style; the fill is a muted gray by default. Wrap the loading region in <code>aria-hidden=&quot;true&quot;</code> so the skeleton is skipped by assistive tech. Add <code>.placeholder--glow</code> for a pulse or <code>.placeholder--wave</code> for a shimmer. Stack a few bars of varying width to stand in for lines of text.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/placeholders-0-0.html" title="Placeholders — Basic 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;max-w-sm w-full&quot; aria-hidden=&quot;true&quot;&gt;
+  &lt;p class=&quot;mb-2&quot;&gt;&lt;span class=&quot;placeholder w-1/2&quot;&gt;&lt;/span&gt;&lt;/p&gt;
+  &lt;p class=&quot;mb-2&quot;&gt;&lt;span class=&quot;placeholder w-full&quot;&gt;&lt;/span&gt;&lt;/p&gt;
+  &lt;p class=&quot;m-0&quot;&gt;&lt;span class=&quot;placeholder w-3/4&quot;&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Colors</h2></header>
+  <p class="text-muted-foreground">The default is a neutral muted gray. Set <code>--placeholder-bg</code> to tint a bar to any token.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/placeholders-1-0.html" title="Placeholders — Colors 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col gap-2 max-w-sm w-full&quot; aria-hidden=&quot;true&quot;&gt;
+  &lt;span class=&quot;placeholder w-full&quot;&gt;&lt;/span&gt;
+  &lt;span class=&quot;placeholder w-full&quot; style=&quot;--placeholder-bg: var(--color-primary)&quot;&gt;&lt;/span&gt;
+  &lt;span class=&quot;placeholder w-full&quot; style=&quot;--placeholder-bg: var(--color-success)&quot;&gt;&lt;/span&gt;
+  &lt;span class=&quot;placeholder w-full&quot; style=&quot;--placeholder-bg: var(--color-danger)&quot;&gt;&lt;/span&gt;
+  &lt;span class=&quot;placeholder w-full&quot; style=&quot;--placeholder-bg: var(--color-warning)&quot;&gt;&lt;/span&gt;
+  &lt;span class=&quot;placeholder w-full&quot; style=&quot;--placeholder-bg: var(--color-info)&quot;&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Animated</h2></header>
+  <p class="text-muted-foreground"><code>--glow</code> fades the bar in and out; <code>--wave</code> sweeps a highlight across it. They&#39;re modifiers on the bar, so put the class on each bar you want animated. Both stop under reduced motion.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/placeholders-2-0.html" title="Placeholders — Animated 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col gap-2 max-w-sm w-full&quot; aria-hidden=&quot;true&quot;&gt;
+  &lt;span class=&quot;placeholder placeholder--glow w-full&quot;&gt;&lt;/span&gt;
+  &lt;span class=&quot;placeholder placeholder--glow w-3/4&quot;&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+<div class="demo-block">
+  <iframe class="demo-frame" src="../demos/placeholders-2-1.html" title="Placeholders — Animated 2" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col gap-2 max-w-sm w-full&quot; aria-hidden=&quot;true&quot;&gt;
+  &lt;span class=&quot;placeholder placeholder--wave w-full&quot;&gt;&lt;/span&gt;
+  &lt;span class=&quot;placeholder placeholder--wave w-3/4&quot;&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Sizes</h2></header>
+  <p class="text-muted-foreground">The bar height tracks its font-size (<code>1em</code>); <code>--sm</code> and <code>--lg</code> shrink or grow it.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/placeholders-3-0.html" title="Placeholders — Sizes 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col gap-3 max-w-sm w-full&quot; aria-hidden=&quot;true&quot;&gt;
+  &lt;span class=&quot;placeholder placeholder--sm w-full&quot;&gt;&lt;/span&gt;
+  &lt;span class=&quot;placeholder w-full&quot;&gt;&lt;/span&gt;
+  &lt;span class=&quot;placeholder placeholder--lg w-full&quot;&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Composed</h2></header>
+  <p class="text-muted-foreground">Combine bars with width and shape utilities to skeleton a whole component, such as a media row with a round avatar.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/placeholders-4-0.html" title="Placeholders — Composed 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;card max-w-sm w-full&quot; aria-hidden=&quot;true&quot;&gt;
+  &lt;div class=&quot;card__body flex items-center gap-3&quot;&gt;
+    &lt;span class=&quot;placeholder placeholder--glow w-12 h-12 rounded-full shrink-0&quot;&gt;&lt;/span&gt;
+    &lt;div class=&quot;flex-1 flex flex-col gap-2 w-full&quot;&gt;
+      &lt;span class=&quot;placeholder placeholder--glow w-1/2&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;placeholder placeholder--glow w-full&quot;&gt;&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Customization</h2></header>
+  <p class="text-muted-foreground">These variables retune a placeholder bar. Override on the bar or any wrapper. Variable Use <code>--placeholder-height</code> Bar height (font-relative; the size modifiers retune it) <code>--placeholder-bg</code> Fill color <code>--placeholder-opacity</code> Fill opacity <code>--placeholder-radius</code> Corner radius</p>
+  
+  
+</section>
+</main>
+<footer class="site-footer">Stisla MCP · <a class="link" href="https://github.com/arifjsn/stisla-mcp">GitHub</a> · MIT</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

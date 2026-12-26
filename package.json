@@ -1,7 +1,7 @@
 {
   "name": "stisla-mcp",
   "version": "1.0.0",
-  "description": "MCP server for Stisla v3 — components, HTML examples, CSS rules, design tokens, guides, and the Meridian admin template.",
+  "description": "MCP server for Stisla v3 \u2014 components, HTML examples, CSS rules, design tokens, guides, and the Meridian admin template.",
   "type": "module",
   "main": "server.mjs",
   "bin": {
@@ -16,7 +16,8 @@
     "recipes.json",
     "repo",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "build-site.mjs"
   ],
   "scripts": {
     "test": "node test-client.mjs",

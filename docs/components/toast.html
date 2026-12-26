@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toast — Stisla MCP</title>
+<meta name="description" content="A status message that surfaces briefly at a corner of the screen.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("stisla-mcp-theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stisla/css@3/dist/stisla.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+@theme {
+  
+  --color-*: initial;
+
+  
+  --color-primary: oklch(0.573 0.1844 257.69);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-primary-emphasis: oklch(0.521 0.1844 257.69);
+  --color-success: oklch(0.536 0.1853 149.54);
+  --color-success-foreground: oklch(1 0 0);
+  --color-success-emphasis: oklch(0.484 0.1853 149.54);
+  --color-warning: oklch(0.7697 0.1645 70.61);
+  --color-warning-foreground: oklch(0.27 0 0);
+  --color-warning-emphasis: oklch(0.543 0.1645 70.61);
+  --color-danger: oklch(0.594 0.2229 26.82);
+  --color-danger-foreground: oklch(1 0 0);
+  --color-danger-emphasis: oklch(0.529 0.2229 26.82);
+  --color-info: oklch(0.55 0.148143 238.1044);
+  --color-info-foreground: oklch(1 0 0);
+  --color-info-emphasis: oklch(0.501 0.148143 238.1044);
+
+  
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.27 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-surface-2: oklch(0.98 0 0);
+  --color-surface-3: oklch(0.97 0 0);
+  --color-border: oklch(0.95 0 0);
+  --color-border-strong: oklch(0.93 0 0);
+  --color-muted-foreground: oklch(0.52 0 0);
+
+  
+  --color-overlay: oklch(0.155 0 0);
+  --color-overlay-foreground: oklch(0.98 0 0);
+
+  
+  --color-neutral: oklch(0.91 0 0);
+  --color-neutral-foreground: oklch(0.27 0 0); 
+
+  
+  --color-accent: oklch(0.96 0 0);
+  --color-accent-foreground: oklch(0.27 0 0);
+  --color-highlight: color-mix(in oklch, var(--color-primary) 12%, transparent);
+  --color-highlight-foreground: var(--color-primary-emphasis);
+
+  
+  --color-ring: var(--color-primary);
+
+  
+  
+  --radius: 1rem;
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+  --shadow-sm:
+    0 1px 2px 0 color-mix(in oklch, black 5%, transparent),
+    0 1px 3px 0 color-mix(in oklch, black 4%, transparent);
+  --shadow-md:
+    0 2px 6px -1px color-mix(in oklch, black 5%, transparent),
+    0 8px 16px -4px color-mix(in oklch, black 6%, transparent);
+  --shadow-lg:
+    0 4px 12px -2px color-mix(in oklch, black 6%, transparent),
+    0 16px 36px -8px color-mix(in oklch, black 9%, transparent);
+  --shadow-xl:
+    0 8px 24px -4px color-mix(in oklch, black 7%, transparent),
+    0 24px 56px -12px color-mix(in oklch, black 12%, transparent);
+
+  
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+
+  
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-overlay: 1030;
+  --z-index-modal: 1040;
+  --z-index-popover: 1050;
+  --z-index-toast: 1060;
+  --z-index-tooltip: 1070;
+
+  --transition-duration-fast: 120ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 320ms;
+}
+
+:root {
+  @variant dark {
+    --color-background: oklch(0.155 0 0);
+    --color-foreground: oklch(0.97 0 0);
+    --color-surface: oklch(0.18 0 0);
+    --color-surface-2: oklch(0.21 0 0);
+    --color-surface-3: oklch(0.23 0 0);
+    --color-border: oklch(0.25 0 0);
+    --color-border-strong: oklch(0.32 0 0);
+    --color-muted-foreground: oklch(0.72 0 0);
+    --color-neutral: oklch(0.27 0 0);
+    --color-neutral-foreground: oklch(0.97 0 0);
+    --color-accent: oklch(0.26 0 0);
+    --color-accent-foreground: oklch(0.97 0 0);
+    
+    --color-primary-emphasis: oklch(0.625 0.1844 257.69);
+    --color-success-emphasis: oklch(0.594 0.1853 149.54);
+    --color-warning-emphasis: oklch(0.663 0.1645 70.61);
+    --color-danger-emphasis: oklch(0.641 0.2229 26.82);
+    --color-info-emphasis: oklch(0.609 0.148143 238.1044);
+  }
+}
+
+
+:root {
+  --st-border-width: 1px;
+}
+
+
+@layer base {
+  body {
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+</style>
+<script src="https://unpkg.com/lucide@1.21.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stisla/vanilla@3/dist/stisla.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="min-h-screen">
+<header class="site-header">
+  <nav class="navbar navbar--block navbar--expand max-w-6xl mx-auto px-4 sm:px-6" aria-label="Main">
+    <a class="navbar__brand" href="../index.html"><i data-lucide="hexagon"></i><span>Stisla MCP</span></a>
+    <div class="navbar__menu flex items-center gap-1">
+      <ul class="navbar__nav">
+        <li><a class="navbar__button" href="../index.html#install">Install</a></li>
+        <li><a class="navbar__button" href="../index.html#tools">Tools</a></li>
+        <li><a class="navbar__button" href="../index.html#recipes">Recipes</a></li>
+        <li><a class="navbar__button" href="../components/index.html" data-state="active">Components</a></li>
+      </ul>
+      <button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-theme-toggle aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="button button--sm button--outline button--neutral" href="https://github.com/arifjsn/stisla-mcp" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+    </div>
+  </nav>
+</header>
+<main class="page max-w-4xl mx-auto p-4 sm:p-6">
+  <nav class="text-sm text-muted-foreground mb-4"><a class="link" href="index.html">← All components</a></nav>
+  <header class="page__header">
+    <div class="page__headline">
+      <h1 class="page__title">Toast</h1>
+      <p class="page__description">A status message that surfaces briefly at a corner of the screen.</p>
+    </div>
+    <div class="page__action"><a class="button button--outline button--neutral button--sm" href="https://stisla.dev/docs/vanilla/toast" target="_blank" rel="noopener">Official docs <i data-lucide="external-link"></i></a></div>
+  </header>
+  <section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Triggering</h2></header>
+  <p class="text-muted-foreground">Each <code>.toast</code> is a grid of <code>[icon | content | close]</code>, stacked inside a fixed <code>.toast-region</code> at one of six corners. The usual entry point is the imperative API — <code>Stisla.toast(…)</code> and its <code>.success</code> / <code>.error</code> / <code>.promise</code> helpers build the node and mount it in a region (auto-creating one if needed). The base call takes an options object — <code>Stisla.toast( &quot;})</code> — while the shortcuts take a title first: <code>Stisla.toast.success(&quot;Saved&quot;)</code>, <code>.error</code>, <code>.warning</code>, <code>.info</code>. <code>Stisla.toast.promise()</code> shows a spinner that swaps to success or error when the promise settles. Toasts autohide after a few seconds and pause on hover. The Triggering demo below is live; the rest render the markup statically so you can read the anatomy.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/toast-0-0.html" title="Toast — Triggering 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button class=&quot;button button--neutral&quot; onclick=&quot;Stisla.toast({ title: &#39;Heads up&#39;, description: &#39;Your export is ready to download.&#39; })&quot;&gt;Show toast&lt;/button&gt;
+  &lt;button class=&quot;button button--neutral&quot; onclick=&quot;Stisla.toast.success(&#39;Changes saved&#39;)&quot;&gt;Success&lt;/button&gt;
+  &lt;button class=&quot;button button--neutral&quot; onclick=&quot;Stisla.toast.error(&#39;Upload failed&#39;)&quot;&gt;Error&lt;/button&gt;
+  &lt;button class=&quot;button button--neutral&quot; onclick=&quot;Stisla.toast({ title: &#39;New message&#39;, description: &#39;Priya sent you a message.&#39;, action: { label: &#39;Reply&#39; } })&quot;&gt;With action&lt;/button&gt;
+  &lt;button class=&quot;button button--neutral&quot; onclick=&quot;Stisla.toast.promise(new Promise(function(res){ setTimeout(res, 1600); }), { loading: &#39;Saving…&#39;, success: &#39;Saved&#39;, error: &#39;Failed&#39; })&quot;&gt;Promise&lt;/button&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Basic</h2></header>
+  <p class="text-muted-foreground">The icon column is required and anchors the layout. The content column stacks a <code>.toast__header</code> and an optional <code>.toast__body</code>; the close chip trails the row. A title-only toast centers vertically.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/toast-1-0.html" title="Toast — Basic 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;toast&quot; data-state=&quot;open&quot; role=&quot;status&quot;&gt;
+  &lt;span class=&quot;toast__icon&quot;&gt;&lt;i data-lucide=&quot;bell&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+  &lt;div class=&quot;toast__content&quot;&gt;
+    &lt;div class=&quot;toast__header&quot;&gt;Report ready&lt;/div&gt;
+    &lt;div class=&quot;toast__body&quot;&gt;Your weekly export finished and is ready to download.&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;button class=&quot;toast__close&quot; aria-label=&quot;Dismiss&quot;&gt;&lt;i data-lucide=&quot;x&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class=&quot;toast&quot; data-state=&quot;open&quot; role=&quot;status&quot;&gt;
+  &lt;span class=&quot;toast__icon&quot;&gt;&lt;i data-lucide=&quot;circle-check&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+  &lt;div class=&quot;toast__content&quot;&gt;
+    &lt;div class=&quot;toast__header&quot;&gt;Changes saved&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;button class=&quot;toast__close&quot; aria-label=&quot;Dismiss&quot;&gt;&lt;i data-lucide=&quot;x&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Intents</h2></header>
+  <p class="text-muted-foreground">An intent modifier shifts only the icon color; the surface stays neutral so a stack of mixed intents still reads as one family.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/toast-2-0.html" title="Toast — Intents 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;toast toast--success&quot; data-state=&quot;open&quot; role=&quot;status&quot;&gt;
+  &lt;span class=&quot;toast__icon&quot;&gt;&lt;i data-lucide=&quot;circle-check&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+  &lt;div class=&quot;toast__content&quot;&gt;&lt;div class=&quot;toast__header&quot;&gt;Payment received&lt;/div&gt;&lt;/div&gt;
+  &lt;button class=&quot;toast__close&quot; aria-label=&quot;Dismiss&quot;&gt;&lt;i data-lucide=&quot;x&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class=&quot;toast toast--warning&quot; data-state=&quot;open&quot; role=&quot;status&quot;&gt;
+  &lt;span class=&quot;toast__icon&quot;&gt;&lt;i data-lucide=&quot;triangle-alert&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+  &lt;div class=&quot;toast__content&quot;&gt;&lt;div class=&quot;toast__header&quot;&gt;Storage almost full&lt;/div&gt;&lt;/div&gt;
+  &lt;button class=&quot;toast__close&quot; aria-label=&quot;Dismiss&quot;&gt;&lt;i data-lucide=&quot;x&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class=&quot;toast toast--danger&quot; data-state=&quot;open&quot; role=&quot;status&quot;&gt;
+  &lt;span class=&quot;toast__icon&quot;&gt;&lt;i data-lucide=&quot;circle-x&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+  &lt;div class=&quot;toast__content&quot;&gt;&lt;div class=&quot;toast__header&quot;&gt;Upload failed&lt;/div&gt;&lt;/div&gt;
+  &lt;button class=&quot;toast__close&quot; aria-label=&quot;Dismiss&quot;&gt;&lt;i data-lucide=&quot;x&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class=&quot;toast toast--info&quot; data-state=&quot;open&quot; role=&quot;status&quot;&gt;
+  &lt;span class=&quot;toast__icon&quot;&gt;&lt;i data-lucide=&quot;info&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+  &lt;div class=&quot;toast__content&quot;&gt;&lt;div class=&quot;toast__header&quot;&gt;A new version is available&lt;/div&gt;&lt;/div&gt;
+  &lt;button class=&quot;toast__close&quot; aria-label=&quot;Dismiss&quot;&gt;&lt;i data-lucide=&quot;x&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Timestamp and actions</h2></header>
+  <p class="text-muted-foreground">A <code>.toast__timestamp</code> reads muted next to the title, and a <code>.toast__action</code> row trails the body with follow-up buttons.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/toast-3-0.html" title="Toast — Timestamp and actions 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;toast&quot; data-state=&quot;open&quot; role=&quot;status&quot;&gt;
+  &lt;span class=&quot;toast__icon&quot;&gt;&lt;i data-lucide=&quot;user-plus&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+  &lt;div class=&quot;toast__content&quot;&gt;
+    &lt;div class=&quot;toast__header&quot;&gt;Priya invited you &lt;span class=&quot;toast__timestamp&quot;&gt;2 mins ago&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;toast__body&quot;&gt;You have been added to the Northwind project.&lt;/div&gt;
+    &lt;div class=&quot;toast__action&quot;&gt;
+      &lt;button class=&quot;button button--primary button--sm&quot;&gt;Accept&lt;/button&gt;
+      &lt;button class=&quot;button button--ghost button--neutral button--sm&quot;&gt;Dismiss&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;button class=&quot;toast__close&quot; aria-label=&quot;Dismiss&quot;&gt;&lt;i data-lucide=&quot;x&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Placement</h2></header>
+  <p class="text-muted-foreground">A <code>.toast-region</code> pins the stack to a corner; <code>.toast-region--top-end</code> is the default. Here a real region runs inside the frame.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/toast-4-0.html" title="Toast — Placement 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;p class=&quot;text-muted-foreground&quot;&gt;Page content. The region floats over the top-end corner of this frame.&lt;/p&gt;
+
+&lt;div class=&quot;toast-region toast-region--top-end&quot; role=&quot;region&quot; aria-label=&quot;Notifications&quot;&gt;
+  &lt;div class=&quot;toast toast--success&quot; data-state=&quot;open&quot; role=&quot;status&quot;&gt;
+    &lt;span class=&quot;toast__icon&quot;&gt;&lt;i data-lucide=&quot;circle-check&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+    &lt;div class=&quot;toast__content&quot;&gt;&lt;div class=&quot;toast__header&quot;&gt;Saved&lt;/div&gt;&lt;/div&gt;
+    &lt;button class=&quot;toast__close&quot; aria-label=&quot;Dismiss&quot;&gt;&lt;i data-lucide=&quot;x&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;toast&quot; data-state=&quot;open&quot; role=&quot;status&quot;&gt;
+    &lt;span class=&quot;toast__icon&quot;&gt;&lt;i data-lucide=&quot;bell&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+    &lt;div class=&quot;toast__content&quot;&gt;
+      &lt;div class=&quot;toast__header&quot;&gt;Reminder&lt;/div&gt;
+      &lt;div class=&quot;toast__body&quot;&gt;Stand-up starts in five minutes.&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;button class=&quot;toast__close&quot; aria-label=&quot;Dismiss&quot;&gt;&lt;i data-lucide=&quot;x&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Customization</h2></header>
+  <p class="text-muted-foreground">These variables retune the toast and its region. Override on the root or any wrapper. Variable Use <code>--toast-region-z-index</code> Overlay stacking order <code>--toast-region-gap</code> / <code>-region-inset</code> / <code>-region-max-width</code> Stack spacing, corner inset, and region width <code>--toast-min-width</code> / <code>-max-width</code> Toast width bounds <code>--toast-column-gap</code> / <code>-content-gap</code> Grid column gap and content stack gap <code>--toast-padding-block</code> / <code>-padding-inline</code> Toast interior padding <code>--toast-bg</code> / <code>-color</code> / <code>-border-color</code> Surface fill, text, and rim <code>--toast-radius</code> / <code>-shadow</code> Corner radius and elevation <code>--toast-icon-size</code> / <code>-icon-color</code> Leading icon size and color (intent modifiers set the color) <code>--toast-header-font-size</code> / <code>-header-font-weight</code> Title type <code>--toast-body-font-size</code> / <code>-body-color</code> Description type <code>--toast-close-size</code> / <code>-close-color</code> / <code>-close-bg-hover</code> Close chip size and paint <code>--toast-transition-duration</code> Enter and exit timing; zeroed under reduced-motion Place the region with <code>.toast-region-- &quot;}- &quot;}</code> . Intent modifiers are <code>.toast--primary</code>, <code>.toast--success</code>, <code>.toast--warning</code>, <code>.toast--danger</code>, and <code>.toast--info</code>.</p>
+  
+  
+</section>
+</main>
+<footer class="site-footer">Stisla MCP · <a class="link" href="https://github.com/arifjsn/stisla-mcp">GitHub</a> · MIT</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

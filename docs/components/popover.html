@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popover — Stisla MCP</title>
+<meta name="description" content="A surface-tier panel anchored to a trigger, holding rich content.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("stisla-mcp-theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stisla/css@3/dist/stisla.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+@theme {
+  
+  --color-*: initial;
+
+  
+  --color-primary: oklch(0.573 0.1844 257.69);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-primary-emphasis: oklch(0.521 0.1844 257.69);
+  --color-success: oklch(0.536 0.1853 149.54);
+  --color-success-foreground: oklch(1 0 0);
+  --color-success-emphasis: oklch(0.484 0.1853 149.54);
+  --color-warning: oklch(0.7697 0.1645 70.61);
+  --color-warning-foreground: oklch(0.27 0 0);
+  --color-warning-emphasis: oklch(0.543 0.1645 70.61);
+  --color-danger: oklch(0.594 0.2229 26.82);
+  --color-danger-foreground: oklch(1 0 0);
+  --color-danger-emphasis: oklch(0.529 0.2229 26.82);
+  --color-info: oklch(0.55 0.148143 238.1044);
+  --color-info-foreground: oklch(1 0 0);
+  --color-info-emphasis: oklch(0.501 0.148143 238.1044);
+
+  
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.27 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-surface-2: oklch(0.98 0 0);
+  --color-surface-3: oklch(0.97 0 0);
+  --color-border: oklch(0.95 0 0);
+  --color-border-strong: oklch(0.93 0 0);
+  --color-muted-foreground: oklch(0.52 0 0);
+
+  
+  --color-overlay: oklch(0.155 0 0);
+  --color-overlay-foreground: oklch(0.98 0 0);
+
+  
+  --color-neutral: oklch(0.91 0 0);
+  --color-neutral-foreground: oklch(0.27 0 0); 
+
+  
+  --color-accent: oklch(0.96 0 0);
+  --color-accent-foreground: oklch(0.27 0 0);
+  --color-highlight: color-mix(in oklch, var(--color-primary) 12%, transparent);
+  --color-highlight-foreground: var(--color-primary-emphasis);
+
+  
+  --color-ring: var(--color-primary);
+
+  
+  
+  --radius: 1rem;
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+  --shadow-sm:
+    0 1px 2px 0 color-mix(in oklch, black 5%, transparent),
+    0 1px 3px 0 color-mix(in oklch, black 4%, transparent);
+  --shadow-md:
+    0 2px 6px -1px color-mix(in oklch, black 5%, transparent),
+    0 8px 16px -4px color-mix(in oklch, black 6%, transparent);
+  --shadow-lg:
+    0 4px 12px -2px color-mix(in oklch, black 6%, transparent),
+    0 16px 36px -8px color-mix(in oklch, black 9%, transparent);
+  --shadow-xl:
+    0 8px 24px -4px color-mix(in oklch, black 7%, transparent),
+    0 24px 56px -12px color-mix(in oklch, black 12%, transparent);
+
+  
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+
+  
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-overlay: 1030;
+  --z-index-modal: 1040;
+  --z-index-popover: 1050;
+  --z-index-toast: 1060;
+  --z-index-tooltip: 1070;
+
+  --transition-duration-fast: 120ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 320ms;
+}
+
+:root {
+  @variant dark {
+    --color-background: oklch(0.155 0 0);
+    --color-foreground: oklch(0.97 0 0);
+    --color-surface: oklch(0.18 0 0);
+    --color-surface-2: oklch(0.21 0 0);
+    --color-surface-3: oklch(0.23 0 0);
+    --color-border: oklch(0.25 0 0);
+    --color-border-strong: oklch(0.32 0 0);
+    --color-muted-foreground: oklch(0.72 0 0);
+    --color-neutral: oklch(0.27 0 0);
+    --color-neutral-foreground: oklch(0.97 0 0);
+    --color-accent: oklch(0.26 0 0);
+    --color-accent-foreground: oklch(0.97 0 0);
+    
+    --color-primary-emphasis: oklch(0.625 0.1844 257.69);
+    --color-success-emphasis: oklch(0.594 0.1853 149.54);
+    --color-warning-emphasis: oklch(0.663 0.1645 70.61);
+    --color-danger-emphasis: oklch(0.641 0.2229 26.82);
+    --color-info-emphasis: oklch(0.609 0.148143 238.1044);
+  }
+}
+
+
+:root {
+  --st-border-width: 1px;
+}
+
+
+@layer base {
+  body {
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+</style>
+<script src="https://unpkg.com/lucide@1.21.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stisla/vanilla@3/dist/stisla.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="min-h-screen">
+<header class="site-header">
+  <nav class="navbar navbar--block navbar--expand max-w-6xl mx-auto px-4 sm:px-6" aria-label="Main">
+    <a class="navbar__brand" href="../index.html"><i data-lucide="hexagon"></i><span>Stisla MCP</span></a>
+    <div class="navbar__menu flex items-center gap-1">
+      <ul class="navbar__nav">
+        <li><a class="navbar__button" href="../index.html#install">Install</a></li>
+        <li><a class="navbar__button" href="../index.html#tools">Tools</a></li>
+        <li><a class="navbar__button" href="../index.html#recipes">Recipes</a></li>
+        <li><a class="navbar__button" href="../components/index.html" data-state="active">Components</a></li>
+      </ul>
+      <button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-theme-toggle aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="button button--sm button--outline button--neutral" href="https://github.com/arifjsn/stisla-mcp" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+    </div>
+  </nav>
+</header>
+<main class="page max-w-4xl mx-auto p-4 sm:p-6">
+  <nav class="text-sm text-muted-foreground mb-4"><a class="link" href="index.html">← All components</a></nav>
+  <header class="page__header">
+    <div class="page__headline">
+      <h1 class="page__title">Popover</h1>
+      <p class="page__description">A surface-tier panel anchored to a trigger, holding rich content.</p>
+    </div>
+    <div class="page__action"><a class="button button--outline button--neutral button--sm" href="https://stisla.dev/docs/vanilla/popover" target="_blank" rel="noopener">Official docs <i data-lucide="external-link"></i></a></div>
+  </header>
+  <section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Basic</h2></header>
+  <p class="text-muted-foreground">A plain popover is a <code>.popover__title</code> over a <code>.popover__body</code>. Adding a <code>.popover__header</code> turns it into a panel: the root padding drops so header and footer dividers run edge to edge, and each part owns its padding. Give the <code>.popover</code> an <code>id</code> + <code>data-stisla-popover</code>, point a <code>data-stisla-popover-trigger=&quot;id&quot;</code> button at it, and the <code>@stisla/vanilla</code> layer positions it with Floating UI, traps focus, and closes on outside click or ESC. The arrow is injected automatically, pointing back at the trigger. The demos below are live.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/popover-0-0.html" title="Popover — Basic 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button class=&quot;button button--neutral&quot; data-stisla-popover-trigger=&quot;pop-basic&quot;&gt;Details&lt;/button&gt;
+&lt;div class=&quot;popover&quot; id=&quot;pop-basic&quot; data-stisla-popover data-stisla-popover-placement=&quot;bottom&quot;&gt;
+  &lt;h3 class=&quot;popover__title&quot;&gt;Storage almost full&lt;/h3&gt;
+  &lt;p class=&quot;popover__body&quot;&gt;You have used 92% of your plan. Archive old projects or upgrade to keep syncing.&lt;/p&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Keyboard</h2></header>
+  <p class="text-muted-foreground">Hover-trigger popovers open on focus too, so keyboard users get the same affordance as hover users. Focus is not trapped, so Tab can leave the panel naturally. Pointer down outside the popover also dismisses. Enter / Space : open the popover when the trigger is focused (click-trigger mode) Escape : close the popover and return focus to the trigger Tab : move focus through the panel and out the other side</p>
+  
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">With a close chip</h2></header>
+  <p class="text-muted-foreground">Drop in <code>.popover__close</code> for a corner dismiss affordance; the title clears it automatically.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/popover-2-0.html" title="Popover — With a close chip 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button class=&quot;button button--neutral&quot; data-stisla-popover-trigger=&quot;pop-close&quot;&gt;What&#39;s new&lt;/button&gt;
+&lt;div class=&quot;popover&quot; id=&quot;pop-close&quot; data-stisla-popover data-stisla-popover-placement=&quot;bottom&quot;&gt;
+  &lt;button class=&quot;popover__close&quot; data-stisla-popover-dismiss aria-label=&quot;Dismiss&quot;&gt;&lt;i data-lucide=&quot;x&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;h3 class=&quot;popover__title&quot;&gt;Faster exports&lt;/h3&gt;
+  &lt;p class=&quot;popover__body&quot;&gt;Exports now stream in the background so you can keep working while they finish.&lt;/p&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Placements</h2></header>
+  <p class="text-muted-foreground"><code>data-stisla-popover-placement</code> picks the resting side. Floating UI flips automatically when the chosen side would overflow the viewport.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/popover-3-0.html" title="Popover — Placements 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-wrap items-center justify-center gap-3 pt-2 pb-48&quot;&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-popover-trigger=&quot;pop-place-top&quot;&gt;Top&lt;/button&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-popover-trigger=&quot;pop-place-right&quot;&gt;Right&lt;/button&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-popover-trigger=&quot;pop-place-bottom&quot;&gt;Bottom&lt;/button&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-popover-trigger=&quot;pop-place-left&quot;&gt;Left&lt;/button&gt;
+  &lt;div class=&quot;popover&quot; id=&quot;pop-place-top&quot; data-stisla-popover data-stisla-popover-placement=&quot;top&quot;&gt;
+    &lt;h3 class=&quot;popover__title&quot;&gt;Top&lt;/h3&gt;
+    &lt;p class=&quot;popover__body&quot;&gt;Anchors above the trigger.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;popover&quot; id=&quot;pop-place-right&quot; data-stisla-popover data-stisla-popover-placement=&quot;right&quot;&gt;
+    &lt;h3 class=&quot;popover__title&quot;&gt;Right&lt;/h3&gt;
+    &lt;p class=&quot;popover__body&quot;&gt;Anchors to the right of the trigger.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;popover&quot; id=&quot;pop-place-bottom&quot; data-stisla-popover data-stisla-popover-placement=&quot;bottom&quot;&gt;
+    &lt;h3 class=&quot;popover__title&quot;&gt;Bottom&lt;/h3&gt;
+    &lt;p class=&quot;popover__body&quot;&gt;Anchors below the trigger.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;popover&quot; id=&quot;pop-place-left&quot; data-stisla-popover data-stisla-popover-placement=&quot;left&quot;&gt;
+    &lt;h3 class=&quot;popover__title&quot;&gt;Left&lt;/h3&gt;
+    &lt;p class=&quot;popover__body&quot;&gt;Anchors to the left of the trigger.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Hover trigger</h2></header>
+  <p class="text-muted-foreground">Add <code>data-stisla-popover-trigger-mode=&quot;hover focus&quot;</code> to open on hover and keyboard focus. The 100ms close delay bridges the cursor from the trigger into the popover so it stays open while you read it.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/popover-4-0.html" title="Popover — Hover trigger 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex justify-center pt-2 pb-40&quot;&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-popover-trigger=&quot;pop-hover&quot;&gt;Hover or focus me&lt;/button&gt;
+  &lt;div class=&quot;popover&quot; id=&quot;pop-hover&quot; data-stisla-popover data-stisla-popover-trigger-mode=&quot;hover focus&quot; data-stisla-popover-placement=&quot;bottom&quot;&gt;
+    &lt;h3 class=&quot;popover__title&quot;&gt;Read-only&lt;/h3&gt;
+    &lt;p class=&quot;popover__body&quot;&gt;Members with the viewer role can browse but not edit shared boards.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Rich content</h2></header>
+  <p class="text-muted-foreground">Author the body with whatever markup the popover needs. Paragraphs, links, buttons, and form bits all work. There&#39;s no string-content opt-in.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/popover-5-0.html" title="Popover — Rich content 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex justify-center pt-2 pb-48&quot;&gt;
+  &lt;button class=&quot;button button--primary&quot; data-stisla-popover-trigger=&quot;pop-rich&quot;&gt;Invite teammate&lt;/button&gt;
+  &lt;div class=&quot;popover&quot; id=&quot;pop-rich&quot; data-stisla-popover data-stisla-popover-placement=&quot;bottom-start&quot; style=&quot;min-width: 17rem;&quot;&gt;
+    &lt;h3 class=&quot;popover__title&quot;&gt;Invite by email&lt;/h3&gt;
+    &lt;div class=&quot;popover__body text-foreground&quot;&gt;
+      &lt;div class=&quot;flex flex-col gap-2&quot;&gt;
+        &lt;input type=&quot;email&quot; class=&quot;input&quot; placeholder=&quot;name@example.com&quot; aria-label=&quot;Email address&quot;&gt;
+        &lt;div class=&quot;flex flex-wrap items-center gap-2 justify-end&quot;&gt;
+          &lt;button class=&quot;button button--sm button--ghost button--neutral&quot; data-stisla-popover-dismiss&gt;Cancel&lt;/button&gt;
+          &lt;button class=&quot;button button--sm button--primary&quot;&gt;Send invite&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Panel</h2></header>
+  <p class="text-muted-foreground">A <code>.popover__header</code> holds the title with a trailing <code>.popover__action</code>, a list sits in the body, and a <code>.popover__footer</code> closes it out. Add <code>.popover--menu</code> when the body is a list of rows so each <code>.media</code> row carries its own hover and the panel reads like a menu. Each row&#39;s leading slot takes an icon box or an avatar.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/popover-6-0.html" title="Popover — Panel 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex justify-center pt-2 pb-72&quot;&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-popover-trigger=&quot;pop-notify&quot;&gt;Notifications&lt;/button&gt;
+  &lt;div class=&quot;popover popover--menu&quot; id=&quot;pop-notify&quot; data-stisla-popover data-stisla-popover-placement=&quot;bottom-end&quot; style=&quot;width: 20rem; max-width: 100%;&quot;&gt;
+    &lt;div class=&quot;popover__header&quot;&gt;
+      &lt;h3 class=&quot;popover__title&quot;&gt;Notifications&lt;/h3&gt;
+      &lt;div class=&quot;popover__action&quot;&gt;
+        &lt;a class=&quot;link&quot; href=&quot;#&quot;&gt;Mark all as read&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;popover__body&quot;&gt;
+      &lt;a href=&quot;#&quot; class=&quot;media media--unread items-start&quot;&gt;
+        &lt;div class=&quot;media__figure&quot;&gt;
+          &lt;span class=&quot;icon-box icon-box--primary&quot;&gt;&lt;i data-lucide=&quot;shopping-cart&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;media__content&quot;&gt;
+          &lt;div class=&quot;media__title&quot;&gt;New order #10428&lt;/div&gt;
+          &lt;div class=&quot;media__description&quot;&gt;Acme Corp placed an order for 12 items.&lt;/div&gt;
+          &lt;div class=&quot;media__meta&quot;&gt;5 minutes ago&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/a&gt;
+      &lt;a href=&quot;#&quot; class=&quot;media items-start&quot;&gt;
+        &lt;div class=&quot;media__figure&quot;&gt;
+          &lt;span class=&quot;icon-box icon-box--danger&quot;&gt;&lt;i data-lucide=&quot;alert-triangle&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;media__content&quot;&gt;
+          &lt;div class=&quot;media__title&quot;&gt;Low stock alert&lt;/div&gt;
+          &lt;div class=&quot;media__description&quot;&gt;Headphone Blitz is down to 4 units.&lt;/div&gt;
+          &lt;div class=&quot;media__meta&quot;&gt;1 hour ago&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/a&gt;
+      &lt;a href=&quot;#&quot; class=&quot;media items-start&quot;&gt;
+        &lt;div class=&quot;media__figure&quot;&gt;
+          &lt;span class=&quot;avatar avatar--sm avatar--circle&quot; data-stisla-avatar&gt;
+            &lt;span class=&quot;avatar__fallback&quot;&gt;PP&lt;/span&gt;
+          &lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;media__content&quot;&gt;
+          &lt;div class=&quot;media__title&quot;&gt;Priya Patel&lt;/div&gt;
+          &lt;div class=&quot;media__description&quot;&gt;Started following your store.&lt;/div&gt;
+          &lt;div class=&quot;media__meta&quot;&gt;3 hours ago&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/a&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;popover__footer&quot;&gt;
+      &lt;a href=&quot;#&quot; class=&quot;button button--block button--outline button--neutral&quot;&gt;View all notifications&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Imperative</h2></header>
+  <p class="text-muted-foreground">Reach a marked popover via <code>Stisla.get(document.getElementById(&#39;id&#39;))</code> and call <code>Stisla.Popover.getOrCreate(el).open()</code> when you need to drive it from script without a click trigger.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/popover-7-0.html" title="Popover — Imperative 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-wrap items-center justify-center gap-3 pt-2 pb-40&quot;&gt;
+  &lt;button class=&quot;button button--neutral&quot; data-demo-popover-open=&quot;pop-imperative&quot;&gt;Open via JS&lt;/button&gt;
+  &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-popover-trigger=&quot;pop-imperative&quot;&gt;Anchor&lt;/button&gt;
+  &lt;div class=&quot;popover&quot; id=&quot;pop-imperative&quot; data-stisla-popover data-stisla-popover-placement=&quot;bottom&quot;&gt;
+    &lt;h3 class=&quot;popover__title&quot;&gt;Programmatic&lt;/h3&gt;
+    &lt;p class=&quot;popover__body&quot;&gt;Opened by a script, anchored to the marked trigger.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;script&gt;
+    document.addEventListener(&#39;click&#39;, function (e) {
+      var openBtn = e.target.closest(&#39;[data-demo-popover-open]&#39;);
+      if (!openBtn || !window.Stisla) return;
+      var el = document.getElementById(openBtn.getAttribute(&#39;data-demo-popover-open&#39;));
+      if (!el) return;
+      var inst = window.Stisla.get(el) || new window.Stisla.Popover(el);
+      inst.open();
+      e.stopImmediatePropagation();
+    });
+  &lt;/script&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Events</h2></header>
+  <p class="text-muted-foreground">Four events fire on the <code>.popover</code> root. The <code>opening</code> and <code>closing</code> events are cancelable. <code>stisla:popover:opening</code> fires before the panel mounts. Call <code>preventDefault()</code> to abort. <code>stisla:popover:opened</code> fires once the panel is positioned and visible. <code>stisla:popover:closing</code> fires before the panel dismisses. Call <code>preventDefault()</code> to keep it open. <code>stisla:popover:closed</code> fires once the panel is fully hidden and focus has returned to the trigger.</p>
+  
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Customization</h2></header>
+  <p class="text-muted-foreground">These variables retune the panel. Override on the root or any wrapper. Variable Use <code>--popover-z-index</code> Overlay stacking order <code>--popover-min-width</code> / <code>-max-width</code> Panel width bounds <code>--popover-padding-block</code> / <code>-padding-inline</code> Root padding (plain popover only; a panel drops it) <code>--popover-color</code> / <code>-bg</code> / <code>-border-color</code> Panel text, fill, and rim <code>--popover-radius</code> / <code>-shadow</code> Panel corner radius and elevation <code>--popover-title-color</code> / <code>-font-size</code> / <code>-font-weight</code> Title type <code>--popover-body-color</code> / <code>-font-size</code> / <code>-line-height</code> Body type (muted by default) <code>--popover-header-gap</code> / <code>-header-padding-block</code> / <code>-header-padding-inline</code> Header row layout <code>--popover-footer-padding-block</code> / <code>-footer-padding-inline</code> Footer padding <code>--popover-close-size</code> / <code>-close-color</code> / <code>-close-bg-hover</code> Close chip size and paint <code>--popover-arrow-size</code> Caret square size <code>--popover-transition-duration</code> Fade and slide timing; zeroed under reduced-motion</p>
+  
+  
+</section>
+</main>
+<footer class="site-footer">Stisla MCP · <a class="link" href="https://github.com/arifjsn/stisla-mcp">GitHub</a> · MIT</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

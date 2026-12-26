@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badge — Stisla MCP</title>
+<meta name="description" content="A compact label for status, counts, and categories.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("stisla-mcp-theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stisla/css@3/dist/stisla.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+@theme {
+  
+  --color-*: initial;
+
+  
+  --color-primary: oklch(0.573 0.1844 257.69);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-primary-emphasis: oklch(0.521 0.1844 257.69);
+  --color-success: oklch(0.536 0.1853 149.54);
+  --color-success-foreground: oklch(1 0 0);
+  --color-success-emphasis: oklch(0.484 0.1853 149.54);
+  --color-warning: oklch(0.7697 0.1645 70.61);
+  --color-warning-foreground: oklch(0.27 0 0);
+  --color-warning-emphasis: oklch(0.543 0.1645 70.61);
+  --color-danger: oklch(0.594 0.2229 26.82);
+  --color-danger-foreground: oklch(1 0 0);
+  --color-danger-emphasis: oklch(0.529 0.2229 26.82);
+  --color-info: oklch(0.55 0.148143 238.1044);
+  --color-info-foreground: oklch(1 0 0);
+  --color-info-emphasis: oklch(0.501 0.148143 238.1044);
+
+  
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.27 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-surface-2: oklch(0.98 0 0);
+  --color-surface-3: oklch(0.97 0 0);
+  --color-border: oklch(0.95 0 0);
+  --color-border-strong: oklch(0.93 0 0);
+  --color-muted-foreground: oklch(0.52 0 0);
+
+  
+  --color-overlay: oklch(0.155 0 0);
+  --color-overlay-foreground: oklch(0.98 0 0);
+
+  
+  --color-neutral: oklch(0.91 0 0);
+  --color-neutral-foreground: oklch(0.27 0 0); 
+
+  
+  --color-accent: oklch(0.96 0 0);
+  --color-accent-foreground: oklch(0.27 0 0);
+  --color-highlight: color-mix(in oklch, var(--color-primary) 12%, transparent);
+  --color-highlight-foreground: var(--color-primary-emphasis);
+
+  
+  --color-ring: var(--color-primary);
+
+  
+  
+  --radius: 1rem;
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+  --shadow-sm:
+    0 1px 2px 0 color-mix(in oklch, black 5%, transparent),
+    0 1px 3px 0 color-mix(in oklch, black 4%, transparent);
+  --shadow-md:
+    0 2px 6px -1px color-mix(in oklch, black 5%, transparent),
+    0 8px 16px -4px color-mix(in oklch, black 6%, transparent);
+  --shadow-lg:
+    0 4px 12px -2px color-mix(in oklch, black 6%, transparent),
+    0 16px 36px -8px color-mix(in oklch, black 9%, transparent);
+  --shadow-xl:
+    0 8px 24px -4px color-mix(in oklch, black 7%, transparent),
+    0 24px 56px -12px color-mix(in oklch, black 12%, transparent);
+
+  
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+
+  
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-overlay: 1030;
+  --z-index-modal: 1040;
+  --z-index-popover: 1050;
+  --z-index-toast: 1060;
+  --z-index-tooltip: 1070;
+
+  --transition-duration-fast: 120ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 320ms;
+}
+
+:root {
+  @variant dark {
+    --color-background: oklch(0.155 0 0);
+    --color-foreground: oklch(0.97 0 0);
+    --color-surface: oklch(0.18 0 0);
+    --color-surface-2: oklch(0.21 0 0);
+    --color-surface-3: oklch(0.23 0 0);
+    --color-border: oklch(0.25 0 0);
+    --color-border-strong: oklch(0.32 0 0);
+    --color-muted-foreground: oklch(0.72 0 0);
+    --color-neutral: oklch(0.27 0 0);
+    --color-neutral-foreground: oklch(0.97 0 0);
+    --color-accent: oklch(0.26 0 0);
+    --color-accent-foreground: oklch(0.97 0 0);
+    
+    --color-primary-emphasis: oklch(0.625 0.1844 257.69);
+    --color-success-emphasis: oklch(0.594 0.1853 149.54);
+    --color-warning-emphasis: oklch(0.663 0.1645 70.61);
+    --color-danger-emphasis: oklch(0.641 0.2229 26.82);
+    --color-info-emphasis: oklch(0.609 0.148143 238.1044);
+  }
+}
+
+
+:root {
+  --st-border-width: 1px;
+}
+
+
+@layer base {
+  body {
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+</style>
+<script src="https://unpkg.com/lucide@1.21.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stisla/vanilla@3/dist/stisla.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="min-h-screen">
+<header class="site-header">
+  <nav class="navbar navbar--block navbar--expand max-w-6xl mx-auto px-4 sm:px-6" aria-label="Main">
+    <a class="navbar__brand" href="../index.html"><i data-lucide="hexagon"></i><span>Stisla MCP</span></a>
+    <div class="navbar__menu flex items-center gap-1">
+      <ul class="navbar__nav">
+        <li><a class="navbar__button" href="../index.html#install">Install</a></li>
+        <li><a class="navbar__button" href="../index.html#tools">Tools</a></li>
+        <li><a class="navbar__button" href="../index.html#recipes">Recipes</a></li>
+        <li><a class="navbar__button" href="../components/index.html" data-state="active">Components</a></li>
+      </ul>
+      <button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-theme-toggle aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="button button--sm button--outline button--neutral" href="https://github.com/arifjsn/stisla-mcp" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+    </div>
+  </nav>
+</header>
+<main class="page max-w-4xl mx-auto p-4 sm:p-6">
+  <nav class="text-sm text-muted-foreground mb-4"><a class="link" href="index.html">← All components</a></nav>
+  <header class="page__header">
+    <div class="page__headline">
+      <h1 class="page__title">Badge</h1>
+      <p class="page__description">A compact label for status, counts, and categories.</p>
+    </div>
+    <div class="page__action"><a class="button button--outline button--neutral button--sm" href="https://stisla.dev/docs/vanilla/badge" target="_blank" rel="noopener">Official docs <i data-lucide="external-link"></i></a></div>
+  </header>
+  <section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Basic</h2></header>
+  <p class="text-muted-foreground">A bare <code>.badge</code> is the neutral filled chip. Add an intent modifier like <code>.badge--primary</code>, <code>.badge--success</code>, <code>.badge--warning</code>, <code>.badge--danger</code>, or <code>.badge--info</code> to color it. Sizing is intrinsic to the content, so a badge is as wide as its label.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/badge-0-0.html" title="Badge — Basic 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;span class=&quot;badge&quot;&gt;Neutral&lt;/span&gt;
+&lt;span class=&quot;badge badge--primary&quot;&gt;Primary&lt;/span&gt;
+&lt;span class=&quot;badge badge--success&quot;&gt;Success&lt;/span&gt;
+&lt;span class=&quot;badge badge--warning&quot;&gt;Warning&lt;/span&gt;
+&lt;span class=&quot;badge badge--danger&quot;&gt;Danger&lt;/span&gt;
+&lt;span class=&quot;badge badge--info&quot;&gt;Info&lt;/span&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Soft</h2></header>
+  <p class="text-muted-foreground">Add <code>.badge--soft</code> for a tinted fill with solid tone text, a quieter look than the filled chip. It composes with an intent modifier and reads its tone. On its own, <code>.badge--soft</code> falls back to the muted foreground.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/badge-1-0.html" title="Badge — Soft 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;span class=&quot;badge badge--soft&quot;&gt;Neutral&lt;/span&gt;
+&lt;span class=&quot;badge badge--soft badge--primary&quot;&gt;Primary&lt;/span&gt;
+&lt;span class=&quot;badge badge--soft badge--success&quot;&gt;Success&lt;/span&gt;
+&lt;span class=&quot;badge badge--soft badge--warning&quot;&gt;Warning&lt;/span&gt;
+&lt;span class=&quot;badge badge--soft badge--danger&quot;&gt;Danger&lt;/span&gt;
+&lt;span class=&quot;badge badge--soft badge--info&quot;&gt;Info&lt;/span&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">With icon</h2></header>
+  <p class="text-muted-foreground">There&#39;s no icon wrapper class. Any direct <code>&lt;svg&gt;</code> or <code>&lt;i&gt;</code> child scales to the badge&#39;s font size, the same convention as <code>.button</code>. Drop it before or after the label.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/badge-2-0.html" title="Badge — With icon 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;span class=&quot;badge badge--success&quot;&gt;&lt;i data-lucide=&quot;check&quot;&gt;&lt;/i&gt; Verified&lt;/span&gt;
+&lt;span class=&quot;badge badge--soft badge--warning&quot;&gt;&lt;i data-lucide=&quot;clock&quot;&gt;&lt;/i&gt; Pending&lt;/span&gt;
+&lt;span class=&quot;badge badge--soft badge--danger&quot;&gt;&lt;i data-lucide=&quot;circle-x&quot;&gt;&lt;/i&gt; Failed&lt;/span&gt;
+&lt;span class=&quot;badge badge--primary&quot;&gt;&lt;i data-lucide=&quot;star&quot;&gt;&lt;/i&gt; Featured&lt;/span&gt;
+&lt;span class=&quot;badge badge--info&quot;&gt;12 &lt;i data-lucide=&quot;arrow-up&quot;&gt;&lt;/i&gt;&lt;/span&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Loading</h2></header>
+  <p class="text-muted-foreground">Slot a <code>.spinner.spinner--sm</code> in to signal in-flight work. It inherits the badge&#39;s text color and shrinks to the badge&#39;s font size.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/badge-3-0.html" title="Badge — Loading 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;span class=&quot;badge badge--soft badge--primary&quot;&gt;
+  &lt;span class=&quot;spinner spinner--sm&quot; role=&quot;status&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  Syncing
+&lt;/span&gt;
+&lt;span class=&quot;badge badge--soft&quot;&gt;
+  &lt;span class=&quot;spinner spinner--sm&quot; role=&quot;status&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  Loading
+&lt;/span&gt;
+&lt;span class=&quot;badge badge--info&quot;&gt;
+  &lt;span class=&quot;spinner spinner--sm&quot; role=&quot;status&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  Uploading
+&lt;/span&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Count</h2></header>
+  <p class="text-muted-foreground">A badge sits inside other components through the font-size cascade. Inside a <code>.button</code> it inherits the button&#39;s text size and packs alongside the label.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/badge-4-0.html" title="Badge — Count 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button type=&quot;button&quot; class=&quot;button button--neutral&quot;&gt;
+  Inbox &lt;span class=&quot;badge badge--primary&quot;&gt;24&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;button button--soft button--primary&quot;&gt;
+  Notifications &lt;span class=&quot;badge badge--soft badge--primary&quot;&gt;9&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot;&gt;
+  Alerts &lt;span class=&quot;badge badge--danger&quot;&gt;12&lt;/span&gt;
+&lt;/button&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Flattened</h2></header>
+  <p class="text-muted-foreground">Pill is the default shape. Set <code>--badge-radius</code> to flatten the corners, on a single badge or on a parent scope to flatten every badge inside it at once.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/badge-5-0.html" title="Badge — Flattened 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;span class=&quot;badge badge--primary&quot; style=&quot;--badge-radius: var(--radius-sm)&quot;&gt;Primary&lt;/span&gt;
+&lt;span class=&quot;badge badge--soft badge--success&quot; style=&quot;--badge-radius: var(--radius-sm)&quot;&gt;Success&lt;/span&gt;
+&lt;span class=&quot;badge&quot; style=&quot;--badge-radius: 0&quot;&gt;Squared&lt;/span&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Customization</h2></header>
+  <p class="text-muted-foreground">These variables retune <code>.badge</code> without touching component CSS. Override on the badge itself, on a parent scope, or on <code>:root</code>. The cascade scopes the change. Variable Use <code>--badge-radius</code> Corner radius; defaults to a full pill <code>--badge-min-height</code> Minimum height of the chip <code>--badge-padding-block</code> Top and bottom padding <code>--badge-padding-inline</code> Left and right padding <code>--badge-font-size</code> Label text size; icons track it via <code>1em</code> <code>--badge-font-weight</code> Label weight <code>--badge-bg</code> Background; intents set the tone, <code>--soft</code> sets a 15% tint <code>--badge-color</code> Text and icon color <code>--badge-tone</code> The intent fill an intent modifier publishes; <code>--soft</code> reads it for its 15% tint <code>--badge-tone-emphasis</code> The accessible text <code>--soft</code> wears on that tint; intents set it from <code>--color-&lt;intent&gt;-emphasis</code></p>
+  
+  
+</section>
+</main>
+<footer class="site-footer">Stisla MCP · <a class="link" href="https://github.com/arifjsn/stisla-mcp">GitHub</a> · MIT</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

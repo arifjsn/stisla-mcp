@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button group — Stisla MCP</title>
+<meta name="description" content="A row of action buttons that share chrome so they read as a single control.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("stisla-mcp-theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stisla/css@3/dist/stisla.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+@theme {
+  
+  --color-*: initial;
+
+  
+  --color-primary: oklch(0.573 0.1844 257.69);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-primary-emphasis: oklch(0.521 0.1844 257.69);
+  --color-success: oklch(0.536 0.1853 149.54);
+  --color-success-foreground: oklch(1 0 0);
+  --color-success-emphasis: oklch(0.484 0.1853 149.54);
+  --color-warning: oklch(0.7697 0.1645 70.61);
+  --color-warning-foreground: oklch(0.27 0 0);
+  --color-warning-emphasis: oklch(0.543 0.1645 70.61);
+  --color-danger: oklch(0.594 0.2229 26.82);
+  --color-danger-foreground: oklch(1 0 0);
+  --color-danger-emphasis: oklch(0.529 0.2229 26.82);
+  --color-info: oklch(0.55 0.148143 238.1044);
+  --color-info-foreground: oklch(1 0 0);
+  --color-info-emphasis: oklch(0.501 0.148143 238.1044);
+
+  
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.27 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-surface-2: oklch(0.98 0 0);
+  --color-surface-3: oklch(0.97 0 0);
+  --color-border: oklch(0.95 0 0);
+  --color-border-strong: oklch(0.93 0 0);
+  --color-muted-foreground: oklch(0.52 0 0);
+
+  
+  --color-overlay: oklch(0.155 0 0);
+  --color-overlay-foreground: oklch(0.98 0 0);
+
+  
+  --color-neutral: oklch(0.91 0 0);
+  --color-neutral-foreground: oklch(0.27 0 0); 
+
+  
+  --color-accent: oklch(0.96 0 0);
+  --color-accent-foreground: oklch(0.27 0 0);
+  --color-highlight: color-mix(in oklch, var(--color-primary) 12%, transparent);
+  --color-highlight-foreground: var(--color-primary-emphasis);
+
+  
+  --color-ring: var(--color-primary);
+
+  
+  
+  --radius: 1rem;
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+  --shadow-sm:
+    0 1px 2px 0 color-mix(in oklch, black 5%, transparent),
+    0 1px 3px 0 color-mix(in oklch, black 4%, transparent);
+  --shadow-md:
+    0 2px 6px -1px color-mix(in oklch, black 5%, transparent),
+    0 8px 16px -4px color-mix(in oklch, black 6%, transparent);
+  --shadow-lg:
+    0 4px 12px -2px color-mix(in oklch, black 6%, transparent),
+    0 16px 36px -8px color-mix(in oklch, black 9%, transparent);
+  --shadow-xl:
+    0 8px 24px -4px color-mix(in oklch, black 7%, transparent),
+    0 24px 56px -12px color-mix(in oklch, black 12%, transparent);
+
+  
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+
+  
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-overlay: 1030;
+  --z-index-modal: 1040;
+  --z-index-popover: 1050;
+  --z-index-toast: 1060;
+  --z-index-tooltip: 1070;
+
+  --transition-duration-fast: 120ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 320ms;
+}
+
+:root {
+  @variant dark {
+    --color-background: oklch(0.155 0 0);
+    --color-foreground: oklch(0.97 0 0);
+    --color-surface: oklch(0.18 0 0);
+    --color-surface-2: oklch(0.21 0 0);
+    --color-surface-3: oklch(0.23 0 0);
+    --color-border: oklch(0.25 0 0);
+    --color-border-strong: oklch(0.32 0 0);
+    --color-muted-foreground: oklch(0.72 0 0);
+    --color-neutral: oklch(0.27 0 0);
+    --color-neutral-foreground: oklch(0.97 0 0);
+    --color-accent: oklch(0.26 0 0);
+    --color-accent-foreground: oklch(0.97 0 0);
+    
+    --color-primary-emphasis: oklch(0.625 0.1844 257.69);
+    --color-success-emphasis: oklch(0.594 0.1853 149.54);
+    --color-warning-emphasis: oklch(0.663 0.1645 70.61);
+    --color-danger-emphasis: oklch(0.641 0.2229 26.82);
+    --color-info-emphasis: oklch(0.609 0.148143 238.1044);
+  }
+}
+
+
+:root {
+  --st-border-width: 1px;
+}
+
+
+@layer base {
+  body {
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+</style>
+<script src="https://unpkg.com/lucide@1.21.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stisla/vanilla@3/dist/stisla.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="min-h-screen">
+<header class="site-header">
+  <nav class="navbar navbar--block navbar--expand max-w-6xl mx-auto px-4 sm:px-6" aria-label="Main">
+    <a class="navbar__brand" href="../index.html"><i data-lucide="hexagon"></i><span>Stisla MCP</span></a>
+    <div class="navbar__menu flex items-center gap-1">
+      <ul class="navbar__nav">
+        <li><a class="navbar__button" href="../index.html#install">Install</a></li>
+        <li><a class="navbar__button" href="../index.html#tools">Tools</a></li>
+        <li><a class="navbar__button" href="../index.html#recipes">Recipes</a></li>
+        <li><a class="navbar__button" href="../components/index.html" data-state="active">Components</a></li>
+      </ul>
+      <button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-theme-toggle aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="button button--sm button--outline button--neutral" href="https://github.com/arifjsn/stisla-mcp" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+    </div>
+  </nav>
+</header>
+<main class="page max-w-4xl mx-auto p-4 sm:p-6">
+  <nav class="text-sm text-muted-foreground mb-4"><a class="link" href="index.html">← All components</a></nav>
+  <header class="page__header">
+    <div class="page__headline">
+      <h1 class="page__title">Button group</h1>
+      <p class="page__description">A row of action buttons that share chrome so they read as a single control.</p>
+    </div>
+    <div class="page__action"><a class="button button--outline button--neutral button--sm" href="https://stisla.dev/docs/vanilla/button-group" target="_blank" rel="noopener">Official docs <i data-lucide="external-link"></i></a></div>
+  </header>
+  <section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Basic</h2></header>
+  <p class="text-muted-foreground">For press toggles and segmented controls, see Toggle and Toggle group. <code>.button-group</code> is purely visual grouping for action buttons, with no state hooks and no JS. Wrap two or more <code>.button</code>s in <code>.button-group</code> with <code>role=&quot;group&quot;</code> and an <code>aria-label</code>. Outer corners round, inner corners square, adjacent borders dedupe into a single seam.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/button-group-0-0.html" title="Button group — Basic 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;button-group&quot; role=&quot;group&quot; aria-label=&quot;Basic example&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;button button--primary&quot;&gt;Left&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;button button--primary&quot;&gt;Middle&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;button button--primary&quot;&gt;Right&lt;/button&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Outline</h2></header>
+  <p class="text-muted-foreground">Outline members work the same way, with adjacent borders deduping at the seam.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/button-group-1-0.html" title="Button group — Outline 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;button-group&quot; role=&quot;group&quot; aria-label=&quot;Outline example&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot;&gt;Left&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot;&gt;Middle&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot;&gt;Right&lt;/button&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Mixed</h2></header>
+  <p class="text-muted-foreground">A loud action paired with a quiet alternative, locked together as one chip.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/button-group-2-0.html" title="Button group — Mixed 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;button-group&quot; role=&quot;group&quot; aria-label=&quot;Mixed example&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;button button--primary&quot;&gt;Publish&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot;&gt;Save draft&lt;/button&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Sizes</h2></header>
+  <p class="text-muted-foreground">Add <code>.button-group--sm</code> or <code>.button-group--lg</code> on the wrapper. The modifier retunes the child <code>--button-*</code> vars so every member scales together.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/button-group-3-0.html" title="Button group — Sizes 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col gap-2 items-start&quot;&gt;
+  &lt;div class=&quot;button-group button-group--sm&quot; role=&quot;group&quot; aria-label=&quot;Small&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot;&gt;Left&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot;&gt;Middle&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot;&gt;Right&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;button-group&quot; role=&quot;group&quot; aria-label=&quot;Default&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot;&gt;Left&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot;&gt;Middle&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot;&gt;Right&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;button-group button-group--lg&quot; role=&quot;group&quot; aria-label=&quot;Large&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot;&gt;Left&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot;&gt;Middle&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot;&gt;Right&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">With icons</h2></header>
+  <p class="text-muted-foreground">Icons compose the same as in standalone buttons. <code>.button--icon-only</code> gives a square slot.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/button-group-4-0.html" title="Button group — With icons 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;button-group&quot; role=&quot;group&quot; aria-label=&quot;Format&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral button--icon-only&quot; aria-label=&quot;Cut&quot;&gt;&lt;i data-lucide=&quot;scissors&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral button--icon-only&quot; aria-label=&quot;Copy&quot;&gt;&lt;i data-lucide=&quot;copy&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral button--icon-only&quot; aria-label=&quot;Paste&quot;&gt;&lt;i data-lucide=&quot;clipboard&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Split button</h2></header>
+  <p class="text-muted-foreground">Pair a primary action with a caret-only trigger. The trigger reuses <code>.button--icon-only</code> with a chevron, so no split-specific class ships. (Menu attach behavior lands with the Menu component.)</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/button-group-5-0.html" title="Button group — Split button 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;button-group&quot; role=&quot;group&quot; aria-label=&quot;Save&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;button button--primary&quot;&gt;Save&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;button button--primary button--icon-only&quot; aria-label=&quot;More save options&quot; aria-haspopup=&quot;menu&quot; aria-expanded=&quot;false&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Vertical</h2></header>
+  <p class="text-muted-foreground">Swap <code>.button-group</code> for <code>.button-group--vertical</code> to stack the members. Outer corners round on the top and bottom instead of left and right.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/button-group-6-0.html" title="Button group — Vertical 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;button-group--vertical&quot; role=&quot;group&quot; aria-label=&quot;Vertical example&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;button button--primary&quot;&gt;Top&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;button button--primary&quot;&gt;Middle&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;button button--primary&quot;&gt;Bottom&lt;/button&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Toolbar</h2></header>
+  <p class="text-muted-foreground">Combine multiple groups under <code>.button-toolbar</code>. It carries a default gap between groups so they breathe without inline utility classes.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/button-group-7-0.html" title="Button group — Toolbar 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;button-toolbar&quot; role=&quot;toolbar&quot; aria-label=&quot;Toolbar with button groups&quot;&gt;
+  &lt;div class=&quot;button-group&quot; role=&quot;group&quot; aria-label=&quot;First group&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot;&gt;1&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot;&gt;2&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot;&gt;3&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;button-group&quot; role=&quot;group&quot; aria-label=&quot;Second group&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot;&gt;4&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral&quot;&gt;5&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Customization</h2></header>
+  <p class="text-muted-foreground">Two variables retune <code>.button-group</code> + <code>.button-toolbar</code>. Sizes retune the child <code>--button-*</code> vars in modifier scope, keeping the group free of per-size vars. To recolor a cluster, set <code>--button-bg</code> / <code>--button-tone</code> on the members themselves. Variable Use <code>--button-group-radius</code> Outer corner radius; inner corners stay square. The sm and lg variants reassign this <code>--button-toolbar-gap</code> Space between groups inside a <code>.button-toolbar</code></p>
+  
+  
+</section>
+</main>
+<footer class="site-footer">Stisla MCP · <a class="link" href="https://github.com/arifjsn/stisla-mcp">GitHub</a> · MIT</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

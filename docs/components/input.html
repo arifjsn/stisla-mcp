@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Input — Stisla MCP</title>
+<meta name="description" content="A text-like form field for any input.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("stisla-mcp-theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stisla/css@3/dist/stisla.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+@theme {
+  
+  --color-*: initial;
+
+  
+  --color-primary: oklch(0.573 0.1844 257.69);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-primary-emphasis: oklch(0.521 0.1844 257.69);
+  --color-success: oklch(0.536 0.1853 149.54);
+  --color-success-foreground: oklch(1 0 0);
+  --color-success-emphasis: oklch(0.484 0.1853 149.54);
+  --color-warning: oklch(0.7697 0.1645 70.61);
+  --color-warning-foreground: oklch(0.27 0 0);
+  --color-warning-emphasis: oklch(0.543 0.1645 70.61);
+  --color-danger: oklch(0.594 0.2229 26.82);
+  --color-danger-foreground: oklch(1 0 0);
+  --color-danger-emphasis: oklch(0.529 0.2229 26.82);
+  --color-info: oklch(0.55 0.148143 238.1044);
+  --color-info-foreground: oklch(1 0 0);
+  --color-info-emphasis: oklch(0.501 0.148143 238.1044);
+
+  
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.27 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-surface-2: oklch(0.98 0 0);
+  --color-surface-3: oklch(0.97 0 0);
+  --color-border: oklch(0.95 0 0);
+  --color-border-strong: oklch(0.93 0 0);
+  --color-muted-foreground: oklch(0.52 0 0);
+
+  
+  --color-overlay: oklch(0.155 0 0);
+  --color-overlay-foreground: oklch(0.98 0 0);
+
+  
+  --color-neutral: oklch(0.91 0 0);
+  --color-neutral-foreground: oklch(0.27 0 0); 
+
+  
+  --color-accent: oklch(0.96 0 0);
+  --color-accent-foreground: oklch(0.27 0 0);
+  --color-highlight: color-mix(in oklch, var(--color-primary) 12%, transparent);
+  --color-highlight-foreground: var(--color-primary-emphasis);
+
+  
+  --color-ring: var(--color-primary);
+
+  
+  
+  --radius: 1rem;
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+  --shadow-sm:
+    0 1px 2px 0 color-mix(in oklch, black 5%, transparent),
+    0 1px 3px 0 color-mix(in oklch, black 4%, transparent);
+  --shadow-md:
+    0 2px 6px -1px color-mix(in oklch, black 5%, transparent),
+    0 8px 16px -4px color-mix(in oklch, black 6%, transparent);
+  --shadow-lg:
+    0 4px 12px -2px color-mix(in oklch, black 6%, transparent),
+    0 16px 36px -8px color-mix(in oklch, black 9%, transparent);
+  --shadow-xl:
+    0 8px 24px -4px color-mix(in oklch, black 7%, transparent),
+    0 24px 56px -12px color-mix(in oklch, black 12%, transparent);
+
+  
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+
+  
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-overlay: 1030;
+  --z-index-modal: 1040;
+  --z-index-popover: 1050;
+  --z-index-toast: 1060;
+  --z-index-tooltip: 1070;
+
+  --transition-duration-fast: 120ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 320ms;
+}
+
+:root {
+  @variant dark {
+    --color-background: oklch(0.155 0 0);
+    --color-foreground: oklch(0.97 0 0);
+    --color-surface: oklch(0.18 0 0);
+    --color-surface-2: oklch(0.21 0 0);
+    --color-surface-3: oklch(0.23 0 0);
+    --color-border: oklch(0.25 0 0);
+    --color-border-strong: oklch(0.32 0 0);
+    --color-muted-foreground: oklch(0.72 0 0);
+    --color-neutral: oklch(0.27 0 0);
+    --color-neutral-foreground: oklch(0.97 0 0);
+    --color-accent: oklch(0.26 0 0);
+    --color-accent-foreground: oklch(0.97 0 0);
+    
+    --color-primary-emphasis: oklch(0.625 0.1844 257.69);
+    --color-success-emphasis: oklch(0.594 0.1853 149.54);
+    --color-warning-emphasis: oklch(0.663 0.1645 70.61);
+    --color-danger-emphasis: oklch(0.641 0.2229 26.82);
+    --color-info-emphasis: oklch(0.609 0.148143 238.1044);
+  }
+}
+
+
+:root {
+  --st-border-width: 1px;
+}
+
+
+@layer base {
+  body {
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+</style>
+<script src="https://unpkg.com/lucide@1.21.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stisla/vanilla@3/dist/stisla.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="min-h-screen">
+<header class="site-header">
+  <nav class="navbar navbar--block navbar--expand max-w-6xl mx-auto px-4 sm:px-6" aria-label="Main">
+    <a class="navbar__brand" href="../index.html"><i data-lucide="hexagon"></i><span>Stisla MCP</span></a>
+    <div class="navbar__menu flex items-center gap-1">
+      <ul class="navbar__nav">
+        <li><a class="navbar__button" href="../index.html#install">Install</a></li>
+        <li><a class="navbar__button" href="../index.html#tools">Tools</a></li>
+        <li><a class="navbar__button" href="../index.html#recipes">Recipes</a></li>
+        <li><a class="navbar__button" href="../components/index.html" data-state="active">Components</a></li>
+      </ul>
+      <button type="button" class="button button--sm button--ghost button--neutral button--icon-only" data-theme-toggle aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="button button--sm button--outline button--neutral" href="https://github.com/arifjsn/stisla-mcp" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+    </div>
+  </nav>
+</header>
+<main class="page max-w-4xl mx-auto p-4 sm:p-6">
+  <nav class="text-sm text-muted-foreground mb-4"><a class="link" href="index.html">← All components</a></nav>
+  <header class="page__header">
+    <div class="page__headline">
+      <h1 class="page__title">Input</h1>
+      <p class="page__description">A text-like form field for any input.</p>
+    </div>
+    <div class="page__action"><a class="button button--outline button--neutral button--sm" href="https://stisla.dev/docs/vanilla/input" target="_blank" rel="noopener">Official docs <i data-lucide="external-link"></i></a></div>
+  </header>
+  <section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Basic</h2></header>
+  <p class="text-muted-foreground">Add <code>.input</code> to any <code>&lt;input&gt;</code>. Pair with a <code>&lt;label&gt;</code> tied via <code>for</code>/<code>id</code>. The same shape extends to Select and Textarea so they line up in a form row.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/input-0-0.html" title="Input — Basic 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
+  &lt;label for=&quot;basicInput&quot; class=&quot;field__label&quot;&gt;Email&lt;/label&gt;
+  &lt;input type=&quot;email&quot; class=&quot;input&quot; id=&quot;basicInput&quot; placeholder=&quot;you@example.com&quot; /&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Sizes</h2></header>
+  <p class="text-muted-foreground">Three sizes match the button scale. Add <code>.input--sm</code> or <code>.input--lg</code>.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/input-1-0.html" title="Input — Sizes 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;input type=&quot;text&quot; class=&quot;input input--sm max-w-sm&quot; placeholder=&quot;Small&quot; /&gt;
+&lt;input type=&quot;text&quot; class=&quot;input max-w-sm&quot; placeholder=&quot;Default&quot; /&gt;
+&lt;input type=&quot;text&quot; class=&quot;input input--lg max-w-sm&quot; placeholder=&quot;Large&quot; /&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Input types</h2></header>
+  <p class="text-muted-foreground">The class applies to every text-like input: <code>text</code>, <code>email</code>, <code>password</code>, <code>number</code>, <code>search</code>, <code>tel</code>, <code>url</code>, <code>date</code>, <code>time</code>.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/input-2-0.html" title="Input — Input types 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;input type=&quot;email&quot; class=&quot;input max-w-sm&quot; placeholder=&quot;email&quot; /&gt;
+&lt;input type=&quot;password&quot; class=&quot;input max-w-sm&quot; placeholder=&quot;password&quot; value=&quot;hunter2&quot; /&gt;
+&lt;input type=&quot;number&quot; class=&quot;input max-w-sm&quot; placeholder=&quot;number&quot; /&gt;
+&lt;input type=&quot;search&quot; class=&quot;input max-w-sm&quot; placeholder=&quot;search&quot; /&gt;
+&lt;input type=&quot;date&quot; class=&quot;input max-w-sm&quot; /&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Helper text</h2></header>
+  <p class="text-muted-foreground">Use <code>.field__description</code> below the input for short hints. Wire it to the input with <code>aria-describedby</code> so screen readers announce it.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/input-3-0.html" title="Input — Helper text 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
+  &lt;label for=&quot;pwdInput&quot; class=&quot;field__label&quot;&gt;Password&lt;/label&gt;
+  &lt;input type=&quot;password&quot; class=&quot;input&quot; id=&quot;pwdInput&quot; aria-describedby=&quot;pwdHelp&quot; /&gt;
+  &lt;div id=&quot;pwdHelp&quot; class=&quot;field__description&quot;&gt;At least 8 characters, one number.&lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Browser validation</h2></header>
+  <p class="text-muted-foreground">Pair native constraint attributes (<code>required</code>, <code>type=&quot;email&quot;</code>, <code>pattern</code>) with the <code>:user-invalid</code> pseudo. The browser fires it after the user interacts, and clears it the moment the value satisfies the constraints.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/input-4-0.html" title="Input — Browser validation 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;form class=&quot;flex flex-col gap-3 max-w-96&quot; onsubmit=&quot;event.preventDefault()&quot;&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label for=&quot;reqEmail&quot; class=&quot;field__label&quot;&gt;Email&lt;/label&gt;
+    &lt;input type=&quot;email&quot; class=&quot;input&quot; id=&quot;reqEmail&quot; required placeholder=&quot;you@example.com&quot; /&gt;
+    &lt;div class=&quot;field__description&quot;&gt;Submit to trigger &lt;code&gt;:user-invalid&lt;/code&gt;. A valid email clears the red.&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;submit&quot; class=&quot;button button--primary&quot;&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Server validation</h2></header>
+  <p class="text-muted-foreground">Set <code>aria-invalid=&quot;true&quot;</code> from your form library. The attribute is sticky; Stisla just paints while it&#39;s present. Pair with a <code>.field__error</code> tied via <code>aria-describedby</code>.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/input-5-0.html" title="Input — Server validation 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
+  &lt;label for=&quot;srvEmail&quot; class=&quot;field__label&quot;&gt;Email&lt;/label&gt;
+  &lt;input type=&quot;email&quot; class=&quot;input&quot; id=&quot;srvEmail&quot; value=&quot;not-an-email&quot; aria-invalid=&quot;true&quot; aria-describedby=&quot;srvEmailError&quot; /&gt;
+  &lt;div id=&quot;srvEmailError&quot; class=&quot;field__error&quot;&gt;Please enter a valid email address.&lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Disabled and readonly</h2></header>
+  <p class="text-muted-foreground"><code>disabled</code> blocks interaction and dims the field. <code>readonly</code> keeps the value selectable for copy but rejects edits; the bg shifts a tier to signal it.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/input-6-0.html" title="Input — Disabled and readonly 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;input type=&quot;text&quot; class=&quot;input max-w-sm&quot; value=&quot;Disabled&quot; disabled /&gt;
+&lt;input type=&quot;text&quot; class=&quot;input max-w-sm&quot; value=&quot;Readonly&quot; readonly /&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Plain text</h2></header>
+  <p class="text-muted-foreground">Swap <code>.input</code> for <code>.input--seamless</code> to render a readonly value as bare text: no border, no background, but still aligned with neighboring inputs. Pair with <code>readonly</code>.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/input-7-0.html" title="Input — Plain text 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
+  &lt;label for=&quot;plainEmail&quot; class=&quot;field__label&quot;&gt;Email&lt;/label&gt;
+  &lt;input type=&quot;email&quot; readonly class=&quot;input--seamless&quot; id=&quot;plainEmail&quot; value=&quot;you@example.com&quot; /&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Color picker</h2></header>
+  <p class="text-muted-foreground">Add <code>.input</code> to any <code>&lt;input type=&quot;color&quot;&gt;</code> . The type selector handles the shape, no modifier needed: the field collapses to a swatch and the native chip wears the field&#39;s inner radius.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/input-8-0.html" title="Input — Color picker 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
+  &lt;label for=&quot;brandColor&quot; class=&quot;field__label&quot;&gt;Brand&lt;/label&gt;
+  &lt;input type=&quot;color&quot; class=&quot;input&quot; id=&quot;brandColor&quot; value=&quot;#3b82f6&quot; /&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">File input</h2></header>
+  <p class="text-muted-foreground">The same class styles <code>type=&quot;file&quot;</code>. The selector button sits as a small inset chip inside the field and the filename trails after it.</p>
+  <div class="demo-block">
+  <iframe class="demo-frame" src="../demos/input-9-0.html" title="Input — File input 1" loading="lazy"></iframe>
+  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
+  &lt;label for=&quot;fileInput&quot; class=&quot;field__label&quot;&gt;Upload&lt;/label&gt;
+  &lt;input type=&quot;file&quot; class=&quot;input&quot; id=&quot;fileInput&quot; /&gt;
+&lt;/div&gt;</code></pre></details>
+</div>
+  
+</section>
+<section class="page__section mt-8">
+  <header class="page__section-header"><h2 class="page__section-title">Customization</h2></header>
+  <p class="text-muted-foreground">These variables retune <code>.input</code> without touching component CSS. Override on the field, a parent scope, or <code>:root</code>. The same surface appears on <code>.select</code> and <code>.textarea</code> under their own prefix, so each field component tunes independently. On touch devices (<code>@media (pointer: coarse)</code>) <code>--input-font-size</code> is bumped to <code>1rem</code> so iOS Safari doesn&#39;t zoom on focus. Variable Use <code>--input-radius</code> Corner radius; the sm and lg variants reassign this <code>--input-height</code> Single-line height; the sm and lg variants reassign this <code>--input-padding-inline</code> Horizontal padding; the sm and lg variants reassign this <code>--input-padding-block</code> Vertical padding; defaults to <code>0</code> since the fixed height owns the rhythm <code>--input-font-size</code> Text size; the sm and lg variants reassign this <code>--input-bg</code> Background; <code>readonly</code> shifts a tier <code>--input-color</code> Text color <code>--input-border-width</code> Border thickness <code>--input-border-color</code> Border color; validation hooks flip this to the danger token <code>--input-placeholder</code> Placeholder text color</p>
+  
+  
+</section>
+</main>
+<footer class="site-footer">Stisla MCP · <a class="link" href="https://github.com/arifjsn/stisla-mcp">GitHub</a> · MIT</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
