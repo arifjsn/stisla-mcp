@@ -1,0 +1,356 @@
+#!/usr/bin/env node
+// Stisla MCP server — exposes Stisla v3 component docs, HTML examples, CSS source,
+// design tokens, guides and the Meridian template to AI models over stdio.
+import fs from "node:fs";
+import path from "node:path";
+import { Server } from "@modelcontextprotocol/sdk/server/index.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
+
+const DIR = path.dirname(new URL(import.meta.url).pathname);
+const REPO = path.join(DIR, "repo");
+const TEMPLATE_DIR = path.join(REPO, "templates/meridian/html");
+const data = JSON.parse(fs.readFileSync(path.join(DIR, "data.json"), "utf8"));
+
+const norm = (s = "") => String(s).toLowerCase().trim().replace(/^\./, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
+const ALIASES = {
+  "btn": "button", "buttons": "button", "btn-group": "button-group", "buttongroup": "button-group",
+  "inputgroup": "input-group", "icongroup": "icon-box", "iconbox": "icon-box",
+  "avatargroup": "avatar-group", "empty-state": "empty-state", "emptystate": "empty-state",
+  "listgroup": "list-group", "scrollarea": "scroll-area", "togglegroup": "toggle-group",
+  "switch": "switch", "select": "select", "toast": "toast", "modal": "dialog",
+};
+
+function findComponent(name) {
+  if (!name) return null;
+  let key = norm(name);
+  if (key.startsWith("stisla-")) key = key.slice(7);
+  key = ALIASES[key] || key;
+  if (data.components[key]) return key;
+  const slugs = Object.keys(data.components);
+  // singular/plural or partial
+  const cand = slugs.find((s) => s === key.replace(/s$/, "")) || slugs.find((s) => s.includes(key) || key.includes(s));
+  return cand || null;
+}
+
+function findGuide(name) {
+  if (!name) return null;
+  let key = norm(name).replace(/^guide-/, "");
+  const keys = Object.keys(data.guides);
+  if (data.guides[key]) return key;
+  if (data.guides["guide:" + key]) return "guide:" + key;
+  const cand = keys.find((k) => k.replace(/^guide:/, "") === key) || keys.find((k) => k.includes(key) || key.includes(k));
+  return cand || null;
+}
+
+function codeBlock(code, lang = "html") {
+  return "```" + (lang || "") + "\n" + code + "\n```";
+}
+
+function renderDoc(doc, sourceLabel, urlSlug) {
+  const out = [`# ${doc.title || sourceLabel}`];
+  if (doc.lead) out.push("", doc.lead);
+  if (urlSlug) out.push("", `Docs: https://stisla.dev/docs/vanilla/${urlSlug}`);
+  for (const sec of doc.sections || []) {
+    if (!sec.title && !sec.prose && !(sec.examples || []).length && !(sec.code || []).length) continue;
+    out.push("", `## ${sec.title || "Example"}`);
+    if (sec.prose) out.push("", sec.prose);
+    for (const ex of sec.examples || []) out.push("", codeBlock(ex, "html"));
+    for (const c of sec.code || []) {
+      const label = c.title ? `**${c.title}**` : "";
+      if (label) out.push("", label);
+      out.push("", codeBlock(c.code, c.lang || "html"));
+    }
+  }
+  return out.join("\n").trim();
+}
+
+function getComponent(name, includeCss, includeJs) {
+  const slug = findComponent(name);
+  if (!slug) {
+    return `Component "${name}" not found. Available: ${Object.keys(data.components).join(", ")}`;
+  }
+  const doc = data.components[slug];
+  const parts = [renderDoc(doc, slug, slug)];
+  if (doc.classesUsed?.length) parts.push("", "## Classes used in docs examples", doc.classesUsed.map((c) => "`" + c + "`").join(", "));
+  const css = data.componentCss[slug] || [];
+  if (css.length) parts.push("", `CSS source files: ${css.map((f) => f.file).join(", ")} (use stisla_get_css with name "${slug}" to read them)`);
+  const js = data.jsRuntime[slug];
+  if (js) {
+    parts.push("", `Vanilla JS runtime: packages/vanilla/src/components/${slug}.js` + (js.dataAttrs?.length ? ` — data attributes: ${js.dataAttrs.map((a) => "`" + a + "`").join(", ")}` : ""));
+  }
+  if (includeCss && css.length) {
+    parts.push("", "## CSS source");
+    for (const f of css) parts.push("", `### ${f.file}`, codeBlock(f.css, "css"));
+  }
+  if (includeJs && js) parts.push("", `## JS source (${js.file})`, codeBlock(js.code, "js"));
+  return parts.join("\n");
+}
+
+function classRules(cls) {
+  const c = String(cls || "").replace(/^\./, "").trim();
+  if (!c) return [];
+  const re = new RegExp("\\." + c.replace(/[-/\\^$*+?.()|[\]{}]/g, "\\$&") + "(?![\\w-])");
+  const hits = [];
+  for (const [comp, arr] of Object.entries(data.componentCss)) {
+    for (const f of arr) {
+      const css = f.css.replace(/\/\*[\s\S]*?\*\//g, "");
+      const blockRe = /([^{}]+)\{([^{}]*)\}/g;
+      let m;
+      while ((m = blockRe.exec(css))) {
+        const sel = m[1].trim().replace(/\s+/g, " ");
+        if (sel && re.test(sel)) hits.push({ component: comp, file: f.file, selector: sel, body: m[2].trim() });
+      }
+    }
+  }
+  return hits;
+}
+
+function findClass(raw) {
+  const c = String(raw || "").replace(/^\./, "").trim();
+  if (!c) return null;
+  if (data.classes[c]) return c;
+  const k = norm(c);
+  return Object.keys(data.classes).find((name) => norm(name) === k) || null;
+}
+
+function getCss(target, kind) {
+  const raw = String(target || "").trim();
+  if (!raw) return "Provide a component name (e.g. badge), class (e.g. badge--soft), or 'tokens'.";
+  const key = norm(raw);
+  if (["tokens", "theme", "variables", "css-variables"].includes(key)) return getTokens();
+  const cls = findClass(raw);
+  if (kind === "class" || (!data.componentCss[key] && cls) || raw.startsWith(".")) {
+    const cname = cls || raw.replace(/^\./, "");
+    const rules = classRules(cname);
+    if (!rules.length) return `No CSS rules found for class ".${cname}". Try stisla_search to find the class or component.`;
+    const out = [`# CSS rules for .${cname}`];
+    for (const r of rules.slice(0, 40)) out.push("", `### ${r.selector}  (${r.file})`, codeBlock(r.body, "css"));
+    if (rules.length > 40) out.push("", `… ${rules.length - 40} more rules`);
+    return out.join("\n");
+  }
+  const slug = kind === "component" ? (data.componentCss[key] ? key : findComponent(raw)) : (data.componentCss[key] ? key : findComponent(raw));
+  const files = data.componentCss[slug];
+  if (!files?.length) {
+    if (cls) return getCss(cls, "class");
+    return `Component "${raw}" not found. Available components: ${Object.keys(data.componentCss).join(", ")}`;
+  }
+  const out = [`# CSS source — ${slug}`];
+  for (const f of files) out.push("", `## ${f.file}`, codeBlock(f.css, "css"));
+  return out.join("\n");
+}
+
+function getTokens() {
+  const out = ["# Stisla design tokens (theme.css)", "", "The token layer is Tailwind v4 `@theme` CSS variables (colors, type, radius, shadow, spacing). Components reference these vars directly. Override tokens on `:root` / a wrapper, or switch dark mode.", ""];
+  const decls = [...data.themeCss.matchAll(/(--[a-z0-9-]+)\s*:\s*([^;]+);/gi)].map((m) => `${m[1]}: ${m[2].trim()}`);
+  out.push("## Variables", ...decls.map((d) => "- `" + d + "`"));
+  out.push("", "## theme.css source", codeBlock(data.themeCss, "css"));
+  return out.join("\n");
+}
+
+function searchAll(query, limit = 12) {
+  const terms = String(query || "").toLowerCase().split(/\s+/).filter(Boolean).slice(0, 8);
+  if (!terms.length) return "Provide a search query.";
+  const hits = [];
+  const add = (score, type, loc, text) => { if (score > 0) hits.push({ score, type, loc, text }); };
+  const scoreText = (hay) => {
+    const h = hay.toLowerCase();
+    let n = 0;
+    for (const t of terms) if (h.includes(t)) n++;
+    return n;
+  };
+  for (const [slug, doc] of Object.entries(data.components)) {
+    const full = [slug, doc.title, doc.lead, ...doc.sections.map((s) => s.title + " " + s.prose), ...doc.sections.flatMap((s) => s.examples), ...(doc.classesUsed || [])].join("\n");
+    const sc = scoreText(full) * 2 + (terms.some((t) => norm(slug).includes(t) || (doc.title || "").toLowerCase().includes(t)) ? 4 : 0);
+    if (sc > 0) {
+      const idx = Math.max(0, full.toLowerCase().indexOf(terms.find((t) => full.toLowerCase().includes(t)) || ""));
+      add(sc, "component", slug, full.slice(Math.max(0, idx - 80), idx + 240).replace(/\s+/g, " "));
+    }
+  }
+  for (const [g, doc] of Object.entries(data.guides)) {
+    const full = [g, doc.title, doc.lead, ...doc.sections.map((s) => s.title + " " + s.prose + " " + s.code.map((c) => c.code).join(" "))].join("\n");
+    const sc = scoreText(full);
+    if (sc > 0) add(sc, "guide", g, full.slice(0, 260).replace(/\s+/g, " "));
+  }
+  for (const [cls, comps] of Object.entries(data.classes)) {
+    const sc = scoreText(cls);
+    if (sc > 0) add(sc + 1, "class", "." + cls, "used by component(s): " + comps.join(", "));
+  }
+  for (const f of data.templateFiles) {
+    const sc = scoreText(f.path);
+    if (sc > 0) add(sc, "template-file", f.path, `${f.size} bytes`);
+  }
+  for (const [name, js] of Object.entries(data.jsRuntime)) {
+    const sc = scoreText(name + " " + (js.dataAttrs || []).join(" "));
+    if (sc > 0) add(sc, "js-runtime", name, js.file + (js.dataAttrs?.length ? " — " + js.dataAttrs.join(", ") : ""));
+  }
+  hits.sort((a, b) => b.score - a.score || a.loc.localeCompare(b.loc));
+  if (!hits.length) return `No results for "${query}".`;
+  return hits.slice(0, limit).map((h) => `- [${h.type}] ${h.loc} — ${h.text}`).join("\n");
+}
+
+function templateList(query, prefix) {
+  const q = String(query || "").toLowerCase();
+  const p = String(prefix || "").toLowerCase();
+  const files = data.templateFiles.filter((f) => (!q || f.path.toLowerCase().includes(q)) && (!p || f.path.toLowerCase().startsWith(p)));
+  const out = [`# Meridian template files (templates/meridian/html, ${files.length} shown / ${data.templateFiles.length} total)`];
+  if (data.templateReadme) out.push("", data.templateReadme.slice(0, 2500));
+  out.push("", "## Files", ...files.map((f) => `- ${f.path} (${f.size}B)`));
+  out.push("", 'Read a file with stisla_get_template_file {"path":"pages/login.njk"}.');
+  return out.join("\n");
+}
+
+function getTemplateFile(p) {
+  let rel = String(p || "").replace(/\\/g, "/").replace(/^\/+/, "");
+  rel = rel.replace(/^templates\/meridian\/html\//, "").replace(/^meridian\/html\//, "").replace(/^meridian\//, "");
+  const target = path.resolve(TEMPLATE_DIR, rel);
+  if (!target.startsWith(TEMPLATE_DIR + path.sep)) return "Invalid path (must be inside templates/meridian/html).";
+  if (!fs.existsSync(target)) {
+    const near = data.templateFiles.filter((f) => f.path.includes(path.basename(rel).replace(/\.[^.]+$/, "")) || rel.includes(path.basename(f.path).replace(/\.[^.]+$/, ""))).slice(0, 10).map((f) => f.path);
+    return `File "${rel}" not found in template. Nearby: ${near.join(", ") || "use stisla_list_template_files"}`;
+  }
+  const ext = path.extname(target).toLowerCase();
+  if ([".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".woff", ".woff2", ".ttf"].includes(ext)) return `Binary asset: templates/meridian/html/${rel} (${fs.statSync(target).size} bytes)`;
+  return `# templates/meridian/html/${rel}\n\n` + codeBlock(fs.readFileSync(target, "utf8"), ext.slice(1) || "text");
+}
+
+function getGuide(name) {
+  const slug = findGuide(name);
+  if (!slug) return `Guide "${name}" not found. Available guides: ${Object.keys(data.guides).join(", ")}`;
+  const doc = data.guides[slug];
+  const clean = slug.replace(/^guide:/, "");
+  const url = slug.startsWith("guide:") ? `https://stisla.dev/docs/${clean}` : `https://stisla.dev/docs/vanilla/${slug}`;
+  return renderDoc(doc, slug, slug.startsWith("guide:") ? null : slug) + `\n\nDocs: ${url}`;
+}
+
+function getInstall(flavor) {
+  const f = norm(flavor || "html");
+  const inst = data.guides.installation;
+  const secCdn = inst?.sections.find((s) => /cdn/i.test(s.title));
+  const secNpm = inst?.sections.find((s) => /package/i.test(s.title));
+  const out = [];
+  if (["html", "cdn", "static", "plain", ""].includes(f) || !f) {
+    const code = secCdn?.code?.[0]?.code;
+    out.push("# HTML / CDN install", code ? codeBlock(code, "html") : "See stisla_get_guide installation.", "", "Notes: runtime auto-inits any data-stisla-* markup already on the page and exposes window.Stisla. `@3` tag tracks latest 3.x; pin exact version for reproducible builds. Pair @stisla/css with @stisla/vanilla at matching version.");
+  } else if (["npm", "package", "bundler", "vite", "vanilla"].includes(f)) {
+    out.push("# npm install (vanilla / Vite / plain JS)");
+    if (secNpm?.prose) out.push("", secNpm.prose);
+    for (const c of secNpm?.code || []) out.push("", c.title ? `**${c.title}**` : "", codeBlock(c.code, c.lang || "js"));
+    out.push("", "Minimal steps: `npm install @stisla/css @stisla/vanilla` → import `@stisla/css` and `@stisla/vanilla` (or import individual `@stisla/vanilla/components/<name>.js` and register yourself). Want a subset/own Tailwind build: use `@stisla/style` (`theme.css` + component CSS).");
+  } else if (["react", "jsx"].includes(f) || ["vue", "nuxt"].includes(f)) {
+    out.push(`# ${f} — package status`, "", "`@stisla/react` is private and example-only (thin Base UI wrappers for button + sidebar; not published). `@stisla/vue` is a placeholder (not published).", "", "Use the framework-agnostic CSS + vanilla runtime instead: `npm install @stisla/css @stisla/vanilla`, then `import \"@stisla/css\"; import \"@stisla/vanilla\";` and render Stisla markup (see stisla_get_component). Or compile from `@stisla/style`. For the Meridian admin template, copy markup from pages/partials via stisla_list_template_files.");
+  } else {
+    out.push(`Unknown flavor "${flavor}". Use html | npm | react | vue.`);
+  }
+  return out.join("\n");
+}
+
+const TOOLS = [
+  {
+    name: "stisla_list_components",
+    description: "List Stisla v3 components (badge, button, dialog, table, toast, sidebar, ...) with a one-line summary. Optional query filters by name/keyword.",
+    inputSchema: { type: "object", properties: { query: { type: "string", description: "Optional name/keyword filter" } } },
+  },
+  {
+    name: "stisla_get_component",
+    description: "Get full Stisla docs for one component: variants/prose rules, exact copy-paste HTML markup examples, JS code samples, classes used, CSS/JS source paths. Use this before writing Stisla markup.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        name: { type: "string", description: "Component name/slug, e.g. badge, button-group, dialog, toast, table" },
+        include_css: { type: "boolean", description: "Include the component's CSS source" },
+        include_js: { type: "boolean", description: "Include the component's vanilla JS runtime source" },
+      },
+      required: ["name"],
+    },
+  },
+  {
+    name: "stisla_get_css",
+    description: "Read CSS source: a component's CSS files (e.g. badge), the rules for a CSS class (e.g. badge--soft or .button--primary), or 'tokens' for the theme/design-token variables.",
+    inputSchema: { type: "object", properties: { target: { type: "string", description: "Component name, class name (with or without leading dot), or 'tokens'" }, kind: { type: "string", enum: ["auto", "component", "class"], default: "auto" } }, required: ["target"] },
+  },
+  {
+    name: "stisla_get_tokens",
+    description: "List Stisla design tokens (colors, radius, spacing, type, shadow CSS variables) and the theme.css source used to theme/dark-mode the library.",
+    inputSchema: { type: "object", properties: {} },
+  },
+  {
+    name: "stisla_get_guide",
+    description: "Read Stisla guides: installation, javascript (data-stisla runtime), styling, theming, utilities, optimization, introduction, architecture, composition, specification, why-stisla, contributing.",
+    inputSchema: { type: "object", properties: { name: { type: "string", description: "Guide name, e.g. installation, theming, javascript" } }, required: ["name"] },
+  },
+  {
+    name: "stisla_search",
+    description: "Search Stisla components, docs prose, HTML examples, CSS classes, guides and Meridian template files by keywords.",
+    inputSchema: { type: "object", properties: { query: { type: "string" }, limit: { type: "integer", default: 12 } }, required: ["query"] },
+  },
+  {
+    name: "stisla_get_install",
+    description: "Get accurate install snippets for Stisla: CDN (plain HTML) or npm, plus status of React/Vue packages.",
+    inputSchema: { type: "object", properties: { flavor: { type: "string", enum: ["html", "npm", "react", "vue"], default: "html" } } },
+  },
+  {
+    name: "stisla_list_template_files",
+    description: "List files in the Meridian admin template (pages, partials, layouts, CSS, JS) shipped in the Stisla repo; includes README notes (icons/licensing).",
+    inputSchema: { type: "object", properties: { query: { type: "string" }, prefix: { type: "string" } } },
+  },
+  {
+    name: "stisla_get_template_file",
+    description: "Read one file from the Meridian template (e.g. pages/login.njk, pages/index.njk, layouts/app.njk, _partials/_sidebar.njk, assets/css/app.css, assets/js/app-shell.js).",
+    inputSchema: { type: "object", properties: { path: { type: "string", description: "Relative path inside templates/meridian/html" } }, required: ["path"] },
+  },
+];
+
+const server = new Server(
+  { name: "stisla-mcp", version: "1.0.0" },
+  {
+    capabilities: { tools: {} },
+    instructions:
+      "Stisla v3 design system knowledge base (github.com/arifjsn/stisla, docs at stisla.dev). " +
+      "Workflow: stisla_search / stisla_list_components → stisla_get_component for exact markup and variants → " +
+      "stisla_get_css / stisla_get_tokens for styling and theming → stisla_get_guide for installation/runtime rules. " +
+      "Markup uses plain classes (.button .button--primary .badge .badge--soft); interactive components use data-stisla-* attributes " +
+      "with the @stisla/vanilla runtime (auto-init). For admin pages, reuse the Meridian template files instead of inventing layout.",
+  },
+);
+
+server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools: TOOLS }));
+
+server.setRequestHandler(CallToolRequestSchema, async (req) => {
+  const { name, arguments: args = {} } = req.params;
+  try {
+    let text = "";
+    if (name === "stisla_list_components") {
+      const q = norm(args.query || "");
+      const rows = Object.entries(data.components).filter(([slug, d]) => !q || norm(slug).includes(q) || norm(d.title).includes(q) || norm(d.lead).includes(q));
+      text = rows.length
+        ? rows.map(([slug, d]) => `- ${slug} — ${d.title}: ${d.lead}`).join("\n")
+        : `No components match "${args.query}". Available: ${Object.keys(data.components).join(", ")}`;
+    } else if (name === "stisla_get_component") {
+      text = getComponent(args.name, !!args.include_css, !!args.include_js);
+    } else if (name === "stisla_get_css") {
+      text = getCss(args.target, args.kind || "auto");
+    } else if (name === "stisla_get_tokens") {
+      text = getTokens();
+    } else if (name === "stisla_get_guide") {
+      text = getGuide(args.name);
+    } else if (name === "stisla_search") {
+      text = searchAll(args.query, Math.min(Number(args.limit) || 12, 30));
+    } else if (name === "stisla_get_install") {
+      text = getInstall(args.flavor);
+    } else if (name === "stisla_list_template_files") {
+      text = templateList(args.query, args.prefix);
+    } else if (name === "stisla_get_template_file") {
+      text = getTemplateFile(args.path);
+    } else {
+      return { content: [{ type: "text", text: `Unknown tool: ${name}` }], isError: true };
+    }
+    return { content: [{ type: "text", text }] };
+  } catch (err) {
+    return { content: [{ type: "text", text: `Error: ${err?.message || err}` }], isError: true };
+  }
+});
+
+const transport = new StdioServerTransport();
+await server.connect(transport);

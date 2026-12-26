@@ -1,0 +1,43 @@
+{
+  "name": "stisla-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for Stisla v3 — components, HTML examples, CSS rules, design tokens, guides, and the Meridian admin template.",
+  "type": "module",
+  "main": "server.mjs",
+  "bin": {
+    "stisla-mcp": "server.mjs"
+  },
+  "files": [
+    "server.mjs",
+    "build-data.mjs",
+    "sync.sh",
+    "data.json",
+    "repo",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test-client.mjs",
+    "sync": "sh sync.sh"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "modelcontextprotocol",
+    "stisla",
+    "design-system",
+    "ui",
+    "components"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arifjsn/stisla-mcp.git"
+  },
+  "homepage": "https://github.com/arifjsn/stisla-mcp#readme"
+}
