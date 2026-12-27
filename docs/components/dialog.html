@@ -192,7 +192,7 @@
   <p class="text-muted-foreground">The <code>.dialog</code> root holds a <code>.dialog__backdrop</code> and a <code>.dialog__panel</code> wrapping the visible <code>.dialog__content</code> (header, body, footer, and a floating close chip). Open and close, focus trapping, scroll lock, and the static-backdrop shake come from the <code>@stisla/vanilla</code> layer: put <code>data-stisla-dialog</code> + an <code>id</code> on the root, point a <code>data-stisla-dialog-trigger=&quot;id&quot;</code> button at it, and mark the backdrop and any close controls with <code>data-stisla-dialog-dismiss</code>. A header titles the dialog, the body carries the message, and the footer trails its actions. The close chip floats over the top-trailing corner. Add <code>autofocus</code> to any control inside the panel to land focus there on open. The demos below are live, each contained to its own frame.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/dialog-0-0.html" title="Dialog — Basic 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button class=&quot;button button--primary&quot; data-stisla-dialog-trigger=&quot;dlg-basic&quot;&gt;Invite a teammate&lt;/button&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;button class=&quot;button button--primary&quot; data-stisla-dialog-trigger=&quot;dlg-basic&quot;&gt;Invite a teammate&lt;/button&gt;
 
 &lt;div class=&quot;dialog&quot; id=&quot;dlg-basic&quot; data-stisla-dialog aria-labelledby=&quot;dlg-basic-label&quot;&gt;
   &lt;div class=&quot;dialog__backdrop&quot; data-stisla-dialog-dismiss&gt;&lt;/div&gt;
@@ -230,7 +230,7 @@
   <p class="text-muted-foreground">Add <code>.dialog__panel--scrollable</code> so a long body scrolls while the header and footer stay pinned. The panel height is bounded to the viewport.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/dialog-2-0.html" title="Dialog — Scrollable body 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button class=&quot;button button--neutral&quot; data-stisla-dialog-trigger=&quot;dlg-scroll&quot;&gt;Review terms&lt;/button&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;button class=&quot;button button--neutral&quot; data-stisla-dialog-trigger=&quot;dlg-scroll&quot;&gt;Review terms&lt;/button&gt;
 
 &lt;div class=&quot;dialog&quot; id=&quot;dlg-scroll&quot; data-stisla-dialog&gt;
   &lt;div class=&quot;dialog__backdrop&quot; data-stisla-dialog-dismiss&gt;&lt;/div&gt;
@@ -263,7 +263,7 @@
   <p class="text-muted-foreground"><code>.dialog--fullscreen</code> drops the outer margin and corner radius so the panel takes the whole viewport, for immersive flows.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/dialog-3-0.html" title="Dialog — Fullscreen 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button class=&quot;button button--neutral&quot; data-stisla-dialog-trigger=&quot;dlg-full&quot;&gt;Compose&lt;/button&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;button class=&quot;button button--neutral&quot; data-stisla-dialog-trigger=&quot;dlg-full&quot;&gt;Compose&lt;/button&gt;
 
 &lt;div class=&quot;dialog dialog--fullscreen&quot; id=&quot;dlg-full&quot; data-stisla-dialog&gt;
   &lt;div class=&quot;dialog__backdrop&quot; data-stisla-dialog-dismiss&gt;&lt;/div&gt;
@@ -291,7 +291,7 @@
   <p class="text-muted-foreground">Width modifiers on the root swap the panel size: the default sits mid-scale, with <code>.dialog--sm</code>, <code>.dialog--lg</code>, <code>.dialog--xl</code>, and <code>.dialog--almost-fullscreen</code> (a breathing strip around an otherwise full-viewport panel).</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/dialog-4-0.html" title="Dialog — Sizes 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button class=&quot;button button--neutral button--outline&quot; data-stisla-dialog-trigger=&quot;dlg-sm&quot;&gt;Small&lt;/button&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;button class=&quot;button button--neutral button--outline&quot; data-stisla-dialog-trigger=&quot;dlg-sm&quot;&gt;Small&lt;/button&gt;
 &lt;button class=&quot;button button--neutral button--outline&quot; data-stisla-dialog-trigger=&quot;dlg-default&quot;&gt;Default&lt;/button&gt;
 &lt;button class=&quot;button button--neutral button--outline&quot; data-stisla-dialog-trigger=&quot;dlg-lg&quot;&gt;Large&lt;/button&gt;
 &lt;button class=&quot;button button--neutral button--outline&quot; data-stisla-dialog-trigger=&quot;dlg-xl&quot;&gt;Extra large&lt;/button&gt;
@@ -309,7 +309,7 @@ ${dlg(&quot;dlg-afs&quot;, &quot;dialog--almost-fullscreen&quot;, &quot;&quot;, 
   <p class="text-muted-foreground">The panel centers by default. <code>.dialog__panel--top</code> drops it in from above and <code>.dialog__panel--bottom</code> anchors it to the lower edge.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/dialog-5-0.html" title="Dialog — Positioning 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button class=&quot;button button--neutral button--outline&quot; data-stisla-dialog-trigger=&quot;dlg-top&quot;&gt;Top&lt;/button&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;button class=&quot;button button--neutral button--outline&quot; data-stisla-dialog-trigger=&quot;dlg-top&quot;&gt;Top&lt;/button&gt;
 &lt;button class=&quot;button button--neutral button--outline&quot; data-stisla-dialog-trigger=&quot;dlg-center&quot;&gt;Center&lt;/button&gt;
 &lt;button class=&quot;button button--neutral button--outline&quot; data-stisla-dialog-trigger=&quot;dlg-bottom&quot;&gt;Bottom&lt;/button&gt;
 
@@ -324,7 +324,7 @@ ${dlg(&quot;dlg-bottom&quot;, &quot;&quot;, &quot;dialog__panel--bottom&quot;, &
   <p class="text-muted-foreground">Set <code>data-stisla-dialog-backdrop=&quot;static&quot;</code> (with <code>data-stisla-dialog-keyboard=&quot;false&quot;</code> to also block ESC) for a deliberate dismiss: a backdrop click shakes the panel instead of closing. Explicit dismiss controls still close.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/dialog-6-0.html" title="Dialog — Static backdrop 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button class=&quot;button button--primary&quot; data-stisla-dialog-trigger=&quot;dlg-static&quot;&gt;Begin setup&lt;/button&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;button class=&quot;button button--primary&quot; data-stisla-dialog-trigger=&quot;dlg-static&quot;&gt;Begin setup&lt;/button&gt;
 
 &lt;div class=&quot;dialog&quot; id=&quot;dlg-static&quot; data-stisla-dialog data-stisla-dialog-backdrop=&quot;static&quot; data-stisla-dialog-keyboard=&quot;false&quot;&gt;
   &lt;div class=&quot;dialog__backdrop&quot; data-stisla-dialog-dismiss&gt;&lt;/div&gt;
@@ -347,7 +347,7 @@ ${dlg(&quot;dlg-bottom&quot;, &quot;&quot;, &quot;dialog__panel--bottom&quot;, &
   <p class="text-muted-foreground">The alert-dialog pattern for a destructive action: <code>role=&quot;alertdialog&quot;</code>, a tinted <code>.icon-box</code> for tone, a centered heading and description, and a Cancel / confirm pair. A small width keeps it focused.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/dialog-7-0.html" title="Dialog — Confirmation 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button class=&quot;button button--outline button--danger&quot; data-stisla-dialog-trigger=&quot;dlg-confirm&quot;&gt;Delete workspace&lt;/button&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;button class=&quot;button button--outline button--danger&quot; data-stisla-dialog-trigger=&quot;dlg-confirm&quot;&gt;Delete workspace&lt;/button&gt;
 
 &lt;div class=&quot;dialog dialog--sm&quot; id=&quot;dlg-confirm&quot; data-stisla-dialog role=&quot;alertdialog&quot; aria-labelledby=&quot;dlg-confirm-label&quot; aria-describedby=&quot;dlg-confirm-desc&quot;&gt;
   &lt;div class=&quot;dialog__backdrop&quot; data-stisla-dialog-dismiss&gt;&lt;/div&gt;
@@ -374,7 +374,7 @@ ${dlg(&quot;dlg-bottom&quot;, &quot;&quot;, &quot;dialog__panel--bottom&quot;, &
   <p class="text-muted-foreground">A celebratory end-of-flow state: the icon on top, the heading and description in the middle, and a single block button to the next step.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/dialog-8-0.html" title="Dialog — Success 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button class=&quot;button&quot; style=&quot;--button-tone: var(--color-success); --button-color: var(--color-success-foreground)&quot; data-stisla-dialog-trigger=&quot;dlg-success&quot;&gt;Submit order&lt;/button&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;button class=&quot;button&quot; style=&quot;--button-tone: var(--color-success); --button-color: var(--color-success-foreground)&quot; data-stisla-dialog-trigger=&quot;dlg-success&quot;&gt;Submit order&lt;/button&gt;
 
 &lt;div class=&quot;dialog dialog--sm&quot; id=&quot;dlg-success&quot; data-stisla-dialog aria-labelledby=&quot;dlg-success-label&quot;&gt;
   &lt;div class=&quot;dialog__backdrop&quot; data-stisla-dialog-dismiss&gt;&lt;/div&gt;
@@ -400,7 +400,7 @@ ${dlg(&quot;dlg-bottom&quot;, &quot;&quot;, &quot;dialog__panel--bottom&quot;, &
   <p class="text-muted-foreground">Drop the header when the leading row is media. The floating close still sits at the top-trailing corner and reads against the image.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/dialog-9-0.html" title="Dialog — Media hero 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button class=&quot;button button--primary&quot; data-stisla-dialog-trigger=&quot;dlg-hero&quot;&gt;What&#39;s new&lt;/button&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;button class=&quot;button button--primary&quot; data-stisla-dialog-trigger=&quot;dlg-hero&quot;&gt;What&#39;s new&lt;/button&gt;
 
 &lt;div class=&quot;dialog&quot; id=&quot;dlg-hero&quot; data-stisla-dialog aria-labelledby=&quot;dlg-hero-label&quot;&gt;
   &lt;div class=&quot;dialog__backdrop&quot; data-stisla-dialog-dismiss&gt;&lt;/div&gt;
@@ -423,7 +423,7 @@ ${dlg(&quot;dlg-bottom&quot;, &quot;&quot;, &quot;dialog__panel--bottom&quot;, &
   <p class="text-muted-foreground">Override the surface variables on a single dialog to turn it into a frame for media. The blurred backdrop and the floating close carry the affordance.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/dialog-10-0.html" title="Dialog — Lightbox 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;a class=&quot;inline-block cursor-zoom-in&quot; href=&quot;#&quot; data-stisla-dialog-trigger=&quot;dlg-lightbox&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;a class=&quot;inline-block cursor-zoom-in&quot; href=&quot;#&quot; data-stisla-dialog-trigger=&quot;dlg-lightbox&quot;&gt;
   &lt;img src=&quot;https://picsum.photos/seed/stisla-shot/480/320&quot; alt=&quot;Open image&quot; width=&quot;240&quot; height=&quot;160&quot; class=&quot;rounded-md object-cover&quot; /&gt;
 &lt;/a&gt;
 

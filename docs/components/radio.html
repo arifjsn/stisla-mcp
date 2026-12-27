@@ -192,7 +192,7 @@
   <p class="text-muted-foreground">Add <code>.radio</code> to the input. Wrap each input + label pair in <code>.field__item</code> inside a <code>.field</code>, and give every radio in the group a shared <code>name</code> so the browser handles single-selection.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/radio-0-0.html" title="Radio — Basic 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field w-auto max-w-96&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;field w-auto max-w-96&quot;&gt;
   &lt;div class=&quot;field__item&quot;&gt;
     &lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;defaultRadio&quot; id=&quot;defaultRadio1&quot; checked /&gt;
     &lt;label class=&quot;field__label&quot; for=&quot;defaultRadio1&quot;&gt;First option&lt;/label&gt;
@@ -214,7 +214,7 @@
   <p class="text-muted-foreground">Add <code>.field--inline</code> on the field root to lay items on one row with wrap.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/radio-1-0.html" title="Radio — Inline 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field field--inline w-auto&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;field field--inline w-auto&quot;&gt;
   &lt;div class=&quot;field__item&quot;&gt;
     &lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;inlineRadio&quot; id=&quot;inlineRadio1&quot; checked /&gt;
     &lt;label class=&quot;field__label&quot; for=&quot;inlineRadio1&quot;&gt;One&lt;/label&gt;
@@ -236,7 +236,7 @@
   <p class="text-muted-foreground">Add <code>.field__item--reverse</code> to flip the label to the start and the input to the end.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/radio-2-0.html" title="Radio — Reverse 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field w-auto max-w-96&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;field w-auto max-w-96&quot;&gt;
   &lt;div class=&quot;field__item field__item--reverse&quot;&gt;
     &lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;reverseRadio&quot; id=&quot;reverseRadio&quot; checked /&gt;
     &lt;label class=&quot;field__label&quot; for=&quot;reverseRadio&quot;&gt;Reversed radio&lt;/label&gt;
@@ -250,7 +250,7 @@
   <p class="text-muted-foreground">Add <code>disabled</code> to dim the input and its label, and block interaction.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/radio-3-0.html" title="Radio — Disabled 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field w-auto max-w-96&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;field w-auto max-w-96&quot;&gt;
   &lt;div class=&quot;field__item&quot;&gt;
     &lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;disabledRadio&quot; id=&quot;disabledRadio1&quot; disabled /&gt;
     &lt;label class=&quot;field__label&quot; for=&quot;disabledRadio1&quot;&gt;Disabled radio&lt;/label&gt;
@@ -268,7 +268,7 @@
   <p class="text-muted-foreground">Pair <code>required</code> on any radio in the group with <code>:user-invalid</code>. The browser fires it after a submit attempt, and clears it once any radio in the group is selected.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/radio-4-0.html" title="Radio — Browser validation 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;form class=&quot;flex flex-col gap-3 max-w-96&quot; onsubmit=&quot;event.preventDefault()&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;form class=&quot;flex flex-col gap-3 max-w-96&quot; onsubmit=&quot;event.preventDefault()&quot;&gt;
   &lt;div class=&quot;field&quot;&gt;
     &lt;div class=&quot;field__item&quot;&gt;
       &lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;reqPlan&quot; id=&quot;reqPlanBasic&quot; required /&gt;
@@ -289,7 +289,7 @@
   <p class="text-muted-foreground">Set <code>aria-invalid=&quot;true&quot;</code> from your form library. The attribute is sticky; Stisla just paints the red while it&#39;s present. The selected variant shows both signals at once.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/radio-5-0.html" title="Radio — Server validation 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field w-auto max-w-96&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;field w-auto max-w-96&quot;&gt;
   &lt;div class=&quot;field__item&quot;&gt;
     &lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;srvPlan&quot; id=&quot;srvPlanBasic&quot; aria-invalid=&quot;true&quot; /&gt;
     &lt;label class=&quot;field__label&quot; for=&quot;srvPlanBasic&quot;&gt;Basic plan&lt;/label&gt;
@@ -307,7 +307,7 @@
   <p class="text-muted-foreground">Drop the <code>.field__item</code> wrapper for a bare <code>.radio</code>. Always pair with an <code>aria-label</code>.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/radio-6-0.html" title="Radio — Without labels 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;bareRadio&quot; aria-label=&quot;Bare radio&quot; /&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;bareRadio&quot; aria-label=&quot;Bare radio&quot; /&gt;
 &lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;bareRadio&quot; aria-label=&quot;Bare radio, selected&quot; checked /&gt;</code></pre></details>
 </div>
   

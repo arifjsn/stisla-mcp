@@ -192,7 +192,7 @@
   <p class="text-muted-foreground">For the single portrait, sizes, and indicator, see Avatar. <code>.avatar-group</code> is purely visual stacking, and lets every member keep its own paint. Wrap two or more <code>.avatar</code> children in <code>.avatar-group</code>. Members overlap via a negative inline margin, and the group turns the per-avatar ring on so adjacent shapes read as separate objects.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/avatar-group-0-0.html" title="Avatar group — Basic 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;avatar-group&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;avatar-group&quot;&gt;
   &lt;span class=&quot;avatar avatar--circle&quot; data-status=&quot;loaded&quot;&gt;&lt;img class=&quot;avatar__image&quot; src=&quot;https://i.pravatar.cc/96?img=1&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;avatar__fallback&quot;&gt;A&lt;/span&gt;&lt;/span&gt;
   &lt;span class=&quot;avatar avatar--circle&quot; data-status=&quot;loaded&quot;&gt;&lt;img class=&quot;avatar__image&quot; src=&quot;https://i.pravatar.cc/96?img=2&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;avatar__fallback&quot;&gt;B&lt;/span&gt;&lt;/span&gt;
   &lt;span class=&quot;avatar avatar--circle&quot; data-status=&quot;loaded&quot;&gt;&lt;img class=&quot;avatar__image&quot; src=&quot;https://i.pravatar.cc/96?img=3&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;avatar__fallback&quot;&gt;C&lt;/span&gt;&lt;/span&gt;
@@ -206,7 +206,7 @@
   <p class="text-muted-foreground">The group is shape- and size-agnostic. Mix in any <code>.avatar</code> modifier (<code>--sm</code>, <code>--lg</code>, <code>--circle</code>) and the stack composes flat.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/avatar-group-1-0.html" title="Avatar group — Composition with avatar modifiers 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;avatar-group&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;avatar-group&quot;&gt;
   &lt;span class=&quot;avatar avatar--sm&quot; data-status=&quot;loaded&quot;&gt;&lt;img class=&quot;avatar__image&quot; src=&quot;https://i.pravatar.cc/96?img=11&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;avatar__fallback&quot;&gt;A&lt;/span&gt;&lt;/span&gt;
   &lt;span class=&quot;avatar avatar--sm&quot; data-status=&quot;loaded&quot;&gt;&lt;img class=&quot;avatar__image&quot; src=&quot;https://i.pravatar.cc/96?img=12&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;avatar__fallback&quot;&gt;B&lt;/span&gt;&lt;/span&gt;
   &lt;span class=&quot;avatar avatar--sm&quot; data-status=&quot;loaded&quot;&gt;&lt;img class=&quot;avatar__image&quot; src=&quot;https://i.pravatar.cc/96?img=13&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;avatar__fallback&quot;&gt;C&lt;/span&gt;&lt;/span&gt;
@@ -226,7 +226,7 @@
   <p class="text-muted-foreground">Add <code>.avatar-group__more</code> as the final child to summarize the rest. It&#39;s a regular <code>.avatar</code>, so size and shape modifiers compose; the modifier just retints the paint to read as &quot;more.&quot; Retint the tail to a brand color by overriding <code>--avatar-bg</code> / <code>--avatar-color</code> on the element. Same vars the base <code>.avatar</code> reads.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/avatar-group-2-0.html" title="Avatar group — Overflow tail 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;avatar-group&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;avatar-group&quot;&gt;
   &lt;span class=&quot;avatar avatar--circle&quot; data-status=&quot;loaded&quot;&gt;&lt;img class=&quot;avatar__image&quot; src=&quot;https://i.pravatar.cc/96?img=31&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;avatar__fallback&quot;&gt;A&lt;/span&gt;&lt;/span&gt;
   &lt;span class=&quot;avatar avatar--circle&quot; data-status=&quot;loaded&quot;&gt;&lt;img class=&quot;avatar__image&quot; src=&quot;https://i.pravatar.cc/96?img=32&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;avatar__fallback&quot;&gt;B&lt;/span&gt;&lt;/span&gt;
   &lt;span class=&quot;avatar avatar--circle avatar-group__more&quot;&gt;+12&lt;/span&gt;
@@ -234,7 +234,7 @@
 </div>
 <div class="demo-block">
   <iframe class="demo-frame" src="../demos/avatar-group-2-1.html" title="Avatar group — Overflow tail 2" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;avatar-group&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;avatar-group&quot;&gt;
   &lt;span class=&quot;avatar avatar--circle&quot; data-status=&quot;loaded&quot;&gt;&lt;img class=&quot;avatar__image&quot; src=&quot;https://i.pravatar.cc/96?img=41&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;avatar__fallback&quot;&gt;A&lt;/span&gt;&lt;/span&gt;
   &lt;span class=&quot;avatar avatar--circle&quot; data-status=&quot;loaded&quot;&gt;&lt;img class=&quot;avatar__image&quot; src=&quot;https://i.pravatar.cc/96?img=42&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;avatar__fallback&quot;&gt;B&lt;/span&gt;&lt;/span&gt;
   &lt;span class=&quot;avatar avatar--circle avatar-group__more&quot; style=&quot;--avatar-bg: var(--color-primary); --avatar-color: var(--color-primary-foreground);&quot;&gt;+9&lt;/span&gt;
@@ -247,7 +247,7 @@
   <p class="text-muted-foreground">Tighten or loosen the stack by overriding <code>--avatar-group-overlap</code> on the group — the negative inline margin per neighbor. Set it to zero for a non-overlapping strip with the ring still applied, or to half the avatar size for a tight stack.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/avatar-group-3-0.html" title="Avatar group — Overlap density 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;avatar-group&quot; style=&quot;--avatar-group-overlap: 1.25rem;&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;avatar-group&quot; style=&quot;--avatar-group-overlap: 1.25rem;&quot;&gt;
   &lt;span class=&quot;avatar avatar--circle&quot; data-status=&quot;loaded&quot;&gt;&lt;img class=&quot;avatar__image&quot; src=&quot;https://i.pravatar.cc/96?img=51&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;avatar__fallback&quot;&gt;A&lt;/span&gt;&lt;/span&gt;
   &lt;span class=&quot;avatar avatar--circle&quot; data-status=&quot;loaded&quot;&gt;&lt;img class=&quot;avatar__image&quot; src=&quot;https://i.pravatar.cc/96?img=52&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;avatar__fallback&quot;&gt;B&lt;/span&gt;&lt;/span&gt;
   &lt;span class=&quot;avatar avatar--circle&quot; data-status=&quot;loaded&quot;&gt;&lt;img class=&quot;avatar__image&quot; src=&quot;https://i.pravatar.cc/96?img=53&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;avatar__fallback&quot;&gt;C&lt;/span&gt;&lt;/span&gt;
@@ -267,7 +267,7 @@
   <p class="text-muted-foreground">The per-member ring tracks the page background by default. On a tinted surface, publish a matching <code>--avatar-group-ring-color</code> on the group so the ring blends with the host instead of punching through it.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/avatar-group-4-0.html" title="Avatar group — On a tinted surface 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;card p-5&quot; style=&quot;--card-bg: var(--color-surface-3);&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;card p-5&quot; style=&quot;--card-bg: var(--color-surface-3);&quot;&gt;
   &lt;div class=&quot;avatar-group&quot; style=&quot;--avatar-group-ring-color: var(--color-surface-3);&quot;&gt;
     &lt;span class=&quot;avatar avatar--circle&quot; data-status=&quot;loaded&quot;&gt;&lt;img class=&quot;avatar__image&quot; src=&quot;https://i.pravatar.cc/96?img=14&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;avatar__fallback&quot;&gt;A&lt;/span&gt;&lt;/span&gt;
     &lt;span class=&quot;avatar avatar--circle&quot; data-status=&quot;loaded&quot;&gt;&lt;img class=&quot;avatar__image&quot; src=&quot;https://i.pravatar.cc/96?img=25&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;avatar__fallback&quot;&gt;B&lt;/span&gt;&lt;/span&gt;

@@ -192,7 +192,7 @@
   <p class="text-muted-foreground">Add <code>.textarea</code> to any <code>&lt;textarea&gt;</code>. The input&#39;s fixed-height contract drops, so <code>rows</code> and content drive the height. The resize handle is vertical only, so the width tracks the parent.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/textarea-0-0.html" title="Textarea — Basic 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
   &lt;label for=&quot;basicTextarea&quot; class=&quot;field__label&quot;&gt;Notes&lt;/label&gt;
   &lt;textarea class=&quot;textarea&quot; id=&quot;basicTextarea&quot; rows=&quot;3&quot; placeholder=&quot;Anything else we should know?&quot;&gt;&lt;/textarea&gt;
 &lt;/div&gt;</code></pre></details>
@@ -204,7 +204,7 @@
   <p class="text-muted-foreground">Three sizes match the input scale so a textarea sits beside an input in the same row. Add <code>.textarea--sm</code> or <code>.textarea--lg</code>.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/textarea-1-0.html" title="Textarea — Sizes 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col gap-3 max-w-96&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col gap-3 max-w-96&quot;&gt;
   &lt;textarea class=&quot;textarea textarea--sm&quot; rows=&quot;2&quot; placeholder=&quot;Small&quot;&gt;&lt;/textarea&gt;
   &lt;textarea class=&quot;textarea&quot; rows=&quot;2&quot; placeholder=&quot;Default&quot;&gt;&lt;/textarea&gt;
   &lt;textarea class=&quot;textarea textarea--lg&quot; rows=&quot;2&quot; placeholder=&quot;Large&quot;&gt;&lt;/textarea&gt;
@@ -217,7 +217,7 @@
   <p class="text-muted-foreground">Use <code>.field__description</code> below the field for short hints. Wire it to the textarea with <code>aria-describedby</code> so screen readers announce it.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/textarea-2-0.html" title="Textarea — Helper text 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
   &lt;label for=&quot;bioTextarea&quot; class=&quot;field__label&quot;&gt;Bio&lt;/label&gt;
   &lt;textarea class=&quot;textarea&quot; id=&quot;bioTextarea&quot; rows=&quot;3&quot; aria-describedby=&quot;bioHelp&quot;&gt;&lt;/textarea&gt;
   &lt;div id=&quot;bioHelp&quot; class=&quot;field__description&quot;&gt;A sentence or two. Visible on your public profile.&lt;/div&gt;
@@ -230,7 +230,7 @@
   <p class="text-muted-foreground">Pair native constraint attributes (<code>required</code>, <code>minlength</code>, <code>maxlength</code>) with the <code>:user-invalid</code> pseudo. The browser fires it after the user interacts, and clears it once the value satisfies the constraints.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/textarea-3-0.html" title="Textarea — Browser validation 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;form class=&quot;flex flex-col gap-3 max-w-96&quot; onsubmit=&quot;event.preventDefault()&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;form class=&quot;flex flex-col gap-3 max-w-96&quot; onsubmit=&quot;event.preventDefault()&quot;&gt;
   &lt;div class=&quot;field&quot;&gt;
     &lt;label for=&quot;reqMessage&quot; class=&quot;field__label&quot;&gt;Message&lt;/label&gt;
     &lt;textarea class=&quot;textarea&quot; id=&quot;reqMessage&quot; rows=&quot;3&quot; required minlength=&quot;10&quot; placeholder=&quot;At least 10 characters&quot;&gt;&lt;/textarea&gt;
@@ -246,7 +246,7 @@
   <p class="text-muted-foreground">Set <code>aria-invalid=&quot;true&quot;</code> from your form library. The attribute is sticky; Stisla just paints while it&#39;s present. Pair with a <code>.field__error</code> tied via <code>aria-describedby</code>.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/textarea-4-0.html" title="Textarea — Server validation 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
   &lt;label for=&quot;srvFeedback&quot; class=&quot;field__label&quot;&gt;Feedback&lt;/label&gt;
   &lt;textarea class=&quot;textarea&quot; id=&quot;srvFeedback&quot; rows=&quot;3&quot; aria-invalid=&quot;true&quot; aria-describedby=&quot;srvFeedbackError&quot;&gt;Way too short.&lt;/textarea&gt;
   &lt;div id=&quot;srvFeedbackError&quot; class=&quot;field__error&quot;&gt;Please write at least 50 characters.&lt;/div&gt;
@@ -259,7 +259,7 @@
   <p class="text-muted-foreground"><code>disabled</code> blocks interaction and dims the field. <code>readonly</code> keeps the value selectable for copy but rejects edits; the bg shifts a tier so the state reads.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/textarea-5-0.html" title="Textarea — Disabled and readonly 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col gap-3 max-w-96&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col gap-3 max-w-96&quot;&gt;
   &lt;textarea class=&quot;textarea&quot; rows=&quot;2&quot; disabled&gt;Disabled&lt;/textarea&gt;
   &lt;textarea class=&quot;textarea&quot; rows=&quot;2&quot; readonly&gt;Readonly&lt;/textarea&gt;
 &lt;/div&gt;</code></pre></details>

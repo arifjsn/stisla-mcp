@@ -192,7 +192,7 @@
   <p class="text-muted-foreground">The container owns the frame; members go ghost-rest so the cluster reads as one segmented control. Click and arrow-key wiring (<code>data-stisla-toggle-group</code>) ships with the behavior layer. Use <code>role=&quot;radiogroup&quot;</code> on the wrapper and <code>role=&quot;radio&quot;</code> + <code>aria-checked</code> on each member; the CSS hook is <code>data-state=&quot;active&quot;</code> on the current one. The type autodetects from <code>role=&quot;radiogroup&quot;</code>.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/toggle-group-0-0.html" title="Toggle group — Single-select (segmented) 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;toggle-group&quot; data-stisla-toggle-group role=&quot;radiogroup&quot; aria-label=&quot;Text alignment&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;toggle-group&quot; data-stisla-toggle-group role=&quot;radiogroup&quot; aria-label=&quot;Text alignment&quot;&gt;
   &lt;button type=&quot;button&quot; class=&quot;toggle toggle--icon-only&quot; role=&quot;radio&quot; aria-checked=&quot;false&quot; aria-label=&quot;Align left&quot; data-value=&quot;left&quot;&gt;&lt;i data-lucide=&quot;align-left&quot;&gt;&lt;/i&gt;&lt;/button&gt;
   &lt;button type=&quot;button&quot; class=&quot;toggle toggle--icon-only&quot; role=&quot;radio&quot; data-state=&quot;active&quot; aria-checked=&quot;true&quot; aria-label=&quot;Align center&quot; data-value=&quot;center&quot;&gt;&lt;i data-lucide=&quot;align-center&quot;&gt;&lt;/i&gt;&lt;/button&gt;
   &lt;button type=&quot;button&quot; class=&quot;toggle toggle--icon-only&quot; role=&quot;radio&quot; aria-checked=&quot;false&quot; aria-label=&quot;Align right&quot; data-value=&quot;right&quot;&gt;&lt;i data-lucide=&quot;align-right&quot;&gt;&lt;/i&gt;&lt;/button&gt;
@@ -211,7 +211,7 @@
   <p class="text-muted-foreground">Each member is an independent press toggle: <code>role=&quot;group&quot;</code> on the wrapper, <code>aria-pressed</code> on each member. The type autodetects to <code>multiple</code> when no radio role is present.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/toggle-group-2-0.html" title="Toggle group — Multi-select 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;toggle-group&quot; data-stisla-toggle-group role=&quot;group&quot; aria-label=&quot;Text style&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;toggle-group&quot; data-stisla-toggle-group role=&quot;group&quot; aria-label=&quot;Text style&quot;&gt;
   &lt;button type=&quot;button&quot; class=&quot;toggle toggle--icon-only&quot; aria-pressed=&quot;true&quot; aria-label=&quot;Bold&quot; data-value=&quot;bold&quot;&gt;&lt;i data-lucide=&quot;bold&quot;&gt;&lt;/i&gt;&lt;/button&gt;
   &lt;button type=&quot;button&quot; class=&quot;toggle toggle--icon-only&quot; aria-pressed=&quot;false&quot; aria-label=&quot;Italic&quot; data-value=&quot;italic&quot;&gt;&lt;i data-lucide=&quot;italic&quot;&gt;&lt;/i&gt;&lt;/button&gt;
   &lt;button type=&quot;button&quot; class=&quot;toggle toggle--icon-only&quot; aria-pressed=&quot;true&quot; aria-label=&quot;Underline&quot; data-value=&quot;underline&quot;&gt;&lt;i data-lucide=&quot;underline&quot;&gt;&lt;/i&gt;&lt;/button&gt;
@@ -224,7 +224,7 @@
   <p class="text-muted-foreground">Members can carry text instead of, or alongside, icons. The group&#39;s width grows to fit.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/toggle-group-3-0.html" title="Toggle group — Text labels and icon + label 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;toggle-group&quot; data-stisla-toggle-group role=&quot;radiogroup&quot; aria-label=&quot;Calendar view&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;toggle-group&quot; data-stisla-toggle-group role=&quot;radiogroup&quot; aria-label=&quot;Calendar view&quot;&gt;
   &lt;button type=&quot;button&quot; class=&quot;toggle&quot; role=&quot;radio&quot; data-state=&quot;active&quot; aria-checked=&quot;true&quot; data-value=&quot;day&quot;&gt;Day&lt;/button&gt;
   &lt;button type=&quot;button&quot; class=&quot;toggle&quot; role=&quot;radio&quot; aria-checked=&quot;false&quot; data-value=&quot;week&quot;&gt;Week&lt;/button&gt;
   &lt;button type=&quot;button&quot; class=&quot;toggle&quot; role=&quot;radio&quot; aria-checked=&quot;false&quot; data-value=&quot;month&quot;&gt;Month&lt;/button&gt;
@@ -242,7 +242,7 @@
   <p class="text-muted-foreground">For single-select that submits with a form, use native radios: a hidden <code>.toggle-input</code> drives each paired <code>.toggle</code> label. Fully interactive, no JS.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/toggle-group-4-0.html" title="Toggle group — Form data (radio set) 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;toggle-group&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;toggle-group&quot;&gt;
   &lt;input type=&quot;radio&quot; name=&quot;planRange&quot; class=&quot;toggle-input&quot; id=&quot;tgDay&quot; value=&quot;day&quot; checked&gt;
   &lt;label class=&quot;toggle&quot; for=&quot;tgDay&quot;&gt;Day&lt;/label&gt;
   &lt;input type=&quot;radio&quot; name=&quot;planRange&quot; class=&quot;toggle-input&quot; id=&quot;tgWeek&quot; value=&quot;week&quot;&gt;
@@ -258,7 +258,7 @@
   <p class="text-muted-foreground">For multi-select form data, use native checkboxes the same way. Multiple labels can be active at once.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/toggle-group-5-0.html" title="Toggle group — Form data (checkbox set) 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;toggle-group&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;toggle-group&quot;&gt;
   &lt;input type=&quot;checkbox&quot; name=&quot;tools&quot; class=&quot;toggle-input&quot; id=&quot;toolBold&quot; value=&quot;bold&quot; checked&gt;
   &lt;label class=&quot;toggle toggle--icon-only&quot; for=&quot;toolBold&quot; aria-label=&quot;Bold&quot;&gt;&lt;i data-lucide=&quot;bold&quot;&gt;&lt;/i&gt;&lt;/label&gt;
   &lt;input type=&quot;checkbox&quot; name=&quot;tools&quot; class=&quot;toggle-input&quot; id=&quot;toolItalic&quot; value=&quot;italic&quot;&gt;
@@ -274,7 +274,7 @@
   <p class="text-muted-foreground">Add <code>.toggle-group--vertical</code> to stack members as a menu list (full-width, start-aligned, compact row height).</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/toggle-group-6-0.html" title="Toggle group — Vertical 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;toggle-group toggle-group--vertical max-w-3xs&quot; data-stisla-toggle-group role=&quot;radiogroup&quot; aria-label=&quot;Mailbox&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;toggle-group toggle-group--vertical max-w-3xs&quot; data-stisla-toggle-group role=&quot;radiogroup&quot; aria-label=&quot;Mailbox&quot;&gt;
   &lt;button type=&quot;button&quot; class=&quot;toggle&quot; role=&quot;radio&quot; data-state=&quot;active&quot; aria-checked=&quot;true&quot; data-value=&quot;inbox&quot;&gt;&lt;i data-lucide=&quot;inbox&quot;&gt;&lt;/i&gt; Inbox&lt;/button&gt;
   &lt;button type=&quot;button&quot; class=&quot;toggle&quot; role=&quot;radio&quot; aria-checked=&quot;false&quot; data-value=&quot;archive&quot;&gt;&lt;i data-lucide=&quot;archive&quot;&gt;&lt;/i&gt; Archive&lt;/button&gt;
   &lt;button type=&quot;button&quot; class=&quot;toggle&quot; role=&quot;radio&quot; aria-checked=&quot;false&quot; data-value=&quot;trash&quot;&gt;&lt;i data-lucide=&quot;trash-2&quot;&gt;&lt;/i&gt; Trash&lt;/button&gt;
@@ -287,7 +287,7 @@
   <p class="text-muted-foreground">Add <code>.toggle-group--sm</code> or <code>.toggle-group--lg</code>; the container and its members scale together.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/toggle-group-7-0.html" title="Toggle group — Sizes 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;toggle-group toggle-group--sm&quot; data-stisla-toggle-group role=&quot;radiogroup&quot; aria-label=&quot;Small&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;toggle-group toggle-group--sm&quot; data-stisla-toggle-group role=&quot;radiogroup&quot; aria-label=&quot;Small&quot;&gt;
   &lt;button type=&quot;button&quot; class=&quot;toggle&quot; role=&quot;radio&quot; data-state=&quot;active&quot; aria-checked=&quot;true&quot;&gt;Day&lt;/button&gt;
   &lt;button type=&quot;button&quot; class=&quot;toggle&quot; role=&quot;radio&quot; aria-checked=&quot;false&quot;&gt;Week&lt;/button&gt;
   &lt;button type=&quot;button&quot; class=&quot;toggle&quot; role=&quot;radio&quot; aria-checked=&quot;false&quot;&gt;Month&lt;/button&gt;

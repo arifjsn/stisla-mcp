@@ -192,7 +192,7 @@
   <p class="text-muted-foreground">Tag the root with <code>data-stisla-avatar</code> and the behavior layer preloads the source via <code>new Image()</code>, revealing the real <code>&lt;img&gt;</code> only on a confirmed load and flipping <code>data-status</code> through <code>loading</code> &amp;rarr; <code>loaded</code> / <code>error</code>. The fallback paints underneath the whole time. For a known-good static image with no JS, set <code>data-status=&quot;loaded&quot;</code> on the root directly. Drop text directly into <code>.avatar</code> for the no-image case: a plain neutral tile with the content centered. The default shape is a rounded square.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/avatar-0-0.html" title="Avatar — Basic 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;span class=&quot;avatar&quot;&gt;RF&lt;/span&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;span class=&quot;avatar&quot;&gt;RF&lt;/span&gt;
 &lt;span class=&quot;avatar&quot;&gt;NA&lt;/span&gt;
 &lt;span class=&quot;avatar&quot;&gt;&lt;i data-lucide=&quot;user&quot;&gt;&lt;/i&gt;&lt;/span&gt;</code></pre></details>
 </div>
@@ -203,7 +203,7 @@
   <p class="text-muted-foreground">Add a <code>.avatar__image</code> and a <code>.avatar__fallback</code> inside <code>.avatar</code>, and tag the root with <code>data-stisla-avatar</code>. The JS preloads the source and only reveals the real <code>&lt;img&gt;</code> after a confirmed load. The fallback paints underneath the whole time, so a slow network shows a styled tile instead of a broken-image icon.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/avatar-1-0.html" title="Avatar — Image with fallback 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;span class=&quot;avatar&quot; data-stisla-avatar&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;span class=&quot;avatar&quot; data-stisla-avatar&gt;
   &lt;img class=&quot;avatar__image&quot; src=&quot;https://i.pravatar.cc/96?img=12&quot; alt=&quot;Rafiq&quot;&gt;
   &lt;span class=&quot;avatar__fallback&quot;&gt;RF&lt;/span&gt;
 &lt;/span&gt;
@@ -223,7 +223,7 @@
   <p class="text-muted-foreground">If the image fails (404, CORS, blocked domain) the root flips to <code>data-status=&quot;error&quot;</code> and the fallback stays visible. The broken <code>&lt;img&gt;</code> never paints because the reveal CSS only fires on <code>data-status=&quot;loaded&quot;</code>.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/avatar-2-0.html" title="Avatar — Broken source 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;span class=&quot;avatar&quot; data-stisla-avatar&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;span class=&quot;avatar&quot; data-stisla-avatar&gt;
   &lt;img class=&quot;avatar__image&quot; src=&quot;https://example.invalid/nope.png&quot; alt=&quot;&quot;&gt;
   &lt;span class=&quot;avatar__fallback&quot;&gt;NA&lt;/span&gt;
 &lt;/span&gt;
@@ -239,7 +239,7 @@
   <p class="text-muted-foreground">Add <code>.avatar--circle</code> for a circle. Default is rounded square to match the Stisla surface vocabulary.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/avatar-3-0.html" title="Avatar — Circle 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;span class=&quot;avatar avatar--circle&quot; data-stisla-avatar&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;span class=&quot;avatar avatar--circle&quot; data-stisla-avatar&gt;
   &lt;img class=&quot;avatar__image&quot; src=&quot;https://i.pravatar.cc/96?img=15&quot; alt=&quot;&quot;&gt;
   &lt;span class=&quot;avatar__fallback&quot;&gt;RF&lt;/span&gt;
 &lt;/span&gt;
@@ -253,7 +253,7 @@
   <p class="text-muted-foreground">Four sizes: <code>.avatar--sm</code>, default, <code>.avatar--lg</code>, and <code>.avatar--xl</code>. Each retunes <code>--avatar-size</code> and <code>--avatar-font-size</code> off the spacing scale.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/avatar-4-0.html" title="Avatar — Sizes 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;span class=&quot;avatar avatar--sm&quot;&gt;SM&lt;/span&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;span class=&quot;avatar avatar--sm&quot;&gt;SM&lt;/span&gt;
 &lt;span class=&quot;avatar&quot;&gt;MD&lt;/span&gt;
 &lt;span class=&quot;avatar avatar--lg&quot;&gt;LG&lt;/span&gt;
 &lt;span class=&quot;avatar avatar--xl&quot;&gt;XL&lt;/span&gt;</code></pre></details>
@@ -265,7 +265,7 @@
   <p class="text-muted-foreground">Pin a <code>.avatar__indicator</code> child to a corner for a status dot, unread count, or verified mark. Default position is bottom-end; add <code>.avatar__indicator--top</code> for top-end. Default tone is success; override <code>--avatar-indicator-bg</code> for any intent.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/avatar-5-0.html" title="Avatar — Indicator 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;span class=&quot;avatar&quot; data-stisla-avatar&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;span class=&quot;avatar&quot; data-stisla-avatar&gt;
   &lt;img class=&quot;avatar__image&quot; src=&quot;https://i.pravatar.cc/96?img=22&quot; alt=&quot;&quot;&gt;
   &lt;span class=&quot;avatar__fallback&quot;&gt;RF&lt;/span&gt;
   &lt;span class=&quot;avatar__indicator&quot;&gt;&lt;/span&gt;
@@ -293,7 +293,7 @@
   <p class="text-muted-foreground">While the source is in flight, the root carries <code>data-status=&quot;loading&quot;</code>; the fallback paints until the load completes. Set <code>data-stisla-avatar-delay</code> to hold that state for a fixed time (here 1.5 s) for FOUC tuning or tests.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/avatar-6-0.html" title="Avatar — Loading state 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex items-center gap-3&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;flex items-center gap-3&quot;&gt;
   &lt;span class=&quot;avatar&quot; data-stisla-avatar data-stisla-avatar-delay=&quot;1500&quot;&gt;
     &lt;img class=&quot;avatar__image&quot; src=&quot;https://i.pravatar.cc/96?img=64&quot; alt=&quot;&quot;&gt;
     &lt;span class=&quot;avatar__fallback&quot;&gt;…&lt;/span&gt;

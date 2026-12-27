@@ -192,7 +192,7 @@
   <p class="text-muted-foreground">The <code>.carousel</code> region wraps a <code>.carousel__viewport</code> that clips a <code>.carousel__track</code> of <code>.carousel__slide</code> children, with optional prev/next <code>.carousel__control</code> chips, a <code>.carousel__indicators</code> row, and per-slide <code>.carousel__caption</code> overlays. The slide motion (Embla, which writes a transform on the track) ships with the JS layer. The overlay chrome reads the theme-independent overlay tokens so it stays legible over any imagery in light or dark. This basic example is a 16:9 viewport with controls on the slide edges, a dot row at the bottom (the active dot stretches to a pill), and a caption gradient on the first slide.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/carousel-0-0.html" title="Carousel — Basic 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;carousel&quot; data-stisla-carousel tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Gallery&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;carousel&quot; data-stisla-carousel tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Gallery&quot;&gt;
   &lt;div class=&quot;carousel__viewport&quot;&gt;
     &lt;div class=&quot;carousel__track&quot;&gt;
       &lt;div class=&quot;carousel__slide&quot; role=&quot;group&quot; aria-label=&quot;1 of 3&quot;&gt;
@@ -226,7 +226,7 @@
   <p class="text-muted-foreground">Add <code>.carousel--no-aspect</code> so the viewport sizes to the slide content instead of locking to 16:9 — useful for text cards of varying height.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/carousel-1-0.html" title="Carousel — Without a fixed ratio 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;carousel carousel--no-aspect&quot; data-stisla-carousel tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Quotes&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;carousel carousel--no-aspect&quot; data-stisla-carousel tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Quotes&quot;&gt;
   &lt;div class=&quot;carousel__viewport&quot;&gt;
     &lt;div class=&quot;carousel__track&quot;&gt;
       &lt;div class=&quot;carousel__slide&quot; role=&quot;group&quot; aria-label=&quot;1 of 2&quot;&gt;
@@ -260,7 +260,7 @@
   <p class="text-muted-foreground">Add <code>.carousel__control--prev</code> and <code>.carousel__control--next</code> as direct children of the root. The wrapper auto-disables the chip at the end of the track unless <code>loop</code> is on.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/carousel-3-0.html" title="Carousel — With controls 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;carousel&quot; data-stisla-carousel tabindex=&quot;0&quot; role=&quot;region&quot; aria-roledescription=&quot;carousel&quot; aria-label=&quot;Travel destinations&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;carousel&quot; data-stisla-carousel tabindex=&quot;0&quot; role=&quot;region&quot; aria-roledescription=&quot;carousel&quot; aria-label=&quot;Travel destinations&quot;&gt;
   &lt;div class=&quot;carousel__viewport&quot;&gt;
     &lt;div class=&quot;carousel__track&quot;&gt;
       &lt;div class=&quot;carousel__slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;1 of 3&quot;&gt;
@@ -285,7 +285,7 @@
   <p class="text-muted-foreground">One <code>.carousel__indicator</code> button per slide inside <code>.carousel__indicators</code>. The wrapper paints the active chip via <code>[data-state=&quot;active&quot;]</code> and <code>aria-current=&quot;true&quot;</code>.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/carousel-4-0.html" title="Carousel — With indicators 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;carousel&quot; data-stisla-carousel tabindex=&quot;0&quot; role=&quot;region&quot; aria-roledescription=&quot;carousel&quot; aria-label=&quot;Travel destinations&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;carousel&quot; data-stisla-carousel tabindex=&quot;0&quot; role=&quot;region&quot; aria-roledescription=&quot;carousel&quot; aria-label=&quot;Travel destinations&quot;&gt;
   &lt;div class=&quot;carousel__viewport&quot;&gt;
     &lt;div class=&quot;carousel__track&quot;&gt;
       &lt;div class=&quot;carousel__slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;1 of 3&quot;&gt;
@@ -315,7 +315,7 @@
   <p class="text-muted-foreground">Drop a <code>.carousel__caption</code> inside any <code>.carousel__slide</code>. It pins to the bottom edge with a gradient overlay.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/carousel-5-0.html" title="Carousel — With captions 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;carousel&quot; data-stisla-carousel tabindex=&quot;0&quot; role=&quot;region&quot; aria-roledescription=&quot;carousel&quot; aria-label=&quot;Travel destinations&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;carousel&quot; data-stisla-carousel tabindex=&quot;0&quot; role=&quot;region&quot; aria-roledescription=&quot;carousel&quot; aria-label=&quot;Travel destinations&quot;&gt;
   &lt;div class=&quot;carousel__viewport&quot;&gt;
     &lt;div class=&quot;carousel__track&quot;&gt;
       &lt;div class=&quot;carousel__slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;1 of 3&quot;&gt;
@@ -357,7 +357,7 @@
   <p class="text-muted-foreground">Slides aren&#39;t limited to images. Add <code>.carousel--no-aspect</code> on the root and the viewport sizes to its tallest slide instead of locking to 16:9. The chrome tokens can be retuned to track theme surfaces so the controls and indicators read on both light and dark.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/carousel-6-0.html" title="Carousel — Card content 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;carousel carousel--no-aspect&quot; data-stisla-carousel data-stisla-carousel-loop=&quot;true&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-roledescription=&quot;carousel&quot; aria-label=&quot;Customer stories&quot;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;carousel carousel--no-aspect&quot; data-stisla-carousel data-stisla-carousel-loop=&quot;true&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-roledescription=&quot;carousel&quot; aria-label=&quot;Customer stories&quot;
      style=&quot;--carousel-control-bg: var(--color-surface); --carousel-control-bg-hover: var(--color-accent); --carousel-control-color: var(--color-foreground); --carousel-indicator-bg: var(--color-border); --carousel-indicator-bg-active: var(--color-primary); --carousel-indicators-inset: -1rem;&quot;&gt;
   &lt;div class=&quot;carousel__viewport&quot;&gt;
     &lt;div class=&quot;carousel__track&quot;&gt;
@@ -412,7 +412,7 @@
   <p class="text-muted-foreground">Pass <code>data-stisla-carousel-autoplay=&quot;true&quot;</code> for a 4s tick. Autoplay pauses on hover, on focus, while dragging, and while the tab is hidden. Reduced motion turns it off entirely.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/carousel-7-0.html" title="Carousel — Autoplay 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;carousel&quot; data-stisla-carousel data-stisla-carousel-autoplay=&quot;true&quot; data-stisla-carousel-loop=&quot;true&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-roledescription=&quot;carousel&quot; aria-label=&quot;Travel destinations&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;carousel&quot; data-stisla-carousel data-stisla-carousel-autoplay=&quot;true&quot; data-stisla-carousel-loop=&quot;true&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-roledescription=&quot;carousel&quot; aria-label=&quot;Travel destinations&quot;&gt;
   &lt;div class=&quot;carousel__viewport&quot;&gt;
     &lt;div class=&quot;carousel__track&quot;&gt;
       &lt;div class=&quot;carousel__slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;1 of 3&quot;&gt;
@@ -440,7 +440,7 @@
   <p class="text-muted-foreground"><code>data-stisla-carousel-loop=&quot;true&quot;</code> wraps past the last slide back to the first. The prev / next chips stay enabled at the ends.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/carousel-8-0.html" title="Carousel — Loop 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;carousel&quot; data-stisla-carousel data-stisla-carousel-loop=&quot;true&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-roledescription=&quot;carousel&quot; aria-label=&quot;Travel destinations&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;carousel&quot; data-stisla-carousel data-stisla-carousel-loop=&quot;true&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-roledescription=&quot;carousel&quot; aria-label=&quot;Travel destinations&quot;&gt;
   &lt;div class=&quot;carousel__viewport&quot;&gt;
     &lt;div class=&quot;carousel__track&quot;&gt;
       &lt;div class=&quot;carousel__slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;1 of 3&quot;&gt;

@@ -192,7 +192,7 @@
   <p class="text-muted-foreground">A bare <code>.badge</code> is the neutral filled chip. Add an intent modifier like <code>.badge--primary</code>, <code>.badge--success</code>, <code>.badge--warning</code>, <code>.badge--danger</code>, or <code>.badge--info</code> to color it. Sizing is intrinsic to the content, so a badge is as wide as its label.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/badge-0-0.html" title="Badge — Basic 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;span class=&quot;badge&quot;&gt;Neutral&lt;/span&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;span class=&quot;badge&quot;&gt;Neutral&lt;/span&gt;
 &lt;span class=&quot;badge badge--primary&quot;&gt;Primary&lt;/span&gt;
 &lt;span class=&quot;badge badge--success&quot;&gt;Success&lt;/span&gt;
 &lt;span class=&quot;badge badge--warning&quot;&gt;Warning&lt;/span&gt;
@@ -206,7 +206,7 @@
   <p class="text-muted-foreground">Add <code>.badge--soft</code> for a tinted fill with solid tone text, a quieter look than the filled chip. It composes with an intent modifier and reads its tone. On its own, <code>.badge--soft</code> falls back to the muted foreground.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/badge-1-0.html" title="Badge — Soft 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;span class=&quot;badge badge--soft&quot;&gt;Neutral&lt;/span&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;span class=&quot;badge badge--soft&quot;&gt;Neutral&lt;/span&gt;
 &lt;span class=&quot;badge badge--soft badge--primary&quot;&gt;Primary&lt;/span&gt;
 &lt;span class=&quot;badge badge--soft badge--success&quot;&gt;Success&lt;/span&gt;
 &lt;span class=&quot;badge badge--soft badge--warning&quot;&gt;Warning&lt;/span&gt;
@@ -220,7 +220,7 @@
   <p class="text-muted-foreground">There&#39;s no icon wrapper class. Any direct <code>&lt;svg&gt;</code> or <code>&lt;i&gt;</code> child scales to the badge&#39;s font size, the same convention as <code>.button</code>. Drop it before or after the label.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/badge-2-0.html" title="Badge — With icon 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;span class=&quot;badge badge--success&quot;&gt;&lt;i data-lucide=&quot;check&quot;&gt;&lt;/i&gt; Verified&lt;/span&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;span class=&quot;badge badge--success&quot;&gt;&lt;i data-lucide=&quot;check&quot;&gt;&lt;/i&gt; Verified&lt;/span&gt;
 &lt;span class=&quot;badge badge--soft badge--warning&quot;&gt;&lt;i data-lucide=&quot;clock&quot;&gt;&lt;/i&gt; Pending&lt;/span&gt;
 &lt;span class=&quot;badge badge--soft badge--danger&quot;&gt;&lt;i data-lucide=&quot;circle-x&quot;&gt;&lt;/i&gt; Failed&lt;/span&gt;
 &lt;span class=&quot;badge badge--primary&quot;&gt;&lt;i data-lucide=&quot;star&quot;&gt;&lt;/i&gt; Featured&lt;/span&gt;
@@ -233,7 +233,7 @@
   <p class="text-muted-foreground">Slot a <code>.spinner.spinner--sm</code> in to signal in-flight work. It inherits the badge&#39;s text color and shrinks to the badge&#39;s font size.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/badge-3-0.html" title="Badge — Loading 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;span class=&quot;badge badge--soft badge--primary&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;span class=&quot;badge badge--soft badge--primary&quot;&gt;
   &lt;span class=&quot;spinner spinner--sm&quot; role=&quot;status&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
   Syncing
 &lt;/span&gt;
@@ -253,7 +253,7 @@
   <p class="text-muted-foreground">A badge sits inside other components through the font-size cascade. Inside a <code>.button</code> it inherits the button&#39;s text size and packs alongside the label.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/badge-4-0.html" title="Badge — Count 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button type=&quot;button&quot; class=&quot;button button--neutral&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;button type=&quot;button&quot; class=&quot;button button--neutral&quot;&gt;
   Inbox &lt;span class=&quot;badge badge--primary&quot;&gt;24&lt;/span&gt;
 &lt;/button&gt;
 &lt;button type=&quot;button&quot; class=&quot;button button--soft button--primary&quot;&gt;
@@ -270,7 +270,7 @@
   <p class="text-muted-foreground">Pill is the default shape. Set <code>--badge-radius</code> to flatten the corners, on a single badge or on a parent scope to flatten every badge inside it at once.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/badge-5-0.html" title="Badge — Flattened 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;span class=&quot;badge badge--primary&quot; style=&quot;--badge-radius: var(--radius-sm)&quot;&gt;Primary&lt;/span&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;span class=&quot;badge badge--primary&quot; style=&quot;--badge-radius: var(--radius-sm)&quot;&gt;Primary&lt;/span&gt;
 &lt;span class=&quot;badge badge--soft badge--success&quot; style=&quot;--badge-radius: var(--radius-sm)&quot;&gt;Success&lt;/span&gt;
 &lt;span class=&quot;badge&quot; style=&quot;--badge-radius: 0&quot;&gt;Squared&lt;/span&gt;</code></pre></details>
 </div>

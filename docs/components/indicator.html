@@ -192,7 +192,7 @@
   <p class="text-muted-foreground">An indicator is just the dot. Where a badge labels something with a count or word, an indicator only signals. A bare <code>.indicator</code> sits on the muted foreground tone. Drop it inline next to a label.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/indicator-0-0.html" title="Indicator — Basic 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;span class=&quot;inline-flex items-center gap-2&quot;&gt;&lt;span class=&quot;indicator&quot;&gt;&lt;/span&gt; Offline&lt;/span&gt;</code></pre></details>
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;span class=&quot;inline-flex items-center gap-2&quot;&gt;&lt;span class=&quot;indicator&quot;&gt;&lt;/span&gt; Offline&lt;/span&gt;</code></pre></details>
 </div>
   
 </section>
@@ -201,7 +201,7 @@
   <p class="text-muted-foreground">Add an intent modifier to recolor the dot. Each reads the matching color token, so a runtime override retints every indicator of that intent at once.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/indicator-1-0.html" title="Indicator — Intents 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;span class=&quot;indicator indicator--primary&quot;&gt;&lt;/span&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;span class=&quot;indicator indicator--primary&quot;&gt;&lt;/span&gt;
 &lt;span class=&quot;indicator indicator--success&quot;&gt;&lt;/span&gt;
 &lt;span class=&quot;indicator indicator--warning&quot;&gt;&lt;/span&gt;
 &lt;span class=&quot;indicator indicator--danger&quot;&gt;&lt;/span&gt;
@@ -214,7 +214,7 @@
   <p class="text-muted-foreground">Add <code>.indicator--pulse</code> for an expanding halo in the dot&#39;s color, for live or active signals. Under reduced-motion the halo is dropped and the dot stays.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/indicator-2-0.html" title="Indicator — Pulse 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;span class=&quot;inline-flex items-center gap-2&quot;&gt;&lt;span class=&quot;indicator indicator--success indicator--pulse&quot;&gt;&lt;/span&gt; Online&lt;/span&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;span class=&quot;inline-flex items-center gap-2&quot;&gt;&lt;span class=&quot;indicator indicator--success indicator--pulse&quot;&gt;&lt;/span&gt; Online&lt;/span&gt;
 &lt;span class=&quot;inline-flex items-center gap-2&quot;&gt;&lt;span class=&quot;indicator indicator--danger indicator--pulse&quot;&gt;&lt;/span&gt; Live&lt;/span&gt;
 &lt;span class=&quot;inline-flex items-center gap-2&quot;&gt;&lt;span class=&quot;indicator indicator--info indicator--pulse&quot;&gt;&lt;/span&gt; Streaming&lt;/span&gt;</code></pre></details>
 </div>
@@ -225,7 +225,7 @@
   <p class="text-muted-foreground">Default sits between <code>.indicator--sm</code> and <code>.indicator--lg</code>. For an off-scale dot, set <code>--indicator-size</code> directly.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/indicator-3-0.html" title="Indicator — Sizes 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;span class=&quot;indicator indicator--success indicator--sm&quot;&gt;&lt;/span&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;span class=&quot;indicator indicator--success indicator--sm&quot;&gt;&lt;/span&gt;
 &lt;span class=&quot;indicator indicator--success&quot;&gt;&lt;/span&gt;
 &lt;span class=&quot;indicator indicator--success indicator--lg&quot;&gt;&lt;/span&gt;</code></pre></details>
 </div>
@@ -236,7 +236,7 @@
   <p class="text-muted-foreground">Overlay the dot on a corner with absolute positioning on a relative host — the notification-dot pattern for icon buttons and nav items. Raise <code>--indicator-ring-width</code> so the dot reads cleanly over a busy surface. (Dedicated <code>.pin-*</code> utilities land with the utilities pass; until then, Tailwind positioning works.) On avatars, reach for the built-in <code>.avatar__indicator</code> instead.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/indicator-4-0.html" title="Indicator — Pinned to a host 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;span class=&quot;relative inline-flex&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;span class=&quot;relative inline-flex&quot;&gt;
   &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral button--icon-only&quot; aria-label=&quot;Notifications&quot;&gt;&lt;i data-lucide=&quot;bell&quot;&gt;&lt;/i&gt;&lt;/button&gt;
   &lt;span class=&quot;indicator indicator--danger absolute -top-1 -right-1&quot; style=&quot;--indicator-ring-width: 2px;&quot;&gt;&lt;/span&gt;
 &lt;/span&gt;
@@ -252,7 +252,7 @@
   <p class="text-muted-foreground">Pin a dot to any corner of a host. Logical insets (<code>-top-1 -left-1</code> etc.) keep the markup simple; flip to physical edges as needed.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/indicator-5-0.html" title="Indicator — Corners 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;span class=&quot;relative inline-flex size-12 bg-surface-3 rounded-md&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;span class=&quot;relative inline-flex size-12 bg-surface-3 rounded-md&quot;&gt;
   &lt;span class=&quot;indicator indicator--success absolute -top-1 -left-1&quot;&gt;&lt;/span&gt;
   &lt;span class=&quot;indicator indicator--warning absolute -top-1 -right-1&quot;&gt;&lt;/span&gt;
   &lt;span class=&quot;indicator indicator--info absolute -bottom-1 -left-1&quot;&gt;&lt;/span&gt;

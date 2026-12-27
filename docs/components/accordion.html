@@ -192,7 +192,7 @@
   <p class="text-muted-foreground">Each <code>.accordion__item</code> carries <code>data-state=&quot;open|closed&quot;</code>: a closed item sits transparent on the frame, an open one fills with a surface chip and reveals its body. The toggling — the measured height transition and single-open coordination — comes from the <code>@stisla/vanilla</code> layer via <code>data-stisla-accordion</code> on the root and <code>data-stisla-accordion-trigger</code> on each button. Multiple items may stay open at once. The demos below are live: click a header to expand it.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/accordion-0-0.html" title="Accordion — Basic 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;accordion&quot; data-stisla-accordion&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;accordion&quot; data-stisla-accordion&gt;
   &lt;div class=&quot;accordion__item&quot; data-state=&quot;open&quot;&gt;
     &lt;h3 class=&quot;accordion__heading&quot;&gt;
       &lt;button class=&quot;accordion__trigger&quot; data-stisla-accordion-trigger aria-expanded=&quot;true&quot; aria-controls=&quot;acc-default-1&quot; id=&quot;acc-default-1-trigger&quot;&gt;
@@ -247,7 +247,7 @@
   <p class="text-muted-foreground">Add <code>data-stisla-accordion-type=&quot;single&quot;</code> on the root to enforce one-open-at-a-time. Opening any trigger closes the others.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/accordion-2-0.html" title="Accordion — Single open 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;accordion&quot; data-stisla-accordion data-stisla-accordion-type=&quot;single&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;accordion&quot; data-stisla-accordion data-stisla-accordion-type=&quot;single&quot;&gt;
   &lt;div class=&quot;accordion__item&quot; data-state=&quot;open&quot;&gt;
     &lt;h3 class=&quot;accordion__heading&quot;&gt;
       &lt;button class=&quot;accordion__trigger&quot; data-stisla-accordion-trigger aria-expanded=&quot;true&quot; aria-controls=&quot;acc-single-1&quot; id=&quot;acc-single-1-trigger&quot;&gt;
@@ -296,7 +296,7 @@
   <p class="text-muted-foreground">Add <code>.accordion--seamless</code> to drop the outer frame so the accordion sits edge-to-edge inside a card or page. Items lose their chip inset and a single divider sits between rows.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/accordion-3-0.html" title="Accordion — Seamless in a card 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;card w-full&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;card w-full&quot;&gt;
   &lt;div class=&quot;card__header&quot;&gt;
     &lt;h4 class=&quot;card__title&quot;&gt;Frequently asked&lt;/h4&gt;
   &lt;/div&gt;
@@ -350,7 +350,7 @@
   <p class="text-muted-foreground">Drop an icon inside the trigger before the label. The chevron stays pinned to the end.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/accordion-4-0.html" title="Accordion — With leading icon 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;accordion&quot; data-stisla-accordion&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;accordion&quot; data-stisla-accordion&gt;
   &lt;div class=&quot;accordion__item&quot; data-state=&quot;open&quot;&gt;
     &lt;h3 class=&quot;accordion__heading&quot;&gt;
       &lt;button class=&quot;accordion__trigger&quot; data-stisla-accordion-trigger aria-expanded=&quot;true&quot; aria-controls=&quot;acc-icon-1&quot; id=&quot;acc-icon-1-trigger&quot;&gt;
@@ -402,7 +402,7 @@
   <p class="text-muted-foreground">A native <code>disabled</code> on the trigger fades it and blocks the toggle.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/accordion-5-0.html" title="Accordion — Disabled item 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;accordion&quot; data-stisla-accordion&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;accordion&quot; data-stisla-accordion&gt;
   &lt;div class=&quot;accordion__item&quot; data-state=&quot;closed&quot;&gt;
     &lt;h3 class=&quot;accordion__heading&quot;&gt;
       &lt;button class=&quot;accordion__trigger&quot; data-stisla-accordion-trigger aria-expanded=&quot;false&quot; aria-controls=&quot;acc-disabled-1&quot; id=&quot;acc-disabled-1-trigger&quot;&gt;

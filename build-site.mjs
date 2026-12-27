@@ -155,13 +155,13 @@ for (const [slug, comp] of Object.entries(data.components)) {
   const sectionsHtml = comp.sections.map((sec, sIdx) => {
     const examples = (sec.examples || []).map((html, eIdx) => {
       const file = `${slug}-${sIdx}-${eIdx}.html`;
-      const code = `<details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>${esc(html)}</code></pre></details>`;
+      const code = `<details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>${esc(html)}</code></pre></details>`;
       return `<div class="demo-block">
   <iframe class="demo-frame" src="../demos/${file}" title="${esc(comp.title)} — ${esc(sec.title || "demo")} ${eIdx + 1}" loading="lazy"></iframe>
   ${code}
 </div>`;
     }).join("\n");
-    const codeOnly = (sec.code || []).map((c) => `<details class="code-details mt-2" open><summary>${esc(c.title || c.lang || "code")}</summary><pre class="code-pre"><code>${esc(c.code)}</code></pre></details>`).join("\n");
+    const codeOnly = (sec.code || []).map((c) => `<details class="code-details mt-2" open><summary><span>${esc(c.title || c.lang || "code")}</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>${esc(c.code)}</code></pre></details>`).join("\n");
     if (!sec.title && !sec.prose && !examples && !codeOnly) return "";
     return `<section class="page__section mt-8">
   <header class="page__section-header"><h2 class="page__section-title">${esc(sec.title || "Example")}</h2></header>
@@ -337,12 +337,22 @@ ${siteNav("", "install")}
 
   <section class="page__section mt-10" id="meridian">
     <header class="page__section-header"><h2 class="page__section-title"><i data-lucide="layout-dashboard"></i> Meridian template — live preview</h2></header>
-    <p class="text-muted-foreground max-w-2xl">The full Meridian admin template rendered from its Nunjucks source: 17 pages (dashboard, orders, products, customers, reports, settings, profile, auth, errors) plus every Stisla component example inside the Meridian shell.</p>
-    <div class="grid sm:grid-cols-2 gap-3 mt-3">
+    <p class="text-muted-foreground max-w-2xl">The full Meridian admin template rendered from its Nunjucks source: 21 pages (dashboard + 4 dashboard variants, orders, products, customers, reports, settings, profile, auth, errors), extra snippets &amp; custom templates, and every Stisla component example inside the Meridian shell.</p>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-3">
       <div class="card"><div class="card__body">
-        <div class="card__heading"><span class="card__title">Meridian pages</span><span class="badge badge--soft badge--primary">17 pages</span></div>
-        <p class="card__text">Dashboard, orders, order detail/new, products, product new, customers, reports, profile, settings, login, register, forgot, blank, 403/404/500.</p>
+        <div class="card__heading"><span class="card__title">Meridian pages</span><span class="badge badge--soft badge--primary">21 pages</span></div>
+        <p class="card__text">Dashboard, orders, products, customers, reports, settings, profile, login, register, blank, errors.</p>
         <div class="mt-3"><a class="button button--primary" href="meridian/index.html"><i data-lucide="external-link"></i>Open Meridian preview</a></div>
+      </div></div>
+      <div class="card"><div class="card__body">
+        <div class="card__heading"><span class="card__title">Dashboard variants</span><span class="badge badge--soft">4 dashboards</span></div>
+        <p class="card__text">Analytics, e-commerce, finance and CRM dashboards with live ApexCharts.</p>
+        <div class="mt-3"><a class="button button--outline button--neutral" href="meridian/dashboard-analytics.html"><i data-lucide="layout-dashboard"></i>Analytics dashboard</a></div>
+      </div></div>
+      <div class="card"><div class="card__body">
+        <div class="card__heading"><span class="card__title">Snippets &amp; templates</span><span class="badge badge--soft">4 pages</span></div>
+        <p class="card__text">Bootstrap → Stisla snippets, pricing, invoice and kanban templates — with preview and copyable code.</p>
+        <div class="mt-3"><a class="button button--outline button--neutral" href="meridian/snippets.html"><i data-lucide="file-text"></i>Browse snippets</a></div>
       </div></div>
       <div class="card"><div class="card__body">
         <div class="card__heading"><span class="card__title">Stisla examples in Meridian</span><span class="badge badge--soft">${stat.components} pages</span></div>
@@ -372,7 +382,9 @@ body { margin: 0; }
 .component-card:hover { border-color: var(--color-primary, #2563eb); transform: translateY(-1px); }
 .code-pre { margin: 0; padding: 0.75rem 0.875rem; border-radius: 8px; background: color-mix(in oklch, var(--color-foreground, #111) 6%, transparent); font-size: 12px; line-height: 1.5; overflow-x: auto; white-space: pre; }
 .code-details { margin-top: 0.5rem; font-size: 0.8rem; color: var(--color-muted-foreground, #6b7280); }
-.code-details summary { cursor: pointer; user-select: none; }
+.code-details summary { cursor: pointer; user-select: none; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.code-copy { font: inherit; font-size: 11px; line-height: 1; padding: 0.3rem 0.55rem; border: 1px solid var(--color-border, #d1d5db); border-radius: 6px; background: transparent; color: inherit; cursor: pointer; }
+.code-copy:hover { border-color: var(--color-primary, #2563eb); color: var(--color-primary, #2563eb); }
 .code-details[open] .code-pre { margin-top: 0.5rem; }
 .page__section-title { display: inline-flex; align-items: center; gap: 0.5rem; }
 .page__section-title svg { width: 1.15em; height: 1.15em; }
@@ -405,6 +417,27 @@ write("assets/site.js", `(function () {
         if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { if (window.Stisla && Stisla.toast) Stisla.toast.success("Copied"); });
         else { var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
       });
+    });
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-copy-code]");
+      if (!btn) return;
+      e.preventDefault(); e.stopPropagation();
+      var host = btn.closest(".code-details") || btn.parentElement;
+      var code = host && host.querySelector("code");
+      if (!code) return;
+      var text = code.textContent;
+      function done() {
+        var old = btn.textContent; btn.textContent = "Copied";
+        setTimeout(function () { btn.textContent = old; }, 1400);
+      }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+      else fallback();
+      function fallback() {
+        var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); } catch (err) {}
+        ta.remove(); done();
+      }
     });
     window.addEventListener("message", function (e) {
       if (!e.data || e.data.type !== "stisla-demo-height") return;

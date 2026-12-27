@@ -192,7 +192,7 @@
   <p class="text-muted-foreground">An <code>.illustration</code> is an inline SVG whose gradient stops, backing disc, and long shadow all derive from one accent via <code>color-mix</code>, so recolouring never touches the markup: set <code>--illus-accent</code> (and <code>--illus-badge</code> for the corner pip) and the whole piece follows. An ancestor or inline accent overrides everything. The art below is one demonstrative piece — the full metaphor set and gallery are a separate effort. The default is a neutral gray. <code>.illustration--primary</code>, <code>--success</code>, <code>--danger</code>, and <code>--warning</code> reshade the whole piece from the matching token.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/illustration-0-0.html" title="Illustration — Intents 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-wrap items-end gap-5&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-wrap items-end gap-5&quot;&gt;
   &lt;div class=&quot;w-28&quot;&gt;${art(&quot;&quot;, &quot;illo-default&quot;)}&lt;/div&gt;
   &lt;div class=&quot;w-28&quot;&gt;${art(&quot;illustration--primary&quot;, &quot;illo-primary&quot;)}&lt;/div&gt;
   &lt;div class=&quot;w-28&quot;&gt;${art(&quot;illustration--success&quot;, &quot;illo-success&quot;)}&lt;/div&gt;
@@ -207,7 +207,7 @@
   <p class="text-muted-foreground">Set <code>--illus-accent</code> on the SVG or any ancestor for an arbitrary hue, and <code>--illus-badge</code> to give the corner pip its own colour.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/illustration-1-0.html" title="Illustration — Custom accent 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-wrap items-end gap-5&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-wrap items-end gap-5&quot;&gt;
   &lt;div class=&quot;w-28&quot; style=&quot;--illus-accent: var(--color-info)&quot;&gt;${art(&quot;&quot;, &quot;illo-info&quot;)}&lt;/div&gt;
   &lt;div class=&quot;w-28&quot; style=&quot;--illus-accent: var(--color-primary); --illus-badge: var(--color-success)&quot;&gt;${art(&quot;&quot;, &quot;illo-mix&quot;)}&lt;/div&gt;
 &lt;/div&gt;</code></pre></details>
@@ -219,7 +219,7 @@
   <p class="text-muted-foreground">Add <code>.illustration--animated</code> for a gentle float on the object and a pop on the badge. It is suppressed under reduced motion.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/illustration-2-0.html" title="Illustration — Animated 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;w-32&quot;&gt;${art(&quot;illustration--animated illustration--primary&quot;, &quot;illo-animate&quot;)}&lt;/div&gt;</code></pre></details>
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;w-32&quot;&gt;${art(&quot;illustration--animated illustration--primary&quot;, &quot;illo-animate&quot;)}&lt;/div&gt;</code></pre></details>
 </div>
   
 </section>
@@ -228,7 +228,7 @@
   <p class="text-muted-foreground">Drop an illustration into an <code>.empty-state__media</code> slot; the slot sheds its circle so the art isn&#39;t double-framed and caps the width.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/illustration-3-0.html" title="Illustration — In an empty state 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;empty-state&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;empty-state&quot;&gt;
   &lt;span class=&quot;empty-state__media&quot;&gt;${art(&quot;illustration--primary size-20&quot;, &quot;illo-empty&quot;)}&lt;/span&gt;
   &lt;h3 class=&quot;empty-state__title&quot;&gt;Nothing here yet&lt;/h3&gt;
   &lt;p class=&quot;empty-state__text&quot;&gt;Create your first project to get started.&lt;/p&gt;

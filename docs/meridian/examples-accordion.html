@@ -146,6 +146,20 @@
               <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor" opacity=".5"><path d="M17.5 13C19.6213 13 20.6818 13.0002 21.3408 13.6592C21.9998 14.3182 22 15.3787 22 17.5C22 19.6213 21.9998 20.6818 21.3408 21.3408C20.6818 21.9998 19.6213 22 17.5 22C15.3787 22 14.3182 21.9998 13.6592 21.3408C13.0002 20.6818 13 19.6213 13 17.5C13 15.3787 13.0002 14.3182 13.6592 13.6592C14.3182 13.0002 15.3787 13 17.5 13Z"/><path d="M6.5 2C8.62132 2 9.68181 2.00017 10.3408 2.65918C10.9998 3.31819 11 4.37868 11 6.5C11 8.62132 10.9998 9.68181 10.3408 10.3408C9.68181 10.9998 8.62132 11 6.5 11C4.37868 11 3.31819 10.9998 2.65918 10.3408C2.00017 9.68181 2 8.62132 2 6.5C2 4.37868 2.00017 3.31819 2.65918 2.65918C3.31819 2.00017 4.37868 2 6.5 2Z"/></g><path fill="currentColor" d="M6.5 13C8.62132 13 9.68181 13.0002 10.3408 13.6592C10.9998 14.3182 11 15.3787 11 17.5C11 19.6213 10.9998 20.6818 10.3408 21.3408C9.68181 21.9998 8.62132 22 6.5 22C4.37868 22 3.31819 21.9998 2.65918 21.3408C2.00017 20.6818 2 19.6213 2 17.5C2 15.3787 2.00017 14.3182 2.65918 13.6592C3.31819 13.0002 4.37868 13 6.5 13Z"/><path fill="currentColor" d="M17.5 2C19.6213 2 20.6818 2.00017 21.3408 2.65918C21.9998 3.31819 22 4.37868 22 6.5C22 8.62132 21.9998 9.68181 21.3408 10.3408C20.6818 10.9998 19.6213 11 17.5 11C15.3787 11 14.3182 10.9998 13.6592 10.3408C13.0002 9.68181 13 8.62132 13 6.5C13 4.37868 13.0002 3.31819 13.6592 2.65918C14.3182 2.00017 15.3787 2 17.5 2Z"/></svg><span>Stisla examples</span>
             </a>
           </li>
+          <li class="sidebar__item">
+            <a class="sidebar__button" href="snippets.html" >
+              <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M11 22H13C15.8284 22 17.2426 22 18.1213 21.1213C19 20.2426 19 18.8284 19 16V8C19 5.17157 19 3.75736 18.1213 2.87868C17.2426 2 15.8284 2 13 2H11C8.17157 2 6.75736 2 5.87868 2.87868C5.56401 3.19335 5.36203 3.5767 5.23238 4.06909C5 4.95163 5 6.18448 5 8V16C5 17.8152 5 19.0479 5.23224 19.9304C5.36188 20.423 5.5639 20.8065 5.87868 21.1213C6.75736 22 8.17157 22 11 22Z"/><path d="M5.23224 19.9301L5 19.9239C4.02491 19.828 3.36857 19.6112 2.87868 19.1213C2 18.2426 2 16.8284 2 14V10C2 7.17158 2 5.75736 2.87868 4.87868C3.36857 4.3888 4.02491 4.17204 5 4.07612C5.0722 4.07367 5.14995 4.07122 5.23238 4.06885"/><path d="M18.7678 19.9301L19 19.9239C19.9751 19.828 20.6314 19.6112 21.1213 19.1213C22 18.2426 22 16.8284 22 14V10C22 7.17158 22 5.75736 21.1213 4.87868C20.6314 4.3888 19.9751 4.17204 19 4.07612C18.9278 4.07367 18.85 4.07122 18.7676 4.06885"/><path d="M9 13H15"/><path d="M9 9H15"/><path d="M9 17H12"/></g></svg><span>Snippets &amp; templates</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="sidebar__group">
+        <span class="sidebar__group-title">Dashboards</span>
+        <ul class="sidebar__list">
+          <li class="sidebar__item"><a class="sidebar__button" href="dashboard-analytics.html"><span>Analytics</span></a></li>
+          <li class="sidebar__item"><a class="sidebar__button" href="dashboard-ecommerce.html"><span>E-commerce</span></a></li>
+          <li class="sidebar__item"><a class="sidebar__button" href="dashboard-finance.html"><span>Finance</span></a></li>
+          <li class="sidebar__item"><a class="sidebar__button" href="dashboard-crm.html"><span>CRM</span></a></li>
         </ul>
       </div>
     </nav>
@@ -350,7 +364,7 @@
   <p class="text-muted-foreground">Each <code>.accordion__item</code> carries <code>data-state=&quot;open|closed&quot;</code>: a closed item sits transparent on the frame, an open one fills with a surface chip and reveals its body. The toggling — the measured height transition and single-open coordination — comes from the <code>@stisla/vanilla</code> layer via <code>data-stisla-accordion</code> on the root and <code>data-stisla-accordion-trigger</code> on each button. Multiple items may stay open at once. The demos below are live: click a header to expand it.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/accordion-0-0.html" title="Accordion — Basic 1" loading="lazy"></iframe>
-  <details class="code-details"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;accordion&quot; data-stisla-accordion&gt;
+  <details class="code-details"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;accordion&quot; data-stisla-accordion&gt;
   &lt;div class=&quot;accordion__item&quot; data-state=&quot;open&quot;&gt;
     &lt;h3 class=&quot;accordion__heading&quot;&gt;
       &lt;button class=&quot;accordion__trigger&quot; data-stisla-accordion-trigger aria-expanded=&quot;true&quot; aria-controls=&quot;acc-default-1&quot; id=&quot;acc-default-1-trigger&quot;&gt;
@@ -405,7 +419,7 @@
   <p class="text-muted-foreground">Add <code>data-stisla-accordion-type=&quot;single&quot;</code> on the root to enforce one-open-at-a-time. Opening any trigger closes the others.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/accordion-2-0.html" title="Accordion — Single open 1" loading="lazy"></iframe>
-  <details class="code-details"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;accordion&quot; data-stisla-accordion data-stisla-accordion-type=&quot;single&quot;&gt;
+  <details class="code-details"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;accordion&quot; data-stisla-accordion data-stisla-accordion-type=&quot;single&quot;&gt;
   &lt;div class=&quot;accordion__item&quot; data-state=&quot;open&quot;&gt;
     &lt;h3 class=&quot;accordion__heading&quot;&gt;
       &lt;button class=&quot;accordion__trigger&quot; data-stisla-accordion-trigger aria-expanded=&quot;true&quot; aria-controls=&quot;acc-single-1&quot; id=&quot;acc-single-1-trigger&quot;&gt;
@@ -454,7 +468,7 @@
   <p class="text-muted-foreground">Add <code>.accordion--seamless</code> to drop the outer frame so the accordion sits edge-to-edge inside a card or page. Items lose their chip inset and a single divider sits between rows.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/accordion-3-0.html" title="Accordion — Seamless in a card 1" loading="lazy"></iframe>
-  <details class="code-details"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;card w-full&quot;&gt;
+  <details class="code-details"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;card w-full&quot;&gt;
   &lt;div class=&quot;card__header&quot;&gt;
     &lt;h4 class=&quot;card__title&quot;&gt;Frequently asked&lt;/h4&gt;
   &lt;/div&gt;
@@ -508,7 +522,7 @@
   <p class="text-muted-foreground">Drop an icon inside the trigger before the label. The chevron stays pinned to the end.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/accordion-4-0.html" title="Accordion — With leading icon 1" loading="lazy"></iframe>
-  <details class="code-details"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;accordion&quot; data-stisla-accordion&gt;
+  <details class="code-details"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;accordion&quot; data-stisla-accordion&gt;
   &lt;div class=&quot;accordion__item&quot; data-state=&quot;open&quot;&gt;
     &lt;h3 class=&quot;accordion__heading&quot;&gt;
       &lt;button class=&quot;accordion__trigger&quot; data-stisla-accordion-trigger aria-expanded=&quot;true&quot; aria-controls=&quot;acc-icon-1&quot; id=&quot;acc-icon-1-trigger&quot;&gt;
@@ -560,7 +574,7 @@
   <p class="text-muted-foreground">A native <code>disabled</code> on the trigger fades it and blocks the toggle.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/accordion-5-0.html" title="Accordion — Disabled item 1" loading="lazy"></iframe>
-  <details class="code-details"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;accordion&quot; data-stisla-accordion&gt;
+  <details class="code-details"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;accordion&quot; data-stisla-accordion&gt;
   &lt;div class=&quot;accordion__item&quot; data-state=&quot;closed&quot;&gt;
     &lt;h3 class=&quot;accordion__heading&quot;&gt;
       &lt;button class=&quot;accordion__trigger&quot; data-stisla-accordion-trigger aria-expanded=&quot;false&quot; aria-controls=&quot;acc-disabled-1&quot; id=&quot;acc-disabled-1-trigger&quot;&gt;
@@ -621,6 +635,6 @@
   
 
   
-  <script src="assets/js/meridian-examples.js"></script>
+  <script src="assets/js/meridian-examples.js"></script><script src="assets/js/dashboard-variants.js"></script>
 </body>
 </html>

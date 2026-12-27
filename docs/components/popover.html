@@ -192,7 +192,7 @@
   <p class="text-muted-foreground">A plain popover is a <code>.popover__title</code> over a <code>.popover__body</code>. Adding a <code>.popover__header</code> turns it into a panel: the root padding drops so header and footer dividers run edge to edge, and each part owns its padding. Give the <code>.popover</code> an <code>id</code> + <code>data-stisla-popover</code>, point a <code>data-stisla-popover-trigger=&quot;id&quot;</code> button at it, and the <code>@stisla/vanilla</code> layer positions it with Floating UI, traps focus, and closes on outside click or ESC. The arrow is injected automatically, pointing back at the trigger. The demos below are live.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/popover-0-0.html" title="Popover — Basic 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button class=&quot;button button--neutral&quot; data-stisla-popover-trigger=&quot;pop-basic&quot;&gt;Details&lt;/button&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;button class=&quot;button button--neutral&quot; data-stisla-popover-trigger=&quot;pop-basic&quot;&gt;Details&lt;/button&gt;
 &lt;div class=&quot;popover&quot; id=&quot;pop-basic&quot; data-stisla-popover data-stisla-popover-placement=&quot;bottom&quot;&gt;
   &lt;h3 class=&quot;popover__title&quot;&gt;Storage almost full&lt;/h3&gt;
   &lt;p class=&quot;popover__body&quot;&gt;You have used 92% of your plan. Archive old projects or upgrade to keep syncing.&lt;/p&gt;
@@ -211,7 +211,7 @@
   <p class="text-muted-foreground">Drop in <code>.popover__close</code> for a corner dismiss affordance; the title clears it automatically.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/popover-2-0.html" title="Popover — With a close chip 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;button class=&quot;button button--neutral&quot; data-stisla-popover-trigger=&quot;pop-close&quot;&gt;What&#39;s new&lt;/button&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;button class=&quot;button button--neutral&quot; data-stisla-popover-trigger=&quot;pop-close&quot;&gt;What&#39;s new&lt;/button&gt;
 &lt;div class=&quot;popover&quot; id=&quot;pop-close&quot; data-stisla-popover data-stisla-popover-placement=&quot;bottom&quot;&gt;
   &lt;button class=&quot;popover__close&quot; data-stisla-popover-dismiss aria-label=&quot;Dismiss&quot;&gt;&lt;i data-lucide=&quot;x&quot;&gt;&lt;/i&gt;&lt;/button&gt;
   &lt;h3 class=&quot;popover__title&quot;&gt;Faster exports&lt;/h3&gt;
@@ -225,7 +225,7 @@
   <p class="text-muted-foreground"><code>data-stisla-popover-placement</code> picks the resting side. Floating UI flips automatically when the chosen side would overflow the viewport.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/popover-3-0.html" title="Popover — Placements 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-wrap items-center justify-center gap-3 pt-2 pb-48&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-wrap items-center justify-center gap-3 pt-2 pb-48&quot;&gt;
   &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-popover-trigger=&quot;pop-place-top&quot;&gt;Top&lt;/button&gt;
   &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-popover-trigger=&quot;pop-place-right&quot;&gt;Right&lt;/button&gt;
   &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-popover-trigger=&quot;pop-place-bottom&quot;&gt;Bottom&lt;/button&gt;
@@ -255,7 +255,7 @@
   <p class="text-muted-foreground">Add <code>data-stisla-popover-trigger-mode=&quot;hover focus&quot;</code> to open on hover and keyboard focus. The 100ms close delay bridges the cursor from the trigger into the popover so it stays open while you read it.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/popover-4-0.html" title="Popover — Hover trigger 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex justify-center pt-2 pb-40&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;flex justify-center pt-2 pb-40&quot;&gt;
   &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-popover-trigger=&quot;pop-hover&quot;&gt;Hover or focus me&lt;/button&gt;
   &lt;div class=&quot;popover&quot; id=&quot;pop-hover&quot; data-stisla-popover data-stisla-popover-trigger-mode=&quot;hover focus&quot; data-stisla-popover-placement=&quot;bottom&quot;&gt;
     &lt;h3 class=&quot;popover__title&quot;&gt;Read-only&lt;/h3&gt;
@@ -270,7 +270,7 @@
   <p class="text-muted-foreground">Author the body with whatever markup the popover needs. Paragraphs, links, buttons, and form bits all work. There&#39;s no string-content opt-in.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/popover-5-0.html" title="Popover — Rich content 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex justify-center pt-2 pb-48&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;flex justify-center pt-2 pb-48&quot;&gt;
   &lt;button class=&quot;button button--primary&quot; data-stisla-popover-trigger=&quot;pop-rich&quot;&gt;Invite teammate&lt;/button&gt;
   &lt;div class=&quot;popover&quot; id=&quot;pop-rich&quot; data-stisla-popover data-stisla-popover-placement=&quot;bottom-start&quot; style=&quot;min-width: 17rem;&quot;&gt;
     &lt;h3 class=&quot;popover__title&quot;&gt;Invite by email&lt;/h3&gt;
@@ -293,7 +293,7 @@
   <p class="text-muted-foreground">A <code>.popover__header</code> holds the title with a trailing <code>.popover__action</code>, a list sits in the body, and a <code>.popover__footer</code> closes it out. Add <code>.popover--menu</code> when the body is a list of rows so each <code>.media</code> row carries its own hover and the panel reads like a menu. Each row&#39;s leading slot takes an icon box or an avatar.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/popover-6-0.html" title="Popover — Panel 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex justify-center pt-2 pb-72&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;flex justify-center pt-2 pb-72&quot;&gt;
   &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-popover-trigger=&quot;pop-notify&quot;&gt;Notifications&lt;/button&gt;
   &lt;div class=&quot;popover popover--menu&quot; id=&quot;pop-notify&quot; data-stisla-popover data-stisla-popover-placement=&quot;bottom-end&quot; style=&quot;width: 20rem; max-width: 100%;&quot;&gt;
     &lt;div class=&quot;popover__header&quot;&gt;
@@ -349,7 +349,7 @@
   <p class="text-muted-foreground">Reach a marked popover via <code>Stisla.get(document.getElementById(&#39;id&#39;))</code> and call <code>Stisla.Popover.getOrCreate(el).open()</code> when you need to drive it from script without a click trigger.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/popover-7-0.html" title="Popover — Imperative 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-wrap items-center justify-center gap-3 pt-2 pb-40&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-wrap items-center justify-center gap-3 pt-2 pb-40&quot;&gt;
   &lt;button class=&quot;button button--neutral&quot; data-demo-popover-open=&quot;pop-imperative&quot;&gt;Open via JS&lt;/button&gt;
   &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-popover-trigger=&quot;pop-imperative&quot;&gt;Anchor&lt;/button&gt;
   &lt;div class=&quot;popover&quot; id=&quot;pop-imperative&quot; data-stisla-popover data-stisla-popover-placement=&quot;bottom&quot;&gt;

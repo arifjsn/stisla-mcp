@@ -192,7 +192,7 @@
   <p class="text-muted-foreground">Wrap a label + control pair in <code>.field</code>. The root is a vertical flex column with a small gap, so the label, control, and any helper text stack with a consistent rhythm. The field doesn&#39;t manage state; consumers wire <code>for</code>/<code>id</code> and <code>aria-describedby</code> to the control inside.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/field-0-0.html" title="Field — Basic 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
   &lt;label for=&quot;fieldBasicEmail&quot; class=&quot;field__label&quot;&gt;Email&lt;/label&gt;
   &lt;input type=&quot;email&quot; class=&quot;input&quot; id=&quot;fieldBasicEmail&quot; placeholder=&quot;you@example.com&quot; /&gt;
 &lt;/div&gt;</code></pre></details>
@@ -204,7 +204,7 @@
   <p class="text-muted-foreground">Add <code>.field__description</code> below the control for a short hint. Pair with <code>aria-describedby</code> on the control so screen readers announce it.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/field-1-0.html" title="Field — Description 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
   &lt;label for=&quot;fieldDescPwd&quot; class=&quot;field__label&quot;&gt;Password&lt;/label&gt;
   &lt;input type=&quot;password&quot; class=&quot;input&quot; id=&quot;fieldDescPwd&quot; aria-describedby=&quot;fieldDescPwdHelp&quot; /&gt;
   &lt;p id=&quot;fieldDescPwdHelp&quot; class=&quot;field__description&quot;&gt;At least 12 characters. Mix letters, numbers, and a symbol.&lt;/p&gt;
@@ -217,7 +217,7 @@
   <p class="text-muted-foreground">Add <code>.field__error</code> to surface a validation error. Pair with <code>aria-invalid=&quot;true&quot;</code> on the control and tie the error to it via <code>aria-describedby</code>; the field paints the message in danger tone and the control inherits its own invalid border treatment.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/field-2-0.html" title="Field — Error 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
   &lt;label for=&quot;fieldErrEmail&quot; class=&quot;field__label&quot;&gt;Email&lt;/label&gt;
   &lt;input type=&quot;email&quot; class=&quot;input&quot; id=&quot;fieldErrEmail&quot; value=&quot;not-an-email&quot; aria-invalid=&quot;true&quot; aria-describedby=&quot;fieldErrEmailMsg&quot; /&gt;
   &lt;p id=&quot;fieldErrEmailMsg&quot; class=&quot;field__error&quot;&gt;Please enter a valid email address.&lt;/p&gt;
@@ -230,7 +230,7 @@
   <p class="text-muted-foreground">The wrapper is type-agnostic. Drop in a select, textarea, slider, or any other form control and the stack stays the same.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/field-3-0.html" title="Field — Works with every control 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col gap-4 max-w-96&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col gap-4 max-w-96&quot;&gt;
   &lt;div class=&quot;field&quot;&gt;
     &lt;label for=&quot;fieldSelPlan&quot; class=&quot;field__label&quot;&gt;Plan&lt;/label&gt;
     &lt;select class=&quot;select&quot; id=&quot;fieldSelPlan&quot;&gt;
@@ -261,7 +261,7 @@
   <p class="text-muted-foreground">The first child of <code>.field</code> doesn&#39;t have to be a bare label. Drop in a row that pairs the label with a side-by-side readout (a slider value, a character counter, a unit) and the stack still flows.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/field-4-0.html" title="Field — Inline label and value 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
   &lt;div class=&quot;flex flex-wrap justify-between items-baseline&quot;&gt;
     &lt;label for=&quot;fieldOpacity&quot; class=&quot;field__label&quot;&gt;Opacity&lt;/label&gt;
     &lt;output for=&quot;fieldOpacity&quot; class=&quot;text-muted-foreground&quot;&gt;30&lt;/output&gt;
@@ -286,7 +286,7 @@
   <p class="text-muted-foreground">For input + label pairs that sit on one line (checkbox, radio, settings row), use <code>.field__item</code>: a flex row with a small gap and centered alignment. Inside an item, <code>.field__label</code> picks up the row typography (regular weight, clickable). The checkbox styling itself lands in a later batch; the row layout holds now.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/field-5-0.html" title="Field — Item 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field w-auto max-w-96&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;field w-auto max-w-96&quot;&gt;
   &lt;div class=&quot;field__item&quot;&gt;
     &lt;input class=&quot;checkbox&quot; type=&quot;checkbox&quot; id=&quot;fieldItem1&quot; /&gt;
     &lt;label class=&quot;field__label&quot; for=&quot;fieldItem1&quot;&gt;Email me about updates&lt;/label&gt;
@@ -304,7 +304,7 @@
   <p class="text-muted-foreground">Add <code>.field--inline</code> on the field root to lay items on one row with wrap. The modifier flips the root to a flex row and bumps the gap so neighbors don&#39;t crowd.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/field-6-0.html" title="Field — Item, inline 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field field--inline w-auto&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;field field--inline w-auto&quot;&gt;
   &lt;div class=&quot;field__item&quot;&gt;
     &lt;input class=&quot;radio&quot; type=&quot;radio&quot; name=&quot;fieldItemInline&quot; id=&quot;fieldItemInline1&quot; checked /&gt;
     &lt;label class=&quot;field__label&quot; for=&quot;fieldItemInline1&quot;&gt;Daily&lt;/label&gt;
@@ -326,7 +326,7 @@
   <p class="text-muted-foreground">Add <code>.field__item--reverse</code> to flip the label to the start and the input to the end. The input pins to the right edge, the common pattern for settings rows.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/field-7-0.html" title="Field — Item, reverse 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field w-auto max-w-96&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;field w-auto max-w-96&quot;&gt;
   &lt;div class=&quot;field__item field__item--reverse&quot;&gt;
     &lt;input class=&quot;checkbox&quot; type=&quot;checkbox&quot; id=&quot;fieldItemReverse1&quot; checked /&gt;
     &lt;label class=&quot;field__label&quot; for=&quot;fieldItemReverse1&quot;&gt;Show secondary nav&lt;/label&gt;
@@ -344,7 +344,7 @@
   <p class="text-muted-foreground">When the input inside an item is disabled, the row dims its label and shows a <code>not-allowed</code> cursor on hover. The <code>:has()</code> selector covers <code>.checkbox</code>, <code>.radio</code>, and <code>.switch</code>.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/field-8-0.html" title="Field — Item, disabled 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field w-auto max-w-96&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;field w-auto max-w-96&quot;&gt;
   &lt;div class=&quot;field__item&quot;&gt;
     &lt;input class=&quot;checkbox&quot; type=&quot;checkbox&quot; id=&quot;fieldItemDisabled1&quot; disabled /&gt;
     &lt;label class=&quot;field__label&quot; for=&quot;fieldItemDisabled1&quot;&gt;Disabled checkbox&lt;/label&gt;

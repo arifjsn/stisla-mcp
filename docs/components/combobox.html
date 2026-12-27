@@ -192,7 +192,7 @@
   <p class="text-muted-foreground">Add <code>data-stisla-combobox</code> and Tom Select hydrates the native select into a trigger that holds the chosen value and a search input; opening it filters the options as you type and marks the selected row and the keyboard cursor.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/combobox-0-0.html" title="Combobox — Single 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;select class=&quot;combobox max-w-sm&quot; data-stisla-combobox data-placeholder=&quot;Choose a framework&quot; aria-label=&quot;Framework&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;select class=&quot;combobox max-w-sm&quot; data-stisla-combobox data-placeholder=&quot;Choose a framework&quot; aria-label=&quot;Framework&quot;&gt;
   &lt;option value=&quot;&quot;&gt;&lt;/option&gt;
   &lt;option value=&quot;react&quot;&gt;React&lt;/option&gt;
   &lt;option value=&quot;vue&quot;&gt;Vue&lt;/option&gt;
@@ -213,7 +213,7 @@
   <p class="text-muted-foreground">Add the native <code>multiple</code> attribute and each chosen value becomes a chip with a remove handle; the trigger grows to fit as chips wrap.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/combobox-2-0.html" title="Combobox — Multiple 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;select class=&quot;combobox max-w-sm&quot; multiple data-stisla-combobox aria-label=&quot;Frameworks&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;select class=&quot;combobox max-w-sm&quot; multiple data-stisla-combobox aria-label=&quot;Frameworks&quot;&gt;
   &lt;option value=&quot;react&quot; selected&gt;React&lt;/option&gt;
   &lt;option value=&quot;vue&quot; selected&gt;Vue&lt;/option&gt;
   &lt;option value=&quot;svelte&quot; selected&gt;Svelte&lt;/option&gt;
@@ -229,7 +229,7 @@
   <p class="text-muted-foreground"><code>.combobox--sm</code> and <code>.combobox--lg</code> retune height, padding, radius, and type around the default.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/combobox-3-0.html" title="Combobox — Sizes 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;select class=&quot;combobox combobox--sm max-w-80&quot; data-stisla-combobox data-placeholder=&quot;Small&quot; aria-label=&quot;Small&quot;&gt;&lt;option value=&quot;&quot;&gt;&lt;/option&gt;&lt;option&gt;One&lt;/option&gt;&lt;option&gt;Two&lt;/option&gt;&lt;/select&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;select class=&quot;combobox combobox--sm max-w-80&quot; data-stisla-combobox data-placeholder=&quot;Small&quot; aria-label=&quot;Small&quot;&gt;&lt;option value=&quot;&quot;&gt;&lt;/option&gt;&lt;option&gt;One&lt;/option&gt;&lt;option&gt;Two&lt;/option&gt;&lt;/select&gt;
 &lt;select class=&quot;combobox max-w-80&quot; data-stisla-combobox data-placeholder=&quot;Default&quot; aria-label=&quot;Default&quot;&gt;&lt;option value=&quot;&quot;&gt;&lt;/option&gt;&lt;option&gt;One&lt;/option&gt;&lt;option&gt;Two&lt;/option&gt;&lt;/select&gt;
 &lt;select class=&quot;combobox combobox--lg max-w-80&quot; data-stisla-combobox data-placeholder=&quot;Large&quot; aria-label=&quot;Large&quot;&gt;&lt;option value=&quot;&quot;&gt;&lt;/option&gt;&lt;option&gt;One&lt;/option&gt;&lt;option&gt;Two&lt;/option&gt;&lt;/select&gt;</code></pre></details>
 </div>
@@ -240,7 +240,7 @@
   <p class="text-muted-foreground">Set <code>data-stisla-combobox-create=&quot;true&quot;</code> to let users add values that aren&#39;t in the list. The new value lands in the options as the user presses Enter.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/combobox-4-0.html" title="Combobox — Tagging 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
   &lt;label for=&quot;combobox-tags&quot; class=&quot;field__label&quot;&gt;Topics&lt;/label&gt;
   &lt;select class=&quot;combobox&quot; id=&quot;combobox-tags&quot; name=&quot;topics&quot; multiple data-stisla-combobox data-stisla-combobox-create=&quot;true&quot; data-placeholder=&quot;Type and press Enter&quot;&gt;
     &lt;option value=&quot;design&quot; selected&gt;Design&lt;/option&gt;
@@ -256,7 +256,7 @@
   <p class="text-muted-foreground">Wrap related options in <code>&lt;optgroup&gt;</code> to label sections inside the popup. Search runs against the option labels; the group label is just a header.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/combobox-5-0.html" title="Combobox — Option groups 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field pb-64 max-w-96&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;field pb-64 max-w-96&quot;&gt;
   &lt;label for=&quot;combobox-grouped&quot; class=&quot;field__label&quot;&gt;City&lt;/label&gt;
   &lt;select class=&quot;combobox&quot; id=&quot;combobox-grouped&quot; data-stisla-combobox data-placeholder=&quot;Search cities&quot;&gt;
     &lt;option value=&quot;&quot;&gt;&lt;/option&gt;
@@ -279,7 +279,7 @@
   <p class="text-muted-foreground">Add <code>disabled</code> to block interaction. The wrapper picks up <code>.disabled</code> from Tom Select automatically.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/combobox-6-0.html" title="Combobox — Disabled 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
   &lt;label for=&quot;combobox-disabled&quot; class=&quot;field__label&quot;&gt;Plan&lt;/label&gt;
   &lt;select class=&quot;combobox&quot; id=&quot;combobox-disabled&quot; data-stisla-combobox disabled&gt;
     &lt;option value=&quot;free&quot; selected&gt;Free&lt;/option&gt;
@@ -294,7 +294,7 @@
   <p class="text-muted-foreground">Native HTML constraints gate form submission as they would on a native <code>&lt;select&gt;</code>. Add <code>required</code> with an empty placeholder <code>&lt;option value=&quot;&quot;&gt;</code> and the form blocks until the user picks a real value. The browser&#39;s tooltip is suppressed because it would anchor to the hidden source, so render the error text with <code>.field__error</code>. The wrapper picks up the danger border automatically when constraints fail and clears it once the new value is valid.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/combobox-7-0.html" title="Combobox — Browser validation 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;form class=&quot;flex flex-col gap-3 pb-64 max-w-96&quot; onsubmit=&quot;event.preventDefault(); alert(&#39;submitted&#39;);&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;form class=&quot;flex flex-col gap-3 pb-64 max-w-96&quot; onsubmit=&quot;event.preventDefault(); alert(&#39;submitted&#39;);&quot;&gt;
   &lt;div class=&quot;field&quot;&gt;
     &lt;label for=&quot;combobox-req&quot; class=&quot;field__label&quot;&gt;Plan&lt;/label&gt;
     &lt;select class=&quot;combobox&quot; id=&quot;combobox-req&quot; name=&quot;plan&quot; required data-stisla-combobox data-placeholder=&quot;Pick a plan&quot;&gt;
@@ -315,7 +315,7 @@
   <p class="text-muted-foreground">Set <code>aria-invalid=&quot;true&quot;</code> on the source <code>&lt;select&gt;</code>. The wrapper picks it up via <code>:has()</code> and paints the danger border.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/combobox-8-0.html" title="Combobox — Invalid 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
   &lt;label for=&quot;combobox-invalid&quot; class=&quot;field__label&quot;&gt;Plan&lt;/label&gt;
   &lt;select class=&quot;combobox&quot; id=&quot;combobox-invalid&quot; data-stisla-combobox aria-invalid=&quot;true&quot; aria-describedby=&quot;combobox-invalid-error&quot; data-placeholder=&quot;Pick a plan&quot;&gt;
     &lt;option value=&quot;&quot;&gt;&lt;/option&gt;
@@ -333,7 +333,7 @@
   <p class="text-muted-foreground">Listen for <code>stisla:combobox:change</code> to react to selection changes. The event&#39;s <code>detail.value</code> is a string for single, an array for multi.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/combobox-9-0.html" title="Combobox — Events 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field pb-64 max-w-96&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;field pb-64 max-w-96&quot;&gt;
   &lt;label for=&quot;combobox-event&quot; class=&quot;field__label&quot;&gt;Tag&lt;/label&gt;
   &lt;select class=&quot;combobox&quot; id=&quot;combobox-event&quot; data-stisla-combobox data-placeholder=&quot;Pick a tag&quot;&gt;
     &lt;option value=&quot;&quot;&gt;&lt;/option&gt;

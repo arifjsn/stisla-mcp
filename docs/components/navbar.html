@@ -192,7 +192,7 @@
   <p class="text-muted-foreground">The <code>.navbar</code> lays out a <code>.navbar__brand</code>, a <code>.navbar__menu</code> wrapping the <code>.navbar__nav</code> link list, and any trailing extras in a flex row. The nav sits on the leading edge and the extras (here an action button) trail. Mark the current page with <code>data-state=&quot;active&quot;</code> on its <code>.navbar__button</code>, and fade an unreachable one with <code>aria-disabled</code>. This bar carries <code>.navbar--expand</code>, which keeps it horizontal at every width.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/navbar-0-0.html" title="Navbar — Basic 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;nav class=&quot;navbar navbar--block navbar--expand&quot; aria-label=&quot;Main&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;nav class=&quot;navbar navbar--block navbar--expand&quot; aria-label=&quot;Main&quot;&gt;
   &lt;a class=&quot;navbar__brand&quot; href=&quot;#&quot;&gt;Stisla&lt;/a&gt;
   &lt;div class=&quot;navbar__menu&quot;&gt;
     &lt;ul class=&quot;navbar__nav&quot;&gt;
@@ -212,7 +212,7 @@
   <p class="text-muted-foreground">A plain <code>.navbar</code> folds into a column behind the <code>.navbar__toggle</code> hamburger below the <code>lg</code> breakpoint (64rem), and rides as a horizontal row above it. Put <code>data-stisla-navbar</code> on the root and <code>data-stisla-navbar-toggle</code> on the hamburger, and the <code>@stisla/vanilla</code> layer animates the fold. The demo frame is narrower than <code>lg</code>, so the bar is folded — click the hamburger to toggle the menu. Move the fold point with the <code>.navbar--expand-*</code> modifiers, named after the width at which the bar expands to a row (like a <code>md:</code> utility): <code>--expand-sm</code>, <code>--expand-md</code>, <code>--expand-lg</code>, or <code>--expand-xl</code>. Plain <code>.navbar</code> matches <code>--expand-lg</code>; <code>.navbar--expand</code> never folds.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/navbar-1-0.html" title="Navbar — Responsive fold 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;nav class=&quot;navbar navbar--block&quot; data-stisla-navbar aria-label=&quot;Main&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;nav class=&quot;navbar navbar--block&quot; data-stisla-navbar aria-label=&quot;Main&quot;&gt;
   &lt;a class=&quot;navbar__brand&quot; href=&quot;#&quot;&gt;Stisla&lt;/a&gt;
   &lt;button class=&quot;navbar__toggle&quot; data-stisla-navbar-toggle aria-label=&quot;Toggle menu&quot; aria-expanded=&quot;false&quot;&gt;&lt;i data-lucide=&quot;menu&quot;&gt;&lt;/i&gt;&lt;/button&gt;
   &lt;div class=&quot;navbar__menu&quot; data-state=&quot;closed&quot;&gt;

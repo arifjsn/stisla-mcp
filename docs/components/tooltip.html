@@ -192,7 +192,7 @@
   <p class="text-muted-foreground">Add <code>data-stisla-tooltip</code> + <code>data-stisla-tooltip-title</code> to any control and the <code>@stisla/vanilla</code> layer builds the chip, shows it on hover or focus, and positions it with Floating UI (flipping to the opposite side when there&#39;s no room). The chip shows after a short hover and tracks the trigger. The demos below are live: hover or tab to a button.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/tooltip-0-0.html" title="Tooltip — Basic 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex justify-center py-10&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;flex justify-center py-10&quot;&gt;
   &lt;button class=&quot;button button--neutral&quot; data-stisla-tooltip data-stisla-tooltip-title=&quot;Saved to your library&quot; data-stisla-tooltip-delay=&quot;150&quot;&gt;Hover me&lt;/button&gt;
 &lt;/div&gt;</code></pre></details>
 </div>
@@ -209,7 +209,7 @@
   <p class="text-muted-foreground"><code>data-stisla-tooltip-placement</code> picks the resting side. Floating UI flips it if the chip would overflow the frame; the <code>-start</code> and <code>-end</code> variants align the tooltip to the corresponding edge of the trigger.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/tooltip-2-0.html" title="Tooltip — Placements 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-wrap items-center justify-center gap-3 py-12&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-wrap items-center justify-center gap-3 py-12&quot;&gt;
   &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-tooltip data-stisla-tooltip-placement=&quot;top&quot; data-stisla-tooltip-title=&quot;Anchored above&quot; data-stisla-tooltip-delay=&quot;150&quot;&gt;Top&lt;/button&gt;
   &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-tooltip data-stisla-tooltip-placement=&quot;right&quot; data-stisla-tooltip-title=&quot;Anchored right&quot; data-stisla-tooltip-delay=&quot;150&quot;&gt;Right&lt;/button&gt;
   &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-tooltip data-stisla-tooltip-placement=&quot;bottom&quot; data-stisla-tooltip-title=&quot;Anchored below&quot; data-stisla-tooltip-delay=&quot;150&quot;&gt;Bottom&lt;/button&gt;
@@ -227,7 +227,7 @@
   <p class="text-muted-foreground">The default is <code>hover focus</code>, which opens on either. Pass <code>data-stisla-tooltip-trigger</code> to opt for one. <code>manual</code> wires nothing and leaves <code>show()</code> / <code>hide()</code> to a consumer script.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/tooltip-3-0.html" title="Tooltip — Triggers 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-wrap items-center justify-center gap-3 py-10&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-wrap items-center justify-center gap-3 py-10&quot;&gt;
   &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-tooltip data-stisla-tooltip-trigger=&quot;hover&quot; data-stisla-tooltip-title=&quot;Hover only. Keyboard focus skips this.&quot;&gt;Hover only&lt;/button&gt;
   &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-tooltip data-stisla-tooltip-trigger=&quot;focus&quot; data-stisla-tooltip-title=&quot;Focus only. Try Tab to reach this.&quot;&gt;Focus only&lt;/button&gt;
   &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-tooltip data-stisla-tooltip-title=&quot;Default. Opens on hover or focus.&quot;&gt;Hover and focus&lt;/button&gt;
@@ -240,7 +240,7 @@
   <p class="text-muted-foreground">The 600ms default <code>delay</code> prevents flash on incidental pointer crossings. Drop to <code>0</code> for instant feedback or raise it for chips that should only show on deliberate hover.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/tooltip-4-0.html" title="Tooltip — Delay 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-wrap items-center justify-center gap-3 py-10&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-wrap items-center justify-center gap-3 py-10&quot;&gt;
   &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-tooltip data-stisla-tooltip-delay=&quot;0&quot; data-stisla-tooltip-title=&quot;Instant. No open delay.&quot;&gt;Instant&lt;/button&gt;
   &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-tooltip data-stisla-tooltip-delay=&quot;600&quot; data-stisla-tooltip-title=&quot;Default. 600ms before opening.&quot;&gt;Default&lt;/button&gt;
   &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-tooltip data-stisla-tooltip-delay=&quot;1200&quot; data-stisla-tooltip-title=&quot;Lazy. 1.2s before opening.&quot;&gt;Lazy&lt;/button&gt;
@@ -253,7 +253,7 @@
   <p class="text-muted-foreground">Tooltips work on any element. Inline anchors are the common case for jargon, acronyms, or external pointers.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/tooltip-5-0.html" title="Tooltip — On a link 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;prose py-10&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;prose py-10&quot;&gt;
   &lt;p class=&quot;m-0&quot;&gt;
     The release pipeline runs on
     &lt;a class=&quot;link&quot; href=&quot;#&quot; data-stisla-tooltip data-stisla-tooltip-title=&quot;GitHub Actions&quot;&gt;CI&lt;/a&gt;
@@ -269,7 +269,7 @@
   <p class="text-muted-foreground">Icon buttons rely on tooltips for their label. Always pair the tooltip with an <code>aria-label</code> on the trigger so screen readers without hover get the same name.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/tooltip-6-0.html" title="Tooltip — Icon-only triggers 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-wrap items-center justify-center gap-3 py-10&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-wrap items-center justify-center gap-3 py-10&quot;&gt;
   &lt;button class=&quot;button button--outline button--neutral button--icon-only&quot; data-stisla-tooltip data-stisla-tooltip-title=&quot;Edit&quot; aria-label=&quot;Edit&quot;&gt;&lt;i data-lucide=&quot;pencil&quot;&gt;&lt;/i&gt;&lt;/button&gt;
   &lt;button class=&quot;button button--outline button--neutral button--icon-only&quot; data-stisla-tooltip data-stisla-tooltip-title=&quot;Duplicate&quot; aria-label=&quot;Duplicate&quot;&gt;&lt;i data-lucide=&quot;copy&quot;&gt;&lt;/i&gt;&lt;/button&gt;
   &lt;button class=&quot;button button--outline button--neutral button--icon-only&quot; data-stisla-tooltip data-stisla-tooltip-title=&quot;Archive&quot; aria-label=&quot;Archive&quot;&gt;&lt;i data-lucide=&quot;archive&quot;&gt;&lt;/i&gt;&lt;/button&gt;
@@ -283,7 +283,7 @@
   <p class="text-muted-foreground">Pass <code>data-stisla-tooltip-html=&quot;true&quot;</code> to render the title as HTML. Keep it short. Anything beyond a chip or two belongs in a popover.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/tooltip-7-0.html" title="Tooltip — HTML content 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex justify-center py-10&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;flex justify-center py-10&quot;&gt;
   &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-tooltip data-stisla-tooltip-html=&quot;true&quot; data-stisla-tooltip-title=&quot;Press &lt;kbd&gt;Cmd&lt;/kbd&gt;+&lt;kbd&gt;K&lt;/kbd&gt; to search&quot;&gt;Search&lt;/button&gt;
 &lt;/div&gt;</code></pre></details>
 </div>
@@ -294,7 +294,7 @@
   <p class="text-muted-foreground">Content past <code>--tooltip-max-width</code> wraps. Two lines is the practical ceiling. Anything longer belongs in a popover.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/tooltip-8-0.html" title="Tooltip — Long content 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex justify-center py-10&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;flex justify-center py-10&quot;&gt;
   &lt;button class=&quot;button button--outline button--neutral&quot; data-stisla-tooltip data-stisla-tooltip-title=&quot;Only workspace owners can change billing details and downgrade the plan&quot;&gt;Hover for the rule&lt;/button&gt;
 &lt;/div&gt;</code></pre></details>
 </div>
@@ -305,7 +305,7 @@
   <p class="text-muted-foreground">Disabled buttons don&#39;t fire pointer events, so the tooltip attributes go on a focusable wrapper that takes the hover and focus instead.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/tooltip-9-0.html" title="Tooltip — Disabled trigger 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex justify-center py-10&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;flex justify-center py-10&quot;&gt;
   &lt;span tabindex=&quot;0&quot; data-stisla-tooltip data-stisla-tooltip-title=&quot;Upgrade to enable exports&quot; class=&quot;inline-block&quot;&gt;
     &lt;button class=&quot;button button--primary&quot; disabled style=&quot;pointer-events: none;&quot;&gt;Export CSV&lt;/button&gt;
   &lt;/span&gt;

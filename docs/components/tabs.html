@@ -192,7 +192,7 @@
   <p class="text-muted-foreground">State lives in <code>data-state=&quot;active|inactive&quot;</code> on triggers and panels. Add <code>data-stisla-tabs</code> to the root and the <code>@stisla/vanilla</code> layer wires the ARIA, roving tabindex, and arrow-key navigation from your <code>data-value</code>s. Pair each <code>.tabs__trigger</code> with a <code>.tabs__panel</code> by <code>data-value</code>. The active trigger rises out of the rail as a pill; only the active panel shows. The demos below are live.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/tabs-0-0.html" title="Tabs — Basic 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;tabs tabs--block&quot; data-stisla-tabs&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;tabs tabs--block&quot; data-stisla-tabs&gt;
   &lt;div class=&quot;tabs__list&quot; role=&quot;tablist&quot;&gt;
     &lt;button class=&quot;tabs__trigger&quot; data-state=&quot;active&quot; data-value=&quot;overview&quot;&gt;Overview&lt;/button&gt;
     &lt;button class=&quot;tabs__trigger&quot; data-state=&quot;inactive&quot; data-value=&quot;activity&quot;&gt;Activity&lt;/button&gt;
@@ -216,7 +216,7 @@
   <p class="text-muted-foreground">Drop an <code>&lt;i&gt;</code> next to the label. Icons scale with the trigger&#39;s font-size (1em).</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/tabs-2-0.html" title="Tabs — With icons 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;tabs tabs--block&quot; data-stisla-tabs&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;tabs tabs--block&quot; data-stisla-tabs&gt;
   &lt;div class=&quot;tabs__list&quot; role=&quot;tablist&quot;&gt;
     &lt;button class=&quot;tabs__trigger&quot; data-state=&quot;active&quot; data-value=&quot;inbox&quot;&gt;&lt;i data-lucide=&quot;inbox&quot;&gt;&lt;/i&gt; Inbox&lt;/button&gt;
     &lt;button class=&quot;tabs__trigger&quot; data-state=&quot;inactive&quot; data-value=&quot;drafts&quot;&gt;&lt;i data-lucide=&quot;file-text&quot;&gt;&lt;/i&gt; Drafts&lt;/button&gt;
@@ -234,7 +234,7 @@
   <p class="text-muted-foreground">Add <code>.tabs--vertical</code> to flip the layout: the rail becomes a column on the inline-start side and panels fill the remaining row.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/tabs-3-0.html" title="Tabs — Vertical 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;tabs tabs--vertical tabs--block&quot; data-stisla-tabs&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;tabs tabs--vertical tabs--block&quot; data-stisla-tabs&gt;
   &lt;div class=&quot;tabs__list&quot; role=&quot;tablist&quot;&gt;
     &lt;button class=&quot;tabs__trigger&quot; data-state=&quot;active&quot; data-value=&quot;account&quot;&gt;&lt;i data-lucide=&quot;user&quot;&gt;&lt;/i&gt; Account&lt;/button&gt;
     &lt;button class=&quot;tabs__trigger&quot; data-state=&quot;inactive&quot; data-value=&quot;billing&quot;&gt;&lt;i data-lucide=&quot;credit-card&quot;&gt;&lt;/i&gt; Billing&lt;/button&gt;
@@ -252,7 +252,7 @@
   <p class="text-muted-foreground">Add <code>data-disabled</code> (or a native <code>disabled</code> on a button) to fade a trigger and block it.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/tabs-4-0.html" title="Tabs — Disabled trigger 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;tabs tabs--block&quot; data-stisla-tabs&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;tabs tabs--block&quot; data-stisla-tabs&gt;
   &lt;div class=&quot;tabs__list&quot; role=&quot;tablist&quot;&gt;
     &lt;button class=&quot;tabs__trigger&quot; data-state=&quot;active&quot; data-value=&quot;general&quot;&gt;General&lt;/button&gt;
     &lt;button class=&quot;tabs__trigger&quot; data-state=&quot;inactive&quot; data-value=&quot;advanced&quot;&gt;Advanced&lt;/button&gt;
@@ -270,7 +270,7 @@
   <p class="text-muted-foreground">Set <code>data-stisla-tabs-activation-mode=&quot;manual&quot;</code> to decouple focus from selection. Arrow keys move focus only; Space or Enter commits via native button click.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/tabs-5-0.html" title="Tabs — Manual activation 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;tabs tabs--block&quot; data-stisla-tabs data-stisla-tabs-activation-mode=&quot;manual&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;tabs tabs--block&quot; data-stisla-tabs data-stisla-tabs-activation-mode=&quot;manual&quot;&gt;
   &lt;div class=&quot;tabs__list&quot; role=&quot;tablist&quot;&gt;
     &lt;button class=&quot;tabs__trigger&quot; data-value=&quot;one&quot;&gt;One&lt;/button&gt;
     &lt;button class=&quot;tabs__trigger&quot; data-value=&quot;two&quot;&gt;Two&lt;/button&gt;
@@ -288,7 +288,7 @@
   <p class="text-muted-foreground">Resolve an instance via <code>Stisla.Tabs.getOrCreate(el)</code> and drive it with <code>setValue(value)</code>. The instance fires <code>stisla:tabs:changing</code> (cancelable) and <code>stisla:tabs:changed</code> on every flip.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/tabs-6-0.html" title="Tabs — Programmatic control 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col gap-3 w-full&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col gap-3 w-full&quot;&gt;
   &lt;div id=&quot;tabs-programmatic&quot; class=&quot;tabs&quot; data-stisla-tabs&gt;
     &lt;div class=&quot;tabs__list&quot; role=&quot;tablist&quot;&gt;
       &lt;button class=&quot;tabs__trigger&quot; data-value=&quot;alpha&quot;&gt;Alpha&lt;/button&gt;
@@ -330,7 +330,7 @@
   <p class="text-muted-foreground">Any element on the page can drive a tabs instance declaratively. Carry <code>aria-controls=&quot;&lt;tabsRootId&gt;&quot;</code> + <code>data-stisla-tabs-value=&quot;&lt;value&gt;&quot;</code> on the trigger; the click delegate flips the matching panel without imperative JS. The tabs root needs an explicit <code>id</code> for the wire-up. Useful for sidebar links, toolbar buttons, command-palette entries, even a <code>.toggle-group</code> member that doubles as a tab switcher. Native click semantics carry, so buttons fire on click + Enter + Space, and anchors fire on click + Enter. The <code>.tabs__list</code> is optional. Drop it entirely and the tabs run on external triggers alone. The instance resolves each value against its panels and reflects the active state back onto the triggers (<code>data-state=&quot;active&quot;</code> + <code>aria-current=&quot;page&quot;</code>), so a <code>.sidebar</code> used as a section nav lights its own row with no extra script. The active panel still comes from <code>opts.value</code>, an existing active trigger/panel, or the first panel. Without a list Drop the <code>.tabs__list</code> entirely and the external triggers become the whole trigger set. The instance resolves each value against its panels and writes <code>data-state=&quot;active&quot;</code> + <code>aria-current=&quot;page&quot;</code> back onto the active trigger, so the triggers light themselves with no extra script. Here a <code>.toggle-group</code> of plain toggles (no toggle-group JS) is the nav; the same wiring lets a <code>.sidebar</code> drive a settings page. The first panel activates on init.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/tabs-7-0.html" title="Tabs — External triggers 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col gap-4 w-full&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col gap-4 w-full&quot;&gt;
   &lt;div class=&quot;flex flex-wrap items-center gap-2&quot;&gt;
     &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral button--sm&quot; aria-controls=&quot;tabs-external&quot; data-stisla-tabs-value=&quot;overview&quot;&gt;Jump to Overview&lt;/button&gt;
     &lt;button type=&quot;button&quot; class=&quot;button button--outline button--neutral button--sm&quot; aria-controls=&quot;tabs-external&quot; data-stisla-tabs-value=&quot;activity&quot;&gt;Jump to Activity&lt;/button&gt;
@@ -350,7 +350,7 @@
 </div>
 <div class="demo-block">
   <iframe class="demo-frame" src="../demos/tabs-7-1.html" title="Tabs — External triggers 2" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col items-start gap-3 w-full&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col items-start gap-3 w-full&quot;&gt;
   &lt;div class=&quot;toggle-group&quot; role=&quot;group&quot; aria-label=&quot;Workspace section&quot;&gt;
     &lt;button type=&quot;button&quot; class=&quot;toggle&quot; aria-controls=&quot;tabs-listless&quot; data-stisla-tabs-value=&quot;general&quot;&gt;General&lt;/button&gt;
     &lt;button type=&quot;button&quot; class=&quot;toggle&quot; aria-controls=&quot;tabs-listless&quot; data-stisla-tabs-value=&quot;members&quot;&gt;Members&lt;/button&gt;

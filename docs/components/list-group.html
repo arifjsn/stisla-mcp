@@ -192,7 +192,7 @@
   <p class="text-muted-foreground">Add <code>.list-group</code> to the wrapper and drop <code>.list-group__item</code> rows inside. The item is a plain flex row for simple content, so compose it freely and push a trailing value to the end with a utility such as <code>.ms-auto</code>. The container owns the frame and draws a divider between rows, so each row sits flush while the end rows round to the container corners. A leading icon lines up on its own. Any list element works (<code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, or a <code>&lt;div&gt;</code>).</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/list-group-0-0.html" title="List group — Basic 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;ul class=&quot;list-group max-w-sm w-full&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;ul class=&quot;list-group max-w-sm w-full&quot;&gt;
   &lt;li class=&quot;list-group__item&quot;&gt;
     &lt;i data-lucide=&quot;phone&quot;&gt;&lt;/i&gt;
     &lt;span&gt;Phone&lt;/span&gt;
@@ -217,7 +217,7 @@
   <p class="text-muted-foreground">Add <code>.list-group--seamless</code> to drop the outer frame and radius while keeping the dividers. Reach for it when the list sits inside something that already owns a frame, such as a card body, a drawer, or a popover, so the rows blend into the parent surface.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/list-group-1-0.html" title="List group — Seamless 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;ul class=&quot;list-group list-group--seamless max-w-sm w-full&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;ul class=&quot;list-group list-group--seamless max-w-sm w-full&quot;&gt;
   &lt;li class=&quot;list-group__item&quot;&gt;&lt;span&gt;Subtotal&lt;/span&gt;&lt;span class=&quot;ms-auto text-muted-foreground&quot;&gt;$248.00&lt;/span&gt;&lt;/li&gt;
   &lt;li class=&quot;list-group__item&quot;&gt;&lt;span&gt;Shipping&lt;/span&gt;&lt;span class=&quot;ms-auto text-muted-foreground&quot;&gt;$12.00&lt;/span&gt;&lt;/li&gt;
   &lt;li class=&quot;list-group__item&quot;&gt;&lt;span&gt;Estimated tax&lt;/span&gt;&lt;span class=&quot;ms-auto text-muted-foreground&quot;&gt;$20.80&lt;/span&gt;&lt;/li&gt;
@@ -231,7 +231,7 @@
   <p class="text-muted-foreground">When a row needs more than a line of text, use a <code>.media</code> object instead of a plain item. It carries a leading glyph, a title and helper line, and a trailing action, and the container flattens and divides it the same way. Dropped as a direct child of a <code>.card</code>, the list group sheds its own outer chrome and the card owns the frame.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/list-group-2-0.html" title="List group — Media rows 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;card max-w-xl w-full&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;card max-w-xl w-full&quot;&gt;
   &lt;div class=&quot;card__header&quot;&gt;Integrations&lt;/div&gt;
   &lt;ul class=&quot;list-group&quot;&gt;
     &lt;li class=&quot;media&quot;&gt;
@@ -268,7 +268,7 @@
   <p class="text-muted-foreground">Give each row <code>.media--selectable</code> and wrap it in a <code>&lt;label&gt;</code> around a native <code>.radio</code>, and the whole list becomes a choice group. The selected row fills and rings in the accent color; where two selected rows sit next to each other, their borders collapse into a single shared divider.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/list-group-3-0.html" title="List group — Single choice 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;list-group max-w-md w-full&quot; role=&quot;radiogroup&quot; aria-label=&quot;Plan&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;list-group max-w-md w-full&quot; role=&quot;radiogroup&quot; aria-label=&quot;Plan&quot;&gt;
   &lt;label class=&quot;media media--selectable&quot;&gt;
     &lt;span class=&quot;media__figure&quot;&gt;&lt;span class=&quot;icon-box&quot;&gt;&lt;i data-lucide=&quot;sprout&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/span&gt;
     &lt;span class=&quot;media__content&quot;&gt;
@@ -311,7 +311,7 @@
   <p class="text-muted-foreground">Swap the radio for a <code>.checkbox</code> and the same selectable rows take many selections at once. A row whose control is <code>disabled</code> dims and stops responding while the rest stay live.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/list-group-4-0.html" title="List group — Multiple choice 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;list-group max-w-md w-full&quot; role=&quot;group&quot; aria-label=&quot;Deploy regions&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;list-group max-w-md w-full&quot; role=&quot;group&quot; aria-label=&quot;Deploy regions&quot;&gt;
   &lt;label class=&quot;media media--selectable&quot;&gt;
     &lt;span class=&quot;media__figure&quot;&gt;&lt;span class=&quot;icon-box icon-box--success&quot;&gt;&lt;i data-lucide=&quot;globe&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/span&gt;
     &lt;span class=&quot;media__content&quot;&gt;
@@ -345,7 +345,7 @@
   <p class="text-muted-foreground">Use <code>.list-group--horizontal</code> to lay rows side by side; the divider moves from the row top to the row start. Pair it with <code>.media--vertical</code> rows for a divided metric strip. Add a breakpoint suffix (<code>-sm</code> through <code>-2xl</code>) to switch to the row layout only above that width.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/list-group-5-0.html" title="List group — Horizontal 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;ul class=&quot;list-group list-group--horizontal w-full&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;ul class=&quot;list-group list-group--horizontal w-full&quot;&gt;
   &lt;li class=&quot;media media--vertical flex-1&quot;&gt;
     &lt;span class=&quot;media__meta&quot;&gt;Revenue&lt;/span&gt;
     &lt;span class=&quot;media__title text-2xl&quot;&gt;$48.2k&lt;/span&gt;

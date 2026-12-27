@@ -192,7 +192,7 @@
   <p class="text-muted-foreground">Add <code>.input</code> to any <code>&lt;input&gt;</code>. Pair with a <code>&lt;label&gt;</code> tied via <code>for</code>/<code>id</code>. The same shape extends to Select and Textarea so they line up in a form row.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/input-0-0.html" title="Input — Basic 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
   &lt;label for=&quot;basicInput&quot; class=&quot;field__label&quot;&gt;Email&lt;/label&gt;
   &lt;input type=&quot;email&quot; class=&quot;input&quot; id=&quot;basicInput&quot; placeholder=&quot;you@example.com&quot; /&gt;
 &lt;/div&gt;</code></pre></details>
@@ -204,7 +204,7 @@
   <p class="text-muted-foreground">Three sizes match the button scale. Add <code>.input--sm</code> or <code>.input--lg</code>.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/input-1-0.html" title="Input — Sizes 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;input type=&quot;text&quot; class=&quot;input input--sm max-w-sm&quot; placeholder=&quot;Small&quot; /&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;input type=&quot;text&quot; class=&quot;input input--sm max-w-sm&quot; placeholder=&quot;Small&quot; /&gt;
 &lt;input type=&quot;text&quot; class=&quot;input max-w-sm&quot; placeholder=&quot;Default&quot; /&gt;
 &lt;input type=&quot;text&quot; class=&quot;input input--lg max-w-sm&quot; placeholder=&quot;Large&quot; /&gt;</code></pre></details>
 </div>
@@ -215,7 +215,7 @@
   <p class="text-muted-foreground">The class applies to every text-like input: <code>text</code>, <code>email</code>, <code>password</code>, <code>number</code>, <code>search</code>, <code>tel</code>, <code>url</code>, <code>date</code>, <code>time</code>.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/input-2-0.html" title="Input — Input types 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;input type=&quot;email&quot; class=&quot;input max-w-sm&quot; placeholder=&quot;email&quot; /&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;input type=&quot;email&quot; class=&quot;input max-w-sm&quot; placeholder=&quot;email&quot; /&gt;
 &lt;input type=&quot;password&quot; class=&quot;input max-w-sm&quot; placeholder=&quot;password&quot; value=&quot;hunter2&quot; /&gt;
 &lt;input type=&quot;number&quot; class=&quot;input max-w-sm&quot; placeholder=&quot;number&quot; /&gt;
 &lt;input type=&quot;search&quot; class=&quot;input max-w-sm&quot; placeholder=&quot;search&quot; /&gt;
@@ -228,7 +228,7 @@
   <p class="text-muted-foreground">Use <code>.field__description</code> below the input for short hints. Wire it to the input with <code>aria-describedby</code> so screen readers announce it.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/input-3-0.html" title="Input — Helper text 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
   &lt;label for=&quot;pwdInput&quot; class=&quot;field__label&quot;&gt;Password&lt;/label&gt;
   &lt;input type=&quot;password&quot; class=&quot;input&quot; id=&quot;pwdInput&quot; aria-describedby=&quot;pwdHelp&quot; /&gt;
   &lt;div id=&quot;pwdHelp&quot; class=&quot;field__description&quot;&gt;At least 8 characters, one number.&lt;/div&gt;
@@ -241,7 +241,7 @@
   <p class="text-muted-foreground">Pair native constraint attributes (<code>required</code>, <code>type=&quot;email&quot;</code>, <code>pattern</code>) with the <code>:user-invalid</code> pseudo. The browser fires it after the user interacts, and clears it the moment the value satisfies the constraints.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/input-4-0.html" title="Input — Browser validation 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;form class=&quot;flex flex-col gap-3 max-w-96&quot; onsubmit=&quot;event.preventDefault()&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;form class=&quot;flex flex-col gap-3 max-w-96&quot; onsubmit=&quot;event.preventDefault()&quot;&gt;
   &lt;div class=&quot;field&quot;&gt;
     &lt;label for=&quot;reqEmail&quot; class=&quot;field__label&quot;&gt;Email&lt;/label&gt;
     &lt;input type=&quot;email&quot; class=&quot;input&quot; id=&quot;reqEmail&quot; required placeholder=&quot;you@example.com&quot; /&gt;
@@ -257,7 +257,7 @@
   <p class="text-muted-foreground">Set <code>aria-invalid=&quot;true&quot;</code> from your form library. The attribute is sticky; Stisla just paints while it&#39;s present. Pair with a <code>.field__error</code> tied via <code>aria-describedby</code>.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/input-5-0.html" title="Input — Server validation 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
   &lt;label for=&quot;srvEmail&quot; class=&quot;field__label&quot;&gt;Email&lt;/label&gt;
   &lt;input type=&quot;email&quot; class=&quot;input&quot; id=&quot;srvEmail&quot; value=&quot;not-an-email&quot; aria-invalid=&quot;true&quot; aria-describedby=&quot;srvEmailError&quot; /&gt;
   &lt;div id=&quot;srvEmailError&quot; class=&quot;field__error&quot;&gt;Please enter a valid email address.&lt;/div&gt;
@@ -270,7 +270,7 @@
   <p class="text-muted-foreground"><code>disabled</code> blocks interaction and dims the field. <code>readonly</code> keeps the value selectable for copy but rejects edits; the bg shifts a tier to signal it.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/input-6-0.html" title="Input — Disabled and readonly 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;input type=&quot;text&quot; class=&quot;input max-w-sm&quot; value=&quot;Disabled&quot; disabled /&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;input type=&quot;text&quot; class=&quot;input max-w-sm&quot; value=&quot;Disabled&quot; disabled /&gt;
 &lt;input type=&quot;text&quot; class=&quot;input max-w-sm&quot; value=&quot;Readonly&quot; readonly /&gt;</code></pre></details>
 </div>
   
@@ -280,7 +280,7 @@
   <p class="text-muted-foreground">Swap <code>.input</code> for <code>.input--seamless</code> to render a readonly value as bare text: no border, no background, but still aligned with neighboring inputs. Pair with <code>readonly</code>.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/input-7-0.html" title="Input — Plain text 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
   &lt;label for=&quot;plainEmail&quot; class=&quot;field__label&quot;&gt;Email&lt;/label&gt;
   &lt;input type=&quot;email&quot; readonly class=&quot;input--seamless&quot; id=&quot;plainEmail&quot; value=&quot;you@example.com&quot; /&gt;
 &lt;/div&gt;</code></pre></details>
@@ -292,7 +292,7 @@
   <p class="text-muted-foreground">Add <code>.input</code> to any <code>&lt;input type=&quot;color&quot;&gt;</code> . The type selector handles the shape, no modifier needed: the field collapses to a swatch and the native chip wears the field&#39;s inner radius.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/input-8-0.html" title="Input — Color picker 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
   &lt;label for=&quot;brandColor&quot; class=&quot;field__label&quot;&gt;Brand&lt;/label&gt;
   &lt;input type=&quot;color&quot; class=&quot;input&quot; id=&quot;brandColor&quot; value=&quot;#3b82f6&quot; /&gt;
 &lt;/div&gt;</code></pre></details>
@@ -304,7 +304,7 @@
   <p class="text-muted-foreground">The same class styles <code>type=&quot;file&quot;</code>. The selector button sits as a small inset chip inside the field and the filename trails after it.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/input-9-0.html" title="Input — File input 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;field max-w-96&quot;&gt;
   &lt;label for=&quot;fileInput&quot; class=&quot;field__label&quot;&gt;Upload&lt;/label&gt;
   &lt;input type=&quot;file&quot; class=&quot;input&quot; id=&quot;fileInput&quot; /&gt;
 &lt;/div&gt;</code></pre></details>

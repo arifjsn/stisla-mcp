@@ -192,7 +192,7 @@
   <p class="text-muted-foreground">The <code>.scroll-area</code> root is a rounded, clipped box. Its vanilla implementation is enhanced by OverlayScrollbars ( <code>data-stisla-scroll-area</code>), which replaces the native bars with thin overlay handles painted from the <code>--scroll-area-*</code> knobs; that binding ships with the JS layer. Give it a fixed height and content beyond it scrolls; with the plugin active the handles fade in on interaction. These examples add a rim with border utilities.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/scroll-area-0-0.html" title="Scroll area — Basic 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;scroll-area border border-border h-48 w-full max-w-md p-4&quot; data-stisla-scroll-area&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;scroll-area border border-border h-48 w-full max-w-md p-4&quot; data-stisla-scroll-area&gt;
   &lt;div class=&quot;flex flex-col gap-3&quot;&gt;
     &lt;div class=&quot;font-semibold&quot;&gt;Release notes&lt;/div&gt;
     &lt;div class=&quot;text-muted-foreground&quot;&gt;3.0.0 — the framework-agnostic rewrite lands: every component reads design tokens, no Bootstrap underneath.&lt;/div&gt;
@@ -215,7 +215,7 @@
   <p class="text-muted-foreground">Set <code>data-stisla-scroll-area-overflow-y=&quot;hidden&quot;</code> for a track that scrolls along the x axis only. The card row stays one row at any width.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/scroll-area-1-0.html" title="Scroll area — Horizontal 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;scroll-area border border-border w-full max-w-lg&quot; data-stisla-scroll-area data-stisla-scroll-area-overflow-y=&quot;hidden&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;scroll-area border border-border w-full max-w-lg&quot; data-stisla-scroll-area data-stisla-scroll-area-overflow-y=&quot;hidden&quot;&gt;
   &lt;div class=&quot;flex gap-3 p-4 min-w-max&quot;&gt;
     &lt;div class=&quot;card m-0 min-w-56&quot;&gt;&lt;div class=&quot;card__body&quot;&gt;&lt;strong&gt;Acme Inc&lt;/strong&gt;&lt;div class=&quot;text-muted-foreground text-sm&quot;&gt;Active project&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
     &lt;div class=&quot;card m-0 min-w-56&quot;&gt;&lt;div class=&quot;card__body&quot;&gt;&lt;strong&gt;Helix Health&lt;/strong&gt;&lt;div class=&quot;text-muted-foreground text-sm&quot;&gt;Active project&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
@@ -234,7 +234,7 @@
   <p class="text-muted-foreground">A bounded box with content larger than its viewport scrolls in both directions. The two bars share the same skin.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/scroll-area-2-0.html" title="Scroll area — Both axes 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;scroll-area border border-border h-72 w-full max-w-lg&quot; data-stisla-scroll-area&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;scroll-area border border-border h-72 w-full max-w-lg&quot; data-stisla-scroll-area&gt;
   &lt;table class=&quot;table m-0 min-w-3xl&quot;&gt;
     &lt;thead&gt;
       &lt;tr&gt;&lt;th&gt;Project&lt;/th&gt;&lt;th&gt;Owner&lt;/th&gt;&lt;th&gt;Stage&lt;/th&gt;&lt;th&gt;Region&lt;/th&gt;&lt;th&gt;Updated&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;/tr&gt;
@@ -259,7 +259,7 @@
   <p class="text-muted-foreground">Pass <code>data-stisla-scroll-area-auto-hide=&quot;never&quot;</code> for a bar that stays painted. Useful when the affordance is more important than the chrome budget.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/scroll-area-3-0.html" title="Scroll area — Always visible 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;scroll-area border border-border h-56 w-full max-w-md p-4&quot; data-stisla-scroll-area data-stisla-scroll-area-auto-hide=&quot;never&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;scroll-area border border-border h-56 w-full max-w-md p-4&quot; data-stisla-scroll-area data-stisla-scroll-area-auto-hide=&quot;never&quot;&gt;
   &lt;div class=&quot;flex flex-col gap-3&quot;&gt;
     &lt;div&gt;A persistent scrollbar reads more like a native desktop pattern, and pairs well with long content that benefits from a visible position indicator at rest.&lt;/div&gt;
     &lt;div&gt;The trade-off is a permanent chrome stripe along the edge, even when the content has nothing to scroll past the fold. Pick based on the surface.&lt;/div&gt;
@@ -277,7 +277,7 @@
   <p class="text-muted-foreground">Override the handle vars in a parent scope to retune the bar paint to the surface&#39;s accent. The cascade scopes the change.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/scroll-area-4-0.html" title="Scroll area — Tinted 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;scroll-area border border-border h-56 w-full max-w-md p-4&quot; data-stisla-scroll-area data-stisla-scroll-area-auto-hide=&quot;never&quot; style=&quot;--scroll-area-bar-size: 0.875rem; --scroll-area-handle-bg: color-mix(in oklch, var(--color-primary) 35%, transparent); --scroll-area-handle-bg-hover: color-mix(in oklch, var(--color-primary) 55%, transparent); --scroll-area-handle-bg-active: var(--color-primary);&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;scroll-area border border-border h-56 w-full max-w-md p-4&quot; data-stisla-scroll-area data-stisla-scroll-area-auto-hide=&quot;never&quot; style=&quot;--scroll-area-bar-size: 0.875rem; --scroll-area-handle-bg: color-mix(in oklch, var(--color-primary) 35%, transparent); --scroll-area-handle-bg-hover: color-mix(in oklch, var(--color-primary) 55%, transparent); --scroll-area-handle-bg-active: var(--color-primary);&quot;&gt;
   &lt;div class=&quot;flex flex-col gap-3&quot;&gt;
     &lt;div&gt;The handle paints from a primary mix at rest, deepens on hover, and lands on the solid intent on active. The track sits transparent so the parent surface reads through.&lt;/div&gt;
     &lt;div&gt;The same pattern works for success, danger, info, or any custom token a parent scope publishes. Set the three handle vars once and every scroll-area inside the scope picks the new tone up.&lt;/div&gt;

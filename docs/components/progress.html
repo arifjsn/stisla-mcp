@@ -192,7 +192,7 @@
   <p class="text-muted-foreground">Place a <code>.progress__track</code> with a single <code>.progress__bar</code> inside <code>.progress</code>. The wrapper carries <code>role=&quot;progressbar&quot;</code> and the aria value attributes; the bar paints the fill via inline <code>width</code>. Add <code>.progress__label</code> and <code>.progress__value</code> to caption it.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/progress-0-0.html" title="Progress — Basic 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;progress progress--block&quot; role=&quot;progressbar&quot; aria-label=&quot;Upload&quot; aria-valuenow=&quot;72&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;progress progress--block&quot; role=&quot;progressbar&quot; aria-label=&quot;Upload&quot; aria-valuenow=&quot;72&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;
   &lt;span class=&quot;progress__label&quot;&gt;Uploading&lt;/span&gt;
   &lt;span class=&quot;progress__value&quot;&gt;72%&lt;/span&gt;
   &lt;div class=&quot;progress__track&quot;&gt;&lt;div class=&quot;progress__bar&quot; style=&quot;width: 72%&quot;&gt;&lt;/div&gt;&lt;/div&gt;
@@ -205,7 +205,7 @@
   <p class="text-muted-foreground">Recolor the fill with an intent modifier on <code>.progress__bar</code>. The track stays neutral so contrast holds in both themes.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/progress-1-0.html" title="Progress — Intents 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col gap-4 w-full&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col gap-4 w-full&quot;&gt;
   &lt;div class=&quot;progress&quot; role=&quot;progressbar&quot; aria-label=&quot;Primary&quot; aria-valuenow=&quot;60&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;&lt;div class=&quot;progress__track&quot;&gt;&lt;div class=&quot;progress__bar progress__bar--primary&quot; style=&quot;width: 60%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;div class=&quot;progress&quot; role=&quot;progressbar&quot; aria-label=&quot;Success&quot; aria-valuenow=&quot;60&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;&lt;div class=&quot;progress__track&quot;&gt;&lt;div class=&quot;progress__bar progress__bar--success&quot; style=&quot;width: 60%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;div class=&quot;progress&quot; role=&quot;progressbar&quot; aria-label=&quot;Warning&quot; aria-valuenow=&quot;60&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;&lt;div class=&quot;progress__track&quot;&gt;&lt;div class=&quot;progress__bar progress__bar--warning&quot; style=&quot;width: 60%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
@@ -220,7 +220,7 @@
   <p class="text-muted-foreground">Default is a thin strip; <code>--sm</code> compresses to a hairline; <code>--lg</code> grows to a label-friendly height.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/progress-2-0.html" title="Progress — Sizes 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col gap-4 w-full&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col gap-4 w-full&quot;&gt;
   &lt;div class=&quot;progress progress--sm&quot; role=&quot;progressbar&quot; aria-label=&quot;Small&quot; aria-valuenow=&quot;60&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;&lt;div class=&quot;progress__track&quot;&gt;&lt;div class=&quot;progress__bar&quot; style=&quot;width: 60%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;div class=&quot;progress&quot; role=&quot;progressbar&quot; aria-label=&quot;Default&quot; aria-valuenow=&quot;60&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;&lt;div class=&quot;progress__track&quot;&gt;&lt;div class=&quot;progress__bar&quot; style=&quot;width: 60%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;div class=&quot;progress progress--lg&quot; role=&quot;progressbar&quot; aria-label=&quot;Large&quot; aria-valuenow=&quot;60&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;&lt;div class=&quot;progress__track&quot;&gt;&lt;div class=&quot;progress__bar&quot; style=&quot;width: 60%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
@@ -233,7 +233,7 @@
   <p class="text-muted-foreground">Add <code>.progress__bar--animated</code> for a soft sheen that sweeps across the fill every few seconds — a quiet &quot;still working&quot; signal. Dropped under reduced-motion.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/progress-3-0.html" title="Progress — Animated 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col gap-4 w-full&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col gap-4 w-full&quot;&gt;
   &lt;div class=&quot;progress progress--lg&quot; role=&quot;progressbar&quot; aria-label=&quot;Animated&quot; aria-valuenow=&quot;60&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;&lt;div class=&quot;progress__track&quot;&gt;&lt;div class=&quot;progress__bar progress__bar--animated&quot; style=&quot;width: 60%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;div class=&quot;progress progress--lg&quot; role=&quot;progressbar&quot; aria-label=&quot;Animated success&quot; aria-valuenow=&quot;80&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;&lt;div class=&quot;progress__track&quot;&gt;&lt;div class=&quot;progress__bar progress__bar--success progress__bar--animated&quot; style=&quot;width: 80%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;</code></pre></details>
@@ -245,7 +245,7 @@
   <p class="text-muted-foreground">Add <code>data-indeterminate</code> on <code>.progress</code> when the duration is unknown. A partial bar slides across the track on loop; drop the inline width (the CSS owns it) and skip <code>aria-valuenow</code> so assistive tech announces it as indeterminate.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/progress-4-0.html" title="Progress — Indeterminate 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col gap-4 w-full&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col gap-4 w-full&quot;&gt;
   &lt;div class=&quot;progress&quot; data-indeterminate role=&quot;progressbar&quot; aria-label=&quot;Loading&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;&lt;div class=&quot;progress__track&quot;&gt;&lt;div class=&quot;progress__bar&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;div class=&quot;progress progress--lg&quot; data-indeterminate role=&quot;progressbar&quot; aria-label=&quot;Loading large&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;&lt;div class=&quot;progress__track&quot;&gt;&lt;div class=&quot;progress__bar progress__bar--success&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;</code></pre></details>

@@ -192,7 +192,7 @@
   <p class="text-muted-foreground">Each event is a <code>.timeline__item</code> holding a <code>.timeline__marker</code> on the rail and a <code>.timeline__body</code> beside it. The rail line draws itself between markers and stops at the last one. It is pure layout with no JS; status rides an author-set <code>data-state</code> and intent rides a <code>.timeline__marker--*</code> modifier. An empty marker paints a dot on the rail. Use an <code>&lt;ol&gt;</code> for the root so the order carries to screen readers.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/timeline-0-0.html" title="Timeline — Basic 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;ol class=&quot;timeline max-w-lg&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;ol class=&quot;timeline max-w-lg&quot;&gt;
   &lt;li class=&quot;timeline__item&quot;&gt;
     &lt;span class=&quot;timeline__marker&quot;&gt;&lt;/span&gt;
     &lt;div class=&quot;timeline__body&quot;&gt;
@@ -234,7 +234,7 @@
   <p class="text-muted-foreground">Drop an icon inside a marker for a system event or an avatar for a person. Every marker is the same size, so they line up however you mix them; bump <code>--timeline-marker-size</code> on the root to scale them together. Avatars and images sit on the rail directly, without the tinted ring an icon marker gets.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/timeline-1-0.html" title="Timeline — Icon and avatar markers 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;ol class=&quot;timeline max-w-lg&quot; style=&quot;--timeline-marker-size: 2.5rem;&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;ol class=&quot;timeline max-w-lg&quot; style=&quot;--timeline-marker-size: 2.5rem;&quot;&gt;
   &lt;li class=&quot;timeline__item&quot;&gt;
     &lt;span class=&quot;timeline__marker&quot;&gt;
       &lt;span class=&quot;avatar avatar--circle&quot; data-stisla-avatar&gt;
@@ -286,7 +286,7 @@
   <p class="text-muted-foreground">Set <code>data-state</code> on an item to show where it sits in a process. A <code>complete</code> step fills its marker and keeps the rail solid, <code>current</code> rings the marker and dashes the rail leaving it, and <code>pending</code> mutes the marker and dashes the rest.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/timeline-2-0.html" title="Timeline — Status 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;ol class=&quot;timeline max-w-lg&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;ol class=&quot;timeline max-w-lg&quot;&gt;
   &lt;li class=&quot;timeline__item&quot; data-state=&quot;complete&quot;&gt;
     &lt;span class=&quot;timeline__marker&quot;&gt;&lt;i data-lucide=&quot;check&quot;&gt;&lt;/i&gt;&lt;/span&gt;
     &lt;div class=&quot;timeline__body&quot;&gt;
@@ -336,7 +336,7 @@
   <p class="text-muted-foreground">The body is a plain stack, so the time sits wherever you place it. Lead with the title and drop <code>.timeline__time</code> to the last line when it reads better as a caption. The marker aligns to the first line.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/timeline-3-0.html" title="Timeline — Time at the bottom 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;ol class=&quot;timeline max-w-lg&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;ol class=&quot;timeline max-w-lg&quot;&gt;
   &lt;li class=&quot;timeline__item&quot;&gt;
     &lt;span class=&quot;timeline__marker&quot;&gt;&lt;i data-lucide=&quot;tag&quot;&gt;&lt;/i&gt;&lt;/span&gt;
     &lt;div class=&quot;timeline__body&quot;&gt;
@@ -370,7 +370,7 @@
   <p class="text-muted-foreground">Add a <code>.timeline__marker--*</code> modifier to color a marker for a fixed meaning. Color is separate from status, so a marker can carry an intent color whether or not the item has a <code>data-state</code>. For a one-off color, set <code>--timeline-marker-color</code> on the item instead.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/timeline-4-0.html" title="Timeline — Marker colors 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;ol class=&quot;timeline max-w-lg&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;ol class=&quot;timeline max-w-lg&quot;&gt;
   &lt;li class=&quot;timeline__item&quot;&gt;
     &lt;span class=&quot;timeline__marker timeline__marker--success&quot;&gt;&lt;i data-lucide=&quot;rocket&quot;&gt;&lt;/i&gt;&lt;/span&gt;
     &lt;div class=&quot;timeline__body&quot;&gt;
@@ -412,7 +412,7 @@
   <p class="text-muted-foreground">Add <code>.timeline--alternate</code> to center the rail and place events on either side of it. It needs room, so on a narrow screen it folds back to the standard left rail. Status and marker content work the same way.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/timeline-5-0.html" title="Timeline — Alternate 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;ol class=&quot;timeline timeline--alternate&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;ol class=&quot;timeline timeline--alternate&quot;&gt;
   &lt;li class=&quot;timeline__item&quot; data-state=&quot;complete&quot;&gt;
     &lt;span class=&quot;timeline__marker&quot;&gt;1&lt;/span&gt;
     &lt;div class=&quot;timeline__body&quot;&gt;

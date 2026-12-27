@@ -192,7 +192,7 @@
   <p class="text-muted-foreground">The scalar-measurement cousin of Progress: reach for meter when the value just sits at a level (storage used, score vs target) and for Progress when work is in motion. Wrap a <code>.meter__bar</code> in a <code>.meter__track</code> inside <code>.meter</code>. The root carries <code>role=&quot;meter&quot;</code> + aria value attributes (use <code>aria-valuetext</code> when the unit matters). Add <code>.meter__label</code> / <code>.meter__value</code> to caption it.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/meter-0-0.html" title="Meter — Basic 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;meter meter--block&quot; role=&quot;meter&quot; aria-label=&quot;Memory&quot; aria-valuenow=&quot;14.2&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;16&quot; aria-valuetext=&quot;14.2 GB of 16 GB used&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;meter meter--block&quot; role=&quot;meter&quot; aria-label=&quot;Memory&quot; aria-valuenow=&quot;14.2&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;16&quot; aria-valuetext=&quot;14.2 GB of 16 GB used&quot;&gt;
   &lt;span class=&quot;meter__label&quot;&gt;Memory&lt;/span&gt;
   &lt;span class=&quot;meter__value&quot;&gt;14.2 GB of 16 GB&lt;/span&gt;
   &lt;div class=&quot;meter__track&quot;&gt;&lt;div class=&quot;meter__bar meter__bar--warning&quot; style=&quot;width: 89%&quot;&gt;&lt;/div&gt;&lt;/div&gt;
@@ -205,7 +205,7 @@
   <p class="text-muted-foreground">Recolor the fill with an intent modifier on <code>.meter__bar</code>. Flip the intent at thresholds for a quick gauge.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/meter-1-0.html" title="Meter — Intents 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col gap-4 w-full&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col gap-4 w-full&quot;&gt;
   &lt;div class=&quot;meter&quot; role=&quot;meter&quot; aria-label=&quot;Primary&quot; aria-valuenow=&quot;60&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;&lt;div class=&quot;meter__track&quot;&gt;&lt;div class=&quot;meter__bar meter__bar--primary&quot; style=&quot;width: 60%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;div class=&quot;meter&quot; role=&quot;meter&quot; aria-label=&quot;Success&quot; aria-valuenow=&quot;60&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;&lt;div class=&quot;meter__track&quot;&gt;&lt;div class=&quot;meter__bar meter__bar--success&quot; style=&quot;width: 60%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;div class=&quot;meter&quot; role=&quot;meter&quot; aria-label=&quot;Warning&quot; aria-valuenow=&quot;60&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;&lt;div class=&quot;meter__track&quot;&gt;&lt;div class=&quot;meter__bar meter__bar--warning&quot; style=&quot;width: 60%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
@@ -220,7 +220,7 @@
   <p class="text-muted-foreground">Default is a thin strip; <code>--sm</code> a hairline; <code>--lg</code> a label-friendly height for hero metrics.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/meter-2-0.html" title="Meter — Sizes 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col gap-4 w-full&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;flex flex-col gap-4 w-full&quot;&gt;
   &lt;div class=&quot;meter meter--sm&quot; role=&quot;meter&quot; aria-label=&quot;Small&quot; aria-valuenow=&quot;60&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;&lt;div class=&quot;meter__track&quot;&gt;&lt;div class=&quot;meter__bar&quot; style=&quot;width: 60%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;div class=&quot;meter&quot; role=&quot;meter&quot; aria-label=&quot;Default&quot; aria-valuenow=&quot;60&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;&lt;div class=&quot;meter__track&quot;&gt;&lt;div class=&quot;meter__bar&quot; style=&quot;width: 60%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;div class=&quot;meter meter--lg&quot; role=&quot;meter&quot; aria-label=&quot;Large&quot; aria-valuenow=&quot;60&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;&lt;div class=&quot;meter__track&quot;&gt;&lt;div class=&quot;meter__bar&quot; style=&quot;width: 60%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
@@ -233,7 +233,7 @@
   <p class="text-muted-foreground">Drop multiple <code>.meter__bar</code> children into one track to break the value into segments. Widths must sum to ≤ 100%; remaining room exposes the track background.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/meter-3-0.html" title="Meter — Stacked 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;meter meter--lg meter--block&quot; role=&quot;meter&quot; aria-label=&quot;Monthly budget&quot; aria-valuenow=&quot;78&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; aria-valuetext=&quot;$3,120 of $4,000 spent&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;meter meter--lg meter--block&quot; role=&quot;meter&quot; aria-label=&quot;Monthly budget&quot; aria-valuenow=&quot;78&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; aria-valuetext=&quot;$3,120 of $4,000 spent&quot;&gt;
   &lt;span class=&quot;meter__label&quot;&gt;Monthly budget&lt;/span&gt;
   &lt;span class=&quot;meter__value&quot;&gt;$3,120 of $4,000&lt;/span&gt;
   &lt;div class=&quot;meter__track&quot;&gt;
@@ -251,7 +251,7 @@
   <p class="text-muted-foreground">Pair a stacked meter with a <code>.meter__legend</code> row. Each <code>.meter__legend-dot</code> reuses <code>--meter-bar-bg</code>, so the intent modifier (or an inline override) colors the swatch to match its bar.</p>
   <div class="demo-block">
   <iframe class="demo-frame" src="../demos/meter-4-0.html" title="Meter — Legend 1" loading="lazy"></iframe>
-  <details class="code-details mt-2"><summary>Show code</summary><pre class="code-pre"><code>&lt;div class=&quot;meter meter--lg meter--block&quot; role=&quot;meter&quot; aria-label=&quot;Macintosh HD&quot; aria-valuenow=&quot;83&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; aria-valuetext=&quot;203.95 GB of 245.11 GB used&quot;&gt;
+  <details class="code-details mt-2"><summary><span>Show code</span><button type="button" class="code-copy" data-copy-code>Copy</button></summary><pre class="code-pre"><code>&lt;div class=&quot;meter meter--lg meter--block&quot; role=&quot;meter&quot; aria-label=&quot;Macintosh HD&quot; aria-valuenow=&quot;83&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; aria-valuetext=&quot;203.95 GB of 245.11 GB used&quot;&gt;
   &lt;span class=&quot;meter__label&quot;&gt;Macintosh HD&lt;/span&gt;
   &lt;span class=&quot;meter__value&quot;&gt;203.95 GB of 245.11 GB used&lt;/span&gt;
   &lt;div class=&quot;meter__track&quot;&gt;
